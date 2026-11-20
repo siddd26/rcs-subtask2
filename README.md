@@ -5,6 +5,51 @@ This repository contains our subgroup's work on hate-speech detection for the St
 ## Repository layout
 
 - `StereoQueerEval_training/` — source TSV files supplied for the task.
-- `notebooks/` — language-specific analysis and classification notebooks. Add future language notebooks here.
+- `notebooks/ENG/` — English hate-speech notebook. Add other language notebooks in matching folders, such as `notebooks/IT/` and `notebooks/NL/`.
+- `models/best_hate_speech_model.pkl` — fitted word + character TF-IDF Logistic Regression pipeline with the best held-out macro-F1 among the models tested so far.
+- `models/english/english_model.joblib` — byte-for-byte copy of the existing English Logistic Regression pipeline for the unified manager.
+- `model_manager.py` — language detection, model routing, and prediction API.
+- `tests/test_model_manager.py` — tests for language routing, the available English model, and missing-model errors.
 
 The notebooks use the original task labels: `no`, `yes_implicit`, and `yes_explicit`. Any binary experiments should document how those labels are mapped.
+
+## Unified model manager
+
+The English pipeline is integrated and preserves the notebook's English cleaning and word/character TF-IDF pipeline. Dutch (`NL`), Italian (`IT`), and Farsi (`FA`) are recognized by language detection but cannot produce predictions until their team's trained model artifacts and integration metadata are added. No placeholder model is used.
+
+The repository virtual environment is `env/`. To recreate it and install the base dependencies on Windows:
+
+```powershell
+py -3.9 -m venv env
+.\env\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+```
+
+Use the manager from Python:
+
+```python
+from model_manager import HateSpeechModelManager
+
+manager = HateSpeechModelManager()
+result = manager.predict("A sufficiently long English comment to detect.")
+# Or supply a code explicitly, e.g. manager.predict("Short text", language="EN")
+```
+
+Automatic detection rejects short or ambiguous text and separately checks confidently detected sentence languages for mixed supported-language input; supply `EN`, `NL`, `IT`, or `FA` explicitly in those cases. Results always contain `language`, `model`, `prediction`, and `confidence`; confidence is `None` when the selected estimator has no probability API.
+
+The manager supports sklearn pipelines or separate classifier/vectorizer files, Hugging Face sequence classifiers with their tokenizer, TorchScript models with a tokenizer, and custom PyTorch state dictionaries with a configured model factory. Add the language entry to `MODEL_REGISTRY` in `model_manager.py` only after verifying the original preprocessing, required model/tokenizer files, architecture, and class-to-label mapping:
+
+- sklearn pipeline: `type="sklearn_pipeline"` and `path`; the saved pipeline should contain its fitted vectorizer and estimator.
+- Separate sklearn files: `type="sklearn_separate"`, `model_path`, and `vectorizer_path`.
+- Hugging Face: `type="hf_bert"` and the local model directory in `path`; optionally set `tokenizer_path`, `max_length`, and the verified `labels`.
+- TorchScript: `type="torchscript"`, model `path`, and `tokenizer_path`.
+- Custom PyTorch: `type="custom_pytorch"`, `weights_path`, and `model_factory="python.module:build_model"`. Supply the original tokenizer via `tokenizer_path` or a `tokenizer_factory`; the factory must return an adapter callable compatible with the model's input format.
+
+Set `labels` to the actual model class-ID mapping and `preprocessor` to the original language-specific preprocessing function when preprocessing is not included in the saved pipeline/tokenizer. PyTorch/Transformers are optional and must be installed separately when needed. For a state dictionary, the teammate must provide the Python module and factory that recreates the trained architecture.
+
+Only load `.pkl`/`.joblib` files from trusted sources; deserialization can execute code.
+
+## Current progress
+
+The English word + character Logistic Regression model is integrated (held-out test macro-F1: **0.7320**), and all 9 model-manager tests pass. Dutch, Italian, and Farsi models remain pending; their trained files and verified preprocessing/label mappings are needed before those languages can produce predictions.
