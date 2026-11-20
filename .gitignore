@@ -1,0 +1,5 @@
+# Ignore generated model artifacts and local experiment outputs.
+outputs/
+*.joblib
+__pycache__/
+.ipynb_checkpoints/
