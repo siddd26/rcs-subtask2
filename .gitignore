@@ -1,5 +1,7 @@
 # Ignore generated model artifacts and local experiment outputs.
 outputs/
+env/
 *.joblib
+!models/english/english_model.joblib
 __pycache__/
 .ipynb_checkpoints/
