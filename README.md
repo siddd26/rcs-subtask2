@@ -40,7 +40,24 @@ Open `http://127.0.0.1:8000/docs` for the interactive API. `POST /predict` accep
 {"text": "A sufficiently long English comment to detect."}
 ```
 
-Set `"language": "EN"` (or `NL`, `IT`, `FA`) in the request to bypass automatic detection. Missing language models return HTTP 503; short/uncertain detection and unsupported language codes return HTTP 422.
+To skip language detection, include a language code:
+
+```json
+{"text": "Short text", "language": "EN"}
+```
+
+A successful request returns the same fields for each model:
+
+```json
+{
+  "language": "EN",
+  "model": "English Hate Speech Model",
+  "prediction": "Not Hate Speech",
+  "confidence": 0.83
+}
+```
+
+If a model is not configured or its file is missing, the API returns HTTP `503` with a `detail` message explaining the issue. Short or uncertain automatic detection, blank text, and unsupported language codes return HTTP `422`. Dutch, Italian, and Farsi models are not integrated yet.
 
 Use the manager from Python:
 
