@@ -9,15 +9,17 @@ This repository contains our subgroup's work on hate-speech detection for the St
 - `models/best_hate_speech_model.pkl` — fitted word + character TF-IDF Logistic Regression pipeline with the best held-out macro-F1 among the models tested so far.
 - `models/english/english_model.joblib` — byte-for-byte copy of the existing English Logistic Regression pipeline for the unified manager.
 - `model_manager.py` — language detection, model routing, and prediction API.
+- `app.py` — minimal FastAPI prediction endpoint.
 - `tests/test_model_manager.py` — tests for language routing, the available English model, and missing-model errors.
+- `tests/test_api.py` — tests for API responses, validation, and error status codes.
 
 The notebooks use the original task labels: `no`, `yes_implicit`, and `yes_explicit`. Any binary experiments should document how those labels are mapped.
 
-## Unified model manager
+## Unified model manager and API
 
 The English pipeline is integrated and preserves the notebook's English cleaning and word/character TF-IDF pipeline. Dutch (`NL`), Italian (`IT`), and Farsi (`FA`) are recognized by language detection but cannot produce predictions until their team's trained model artifacts and integration metadata are added. No placeholder model is used.
 
-The repository virtual environment is `env/`. To recreate it and install the base dependencies on Windows:
+The repository virtual environment is `env/`. To recreate it and install the dependencies on Windows:
 
 ```powershell
 py -3.9 -m venv env
@@ -25,6 +27,20 @@ py -3.9 -m venv env
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
+
+Start the API from the repository root:
+
+```powershell
+uvicorn app:app --reload
+```
+
+Open `http://127.0.0.1:8000/docs` for the interactive API. `POST /predict` accepts JSON such as:
+
+```json
+{"text": "A sufficiently long English comment to detect."}
+```
+
+Set `"language": "EN"` (or `NL`, `IT`, `FA`) in the request to bypass automatic detection. Missing language models return HTTP 503; short/uncertain detection and unsupported language codes return HTTP 422.
 
 Use the manager from Python:
 
@@ -52,4 +68,4 @@ Only load `.pkl`/`.joblib` files from trusted sources; deserialization can execu
 
 ## Current progress
 
-The English word + character Logistic Regression model is integrated (held-out test macro-F1: **0.7320**), and all 9 model-manager tests pass. Dutch, Italian, and Farsi models remain pending; their trained files and verified preprocessing/label mappings are needed before those languages can produce predictions.
+The English word + character Logistic Regression model is integrated (held-out test macro-F1: **0.7320**), with API and model-manager tests covering the available model and missing-model responses. Dutch, Italian, and Farsi models remain pending; their trained files and verified preprocessing/label mappings are needed before those languages can produce predictions.
