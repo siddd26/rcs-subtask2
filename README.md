@@ -1,52 +1,66 @@
-# SemEval 2027 Task 8 — Subtask 2: Hate Speech
+# Multilingual Hate-Speech Detection
 
-This repository contains our subgroup's work on hate-speech detection for the StereoQueerEval dataset.
+This project develops and integrates language-specific models for hate-speech detection on the StereoQueerEval data, as part of SemEval 2027 Task 8, Subtask 2. A FastAPI endpoint routes each comment to its language model. English is currently integrated; Dutch, Italian, and Farsi models are still pending.
 
-## Repository layout
+## Languages and evaluation
 
-- `StereoQueerEval_training/` — source TSV files supplied for the task.
-- `notebooks/ENG/` — English hate-speech notebook. Add other language notebooks in matching folders, such as `notebooks/IT/` and `notebooks/NL/`.
-- `models/best_hate_speech_model.pkl` — fitted word + character TF-IDF Logistic Regression pipeline with the best held-out macro-F1 among the models tested so far.
-- `models/english/english_model.joblib` — byte-for-byte copy of the existing English Logistic Regression pipeline for the unified manager.
-- `model_manager.py` — language detection, model routing, and prediction API.
-- `app.py` — minimal FastAPI prediction endpoint.
-- `tests/test_model_manager.py` — tests for language routing, the available English model, and missing-model errors.
-- `tests/test_api.py` — tests for API responses, validation, and error status codes.
+The table reports each team's held-out **test macro-F1**. Add the model name and score after evaluating each language. Do not enter a score until the corresponding trained model has been evaluated.
 
-The notebooks use the original task labels: `no`, `yes_implicit`, and `yes_explicit`. Any binary experiments should document how those labels are mapped.
+| Language | Code | Model name | Test macro-F1 |
+|---|---|---|---:|
+| English | EN | Logistic Regression (word + character TF-IDF) | 0.7320 |
+| Dutch | NL | To be added |  |
+| Italian | IT | To be added |  |
+| Farsi (Persian) | FA | To be added |  |
 
-## Unified model manager and API
+English's binary model maps `no` to **Not Hate Speech** and `yes_implicit` / `yes_explicit` to **Hate Speech**. For reproducible comparisons, record the test split and evaluation method alongside new scores; do not compare scores calculated with different metrics.
 
-The English pipeline is integrated and preserves the notebook's English cleaning and word/character TF-IDF pipeline. Dutch (`NL`), Italian (`IT`), and Farsi (`FA`) are recognized by language detection but cannot produce predictions until their team's trained model artifacts and integration metadata are added. No placeholder model is used.
+## Quick start
 
-The repository virtual environment is `env/`. To recreate it and install the dependencies on Windows:
+### Requirements
+
+- Windows
+- Python 3.9
+- The project files and model artifacts in this repository
+
+### Install
+
+Run these commands from the repository root in PowerShell:
 
 ```powershell
 py -3.9 -m venv env
 .\env\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
 ```
 
-Start the API from the repository root:
+### Start the API
 
 ```powershell
-uvicorn app:app --reload
+python -m uvicorn app:app --reload
 ```
 
-Open `http://127.0.0.1:8000/docs` for the interactive API. `POST /predict` accepts JSON such as:
+Open [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) to try the endpoint interactively.
+
+## Make a prediction
+
+Send a `POST` request to `/predict` with comment text. The language is detected automatically when `language` is omitted:
 
 ```json
-{"text": "A sufficiently long English comment to detect."}
+{
+  "text": "Everyone deserves equal rights and respect."
+}
 ```
 
-To skip language detection, include a language code:
+For short text or when you already know the language, provide its code:
 
 ```json
-{"text": "Short text", "language": "EN"}
+{
+  "text": "Short text",
+  "language": "EN"
+}
 ```
 
-A successful request returns the same fields for each model:
+The response has the same fields for each model:
 
 ```json
 {
@@ -57,32 +71,50 @@ A successful request returns the same fields for each model:
 }
 ```
 
-If a model is not configured or its file is missing, the API returns HTTP `503` with a `detail` message explaining the issue. Short or uncertain automatic detection, blank text, and unsupported language codes return HTTP `422`. Dutch, Italian, and Farsi models are not integrated yet.
+Supported codes are `EN`, `NL`, `IT`, and `FA`. Automatic detection may ask for a language code if text is too short, ambiguous, or mixed. A model that is not integrated or whose files are missing returns HTTP `503`; invalid or uncertain input returns HTTP `422`. Currently only English requests can be predicted.
 
-Use the manager from Python:
+## How it works
 
-```python
-from model_manager import HateSpeechModelManager
+1. `app.py` validates the request and exposes the `/predict` endpoint.
+2. `model_manager.py` detects or accepts the language, loads that language's model on first use, then caches it.
+3. The selected model applies its configured preprocessing and returns a label, model name, language code, and confidence when available.
 
-manager = HateSpeechModelManager()
-result = manager.predict("A sufficiently long English comment to detect.")
-# Or supply a code explicitly, e.g. manager.predict("Short text", language="EN")
+The English pipeline uses the English cleaning rules from the notebook and its fitted word/character TF-IDF features with Logistic Regression. Do not apply English cleaning to other languages; configure each model with the preprocessing used during its training.
+
+## Add a language model
+
+Before adding a language to `MODEL_REGISTRY` in `model_manager.py`, obtain these details from the model's author:
+
+- The trained model/checkpoint and any separate tokenizer or vectorizer files.
+- The model architecture or factory function if the checkpoint contains only a PyTorch state dictionary.
+- The original text cleaning, tokenization, and other preprocessing.
+- The verified class-ID-to-label mapping.
+- The test macro-F1, test split, and model name for the table above.
+
+The manager has handlers for sklearn pipelines, separate sklearn classifiers and vectorizers, Hugging Face sequence classifiers, TorchScript models, and custom PyTorch state dictionaries. Install extra PyTorch/Transformers dependencies only if a contributed model requires them. Do not add placeholder models or report predictions before loading and testing the real artifact.
+
+Only load `.pkl` and `.joblib` files from trusted sources because deserializing them can execute code.
+
+## Repository layout
+
+```text
+StereoQueerEval_training/   Supplied language datasets
+notebooks/ENG/              English analysis and model experiments
+models/                     Saved English models
+model_manager.py            Language detection and model routing
+app.py                      FastAPI prediction endpoint
+tests/                      Model-manager and API tests
+requirements.txt            Python dependencies
 ```
 
-Automatic detection rejects short or ambiguous text and separately checks confidently detected sentence languages for mixed supported-language input; supply `EN`, `NL`, `IT`, or `FA` explicitly in those cases. Results always contain `language`, `model`, `prediction`, and `confidence`; confidence is `None` when the selected estimator has no probability API.
+Run the test suite from the repository root:
 
-The manager supports sklearn pipelines or separate classifier/vectorizer files, Hugging Face sequence classifiers with their tokenizer, TorchScript models with a tokenizer, and custom PyTorch state dictionaries with a configured model factory. Add the language entry to `MODEL_REGISTRY` in `model_manager.py` only after verifying the original preprocessing, required model/tokenizer files, architecture, and class-to-label mapping:
+```powershell
+python -m unittest discover -s tests -v
+```
 
-- sklearn pipeline: `type="sklearn_pipeline"` and `path`; the saved pipeline should contain its fitted vectorizer and estimator.
-- Separate sklearn files: `type="sklearn_separate"`, `model_path`, and `vectorizer_path`.
-- Hugging Face: `type="hf_bert"` and the local model directory in `path`; optionally set `tokenizer_path`, `max_length`, and the verified `labels`.
-- TorchScript: `type="torchscript"`, model `path`, and `tokenizer_path`.
-- Custom PyTorch: `type="custom_pytorch"`, `weights_path`, and `model_factory="python.module:build_model"`. Supply the original tokenizer via `tokenizer_path` or a `tokenizer_factory`; the factory must return an adapter callable compatible with the model's input format.
+## Data, citation, and project notes
 
-Set `labels` to the actual model class-ID mapping and `preprocessor` to the original language-specific preprocessing function when preprocessing is not included in the saved pipeline/tokenizer. PyTorch/Transformers are optional and must be installed separately when needed. For a state dictionary, the teammate must provide the Python module and factory that recreates the trained architecture.
+The `StereoQueerEval_training/` directory contains the supplied TSV datasets: English, Dutch, and Italian training files, plus a Farsi development file. The English notebook uses `yt_comment` as input text and `hate_speech` as the label; it documents cleaning, analysis, model selection, and held-out evaluation. Check the dataset's terms and the task organizers' citation requirements before redistributing data or publishing results. Add a project license and formal citation once the team has confirmed the applicable terms.
 
-Only load `.pkl`/`.joblib` files from trusted sources; deserialization can execute code.
-
-## Current progress
-
-The English word + character Logistic Regression model is integrated (held-out test macro-F1: **0.7320**), with API and model-manager tests covering the available model and missing-model responses. Dutch, Italian, and Farsi models remain pending; their trained files and verified preprocessing/label mappings are needed before those languages can produce predictions.
+This README follows the practical documentation principles in the [UC Berkeley Library guide to writing good documentation](https://guides.lib.berkeley.edu/how-to-write-good-documentation): project overview, installation, a runnable example, API behavior, reproducibility, and contributor information.
