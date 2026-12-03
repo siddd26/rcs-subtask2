@@ -21,6 +21,13 @@ MODEL_REGISTRY: dict[str, dict[str, Any]] = {
         "preprocessor": "english",
         "labels": {0: "Not Hate Speech", 1: "Hate Speech"},
     },
+    "FA": {
+        "name": "Farsi Hate Speech Model (E5-Large + LogReg)",
+        "type": "sklearn_pipeline",
+        "path": "models/farsi/farsi_e5_logreg.joblib",
+        "preprocessor": "src.export_persian_model:normalize_persian",
+        "labels": {0: "no", 1: "yes_explicit", 2: "yes_implicit"},
+    },
 }
 
 LANGUAGE_NAMES = {
