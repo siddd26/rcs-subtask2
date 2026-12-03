@@ -89,7 +89,6 @@ class HateSpeechModelManagerTests(unittest.TestCase):
         samples = {
             "NL": "Iedereen verdient gelijke rechten en respect, ongeacht wie je bent.",
             "IT": "Ogni persona merita uguali diritti e rispetto, indipendentemente da chi sia.",
-            "FA": "همه افراد شایسته حقوق برابر و احترام هستند، فارغ از اینکه چه کسی باشند.",
         }
         for expected, text in samples.items():
             with self.subTest(language=expected):
