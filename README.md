@@ -45,22 +45,32 @@ Open [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) to try the endpoin
 
 ## Make a prediction
 
-Send a `POST` request to `/predict` with comment text. The language is detected automatically when `language` is omitted:
+Send a `POST` request to `/predict` with comment text. If you know the language, include its code. This is recommended for short or misspelled text:
 
 ```json
 {
-  "text": "Everyone deserves equal rights and respect."
-}
-```
-
-For short text or when you already know the language, provide its code:
-
-```json
-{
-  "text": "Short text",
+  "text": "i dont respect you at al. and i dont like you",
   "language": "EN"
 }
 ```
+
+You can omit `language` to request automatic detection:
+
+```json
+{
+  "text": "i dont respect you at al. and i dont like you"
+}
+```
+
+Automatic detection can be uncertain, particularly for short text, spelling mistakes, or mixed-language comments. For example, the text above may be detected as Catalan (`ca`) instead of English, and the API returns HTTP `422` asking you to pass `language` explicitly:
+
+```json
+{
+  "detail": "Language detection is uncertain (ca: 0.71). Pass language='EN', 'NL', 'IT', or 'FA' explicitly."
+}
+```
+
+The detection result and confidence can vary; if the request returns this error, retry with the correct language code.
 
 The response includes the predicted-class confidence and a hate score:
 
