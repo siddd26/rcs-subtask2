@@ -1,0 +1,11 @@
+{
+    "task": "Subtask B - Hate Speech Detection",
+    "language": "Dutch",
+    "input_column": "yt_comment_clean",
+    "text_input": "Pre-cleaned comment text",
+    "max_length": 128,
+    "truncation": true,
+    "padding": "max_length",
+    "tokenizer": "GroNLP/bert-base-dutch-cased",
+    "raw_text_cleaning": "The training notebook uses yt_comment_clean. The raw-to-clean transformation is not documented in this notebook. Supply pre-cleaned text at inference."
+}
