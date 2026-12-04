@@ -33,12 +33,16 @@ class HateSpeechModelManagerTests(unittest.TestCase):
         text = "Everyone deserves equal rights and respect, regardless of who they are."
         result = self.manager.predict(text)
         self.assertEqual(
-            set(result), {"language", "model", "prediction", "confidence"}
+            set(result),
+            {"language", "model", "prediction", "confidence", "hate_score"},
         )
         self.assertEqual(result["language"], "EN")
         self.assertEqual(result["model"], "English Hate Speech Model")
         self.assertIn(result["prediction"], {"Not Hate Speech", "Hate Speech"})
         self.assertIsInstance(result["confidence"], float)
+        self.assertIsInstance(result["hate_score"], float)
+        self.assertGreaterEqual(result["hate_score"], 0.0)
+        self.assertLessEqual(result["hate_score"], 1.0)
         model_path = (
             Path(__file__).resolve().parents[1]
             / "models"
@@ -50,6 +54,11 @@ class HateSpeechModelManagerTests(unittest.TestCase):
         class_id = int(english_model.predict([cleaned_text])[0])
         expected = {0: "Not Hate Speech", 1: "Hate Speech"}[class_id]
         self.assertEqual(result["prediction"], expected)
+        probabilities = english_model.predict_proba([cleaned_text])[0]
+        class_one_index = list(english_model.classes_).index(1)
+        self.assertAlmostEqual(
+            result["hate_score"], float(probabilities[class_one_index])
+        )
 
     def test_manual_language_skips_detection(self):
         with patch.object(
@@ -57,6 +66,45 @@ class HateSpeechModelManagerTests(unittest.TestCase):
         ):
             result = self.manager.predict("This is an English comment.", language="en")
         self.assertEqual(result["language"], "EN")
+
+    def test_dutch_preprocessing_normalizes_whitespace_only(self):
+        self.assertEqual(
+            self.manager._clean_dutch("  Iedereen \n verdient   respect!  "),
+            "Iedereen verdient respect!",
+        )
+
+    def test_torch_hate_score_sums_all_hate_class_probabilities(self):
+        import torch
+
+        class FakeTokenizer:
+            def __call__(self, text, **kwargs):
+                return {"input_ids": torch.tensor([[1]], dtype=torch.long)}
+
+        class FakeModel:
+            def __call__(self, input_ids):
+                logits = torch.log(
+                    torch.tensor([[0.2, 0.3, 0.5]], device=input_ids.device)
+                )
+                return {"logits": logits}
+
+        loaded = {
+            "config": {
+                "preprocessor": "dutch",
+                "max_length": 128,
+                "hate_class_ids": [1, 2],
+            },
+            "tokenizer": FakeTokenizer(),
+            "model": FakeModel(),
+            "device": torch.device("cpu"),
+        }
+
+        class_id, confidence, hate_score = self.manager._predict_torch(
+            loaded, "Geen haat."
+        )
+
+        self.assertEqual(class_id, 2)
+        self.assertAlmostEqual(confidence, 0.5)
+        self.assertAlmostEqual(hate_score, 0.8)
 
     def test_pkl_pipeline_loads_and_is_cached(self):
         project_root = Path(__file__).resolve().parents[1]
@@ -81,7 +129,6 @@ class HateSpeechModelManagerTests(unittest.TestCase):
 
     def test_other_languages_are_detected_but_report_missing_models(self):
         samples = {
-            "NL": "Iedereen verdient gelijke rechten en respect, ongeacht wie je bent.",
             "IT": "Ogni persona merita uguali diritti e rispetto, indipendentemente da chi sia.",
             "FA": "همه افراد شایسته حقوق برابر و احترام هستند، فارغ از اینکه چه کسی باشند.",
         }

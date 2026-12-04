@@ -14,4 +14,4 @@ Place language-specific notebooks and their supporting experiment files here:
 - `Dutch/results/` — Dutch evaluation metrics, reports, and confusion matrices.
 - `IT/` and `FA/` — add language work here when those notebooks are available.
 
-The deployable Dutch BERTje checkpoint and tokenizer are stored separately under `../models/dutch/bertje_subtask_B_best/`. The checkpoint predicts the three original Dutch labels (`no`, `yes_explicit`, `yes_implicit`). Its saved configuration expects pre-cleaned `yt_comment_clean` input; raw-text preprocessing still needs to be documented before adding it to the API.
+The deployable Dutch BERTje checkpoint and tokenizer are stored separately under `../models/dutch/bertje_subtask_B_best/` and are integrated into the API. The checkpoint predicts the three original Dutch labels (`no`, `yes_explicit`, `yes_implicit`). Inference applies the whitespace normalization from the existing Dutch preprocessing notebook without changing case or punctuation.
