@@ -1,5 +1,3 @@
-import pickle
-import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -45,7 +43,7 @@ class HateSpeechModelManagerTests(unittest.TestCase):
             Path(__file__).resolve().parents[1]
             / "models"
             / "english"
-            / "english_model.joblib"
+            / "model_ENG.joblib"
         )
         english_model = joblib.load(model_path)
         cleaned_text = self.manager._clean_english(text)
@@ -62,29 +60,24 @@ class HateSpeechModelManagerTests(unittest.TestCase):
 
     def test_pkl_pipeline_loads_and_is_cached(self):
         project_root = Path(__file__).resolve().parents[1]
-        source_path = project_root / "models" / "english" / "english_model.joblib"
-        trained_model = joblib.load(source_path)
-        with tempfile.TemporaryDirectory() as directory:
-            pkl_path = Path(directory) / "english_model.pkl"
-            with pkl_path.open("wb") as model_file:
-                pickle.dump(trained_model, model_file)
-            manager = HateSpeechModelManager(
-                {
-                    "EN": {
-                        "name": "English PKL Pipeline",
-                        "type": "sklearn_pipeline",
-                        "path": str(pkl_path),
-                        "preprocessor": "english",
-                        "labels": {0: "Not Hate Speech", 1: "Hate Speech"},
-                    }
+        pkl_path = project_root / "models" / "english" / "model_ENG.pkl"
+        manager = HateSpeechModelManager(
+            {
+                "EN": {
+                    "name": "English PKL Pipeline",
+                    "type": "sklearn_pipeline",
+                    "path": str(pkl_path),
+                    "preprocessor": "english",
+                    "labels": {0: "Not Hate Speech", 1: "Hate Speech"},
                 }
-            )
-            self.assertFalse(manager._loaded_models)
-            result = manager.predict("Short manually selected text.", "EN")
-            self.assertEqual(result["model"], "English PKL Pipeline")
-            loaded_model = manager._loaded_models["EN"]["model"]
-            manager.predict("Another manually selected text.", "EN")
-            self.assertIs(manager._loaded_models["EN"]["model"], loaded_model)
+            }
+        )
+        self.assertFalse(manager._loaded_models)
+        result = manager.predict("Short manually selected text.", "EN")
+        self.assertEqual(result["model"], "English PKL Pipeline")
+        loaded_model = manager._loaded_models["EN"]["model"]
+        manager.predict("Another manually selected text.", "EN")
+        self.assertIs(manager._loaded_models["EN"]["model"], loaded_model)
 
     def test_other_languages_are_detected_but_report_missing_models(self):
         samples = {

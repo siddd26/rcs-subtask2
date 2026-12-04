@@ -101,9 +101,9 @@ Only load `.pkl` and `.joblib` files from trusted sources because deserializing 
 
 ```text
 StereoQueerEval_training/   Supplied language datasets
-notebooks/ENG/              English analysis and model experiments
+notebooks/ENG/              English EDA, preprocessing, and modeling notebooks
 notebooks/Dutch/            Dutch Task B analysis, preprocessing and experiments
-models/english/             English sklearn model
+models/english/             English model_ENG.joblib and model_ENG.pkl artifacts
 models/dutch/bertje_subtask_B_best/  Dutch BERTje checkpoint and tokenizer
 model_manager.py            Language detection and model routing
 app.py                      FastAPI prediction endpoint
@@ -119,6 +119,6 @@ python -m unittest discover -s tests -v
 
 ## Data, citation, and project notes
 
-The `StereoQueerEval_training/` directory contains the supplied TSV datasets: English, Dutch, and Italian training files, plus a Farsi development file. The Dutch work includes copied original/cleaned data and fixed train, validation, and test splits under `notebooks/Dutch/data/`; its saved test metrics and reports are under `notebooks/Dutch/results/`. The English notebook uses `yt_comment` as input text and `hate_speech` as the label; it documents cleaning, analysis, model selection, and held-out evaluation. Check the dataset's terms and the task organizers' citation requirements before redistributing data or publishing results. Add a project license and formal citation once the team has confirmed the applicable terms.
+The `StereoQueerEval_training/` directory contains the supplied TSV datasets: English, Dutch, and Italian training files, plus a Farsi development file. The Dutch work includes copied original/cleaned data and fixed train, validation, and test splits under `notebooks/Dutch/data/`; its saved test metrics and reports are under `notebooks/Dutch/results/`. The English workflow is split into EDA, preprocessing, and baseline-modeling notebooks; it uses `yt_comment` as input text and `hate_speech` as the label. Run `02_TaskB_Preprocessing.ipynb` before `03_TaskB_Baseline_Modeling.ipynb`; prepared splits are written to the ignored `outputs/` directory. Check the dataset's terms and the task organizers' citation requirements before redistributing data or publishing results. Add a project license and formal citation once the team has confirmed the applicable terms.
 
 This README follows the practical documentation principles in the [UC Berkeley Library guide to writing good documentation](https://guides.lib.berkeley.edu/how-to-write-good-documentation): project overview, installation, a runnable example, API behavior, reproducibility, and contributor information.

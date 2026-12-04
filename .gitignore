@@ -3,5 +3,6 @@ outputs/
 env/
 *.joblib
 !models/english/english_model.joblib
+!models/english/model_ENG.joblib
 __pycache__/
 .ipynb_checkpoints/

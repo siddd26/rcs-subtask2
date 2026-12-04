@@ -17,7 +17,7 @@ MODEL_REGISTRY: dict[str, dict[str, Any]] = {
     "EN": {
         "name": "English Hate Speech Model",
         "type": "sklearn_pipeline",
-        "path": "models/english/english_model.joblib",
+        "path": "models/english/model_ENG.joblib",
         "preprocessor": "english",
         "labels": {0: "Not Hate Speech", 1: "Hate Speech"},
     },
@@ -184,7 +184,7 @@ class HateSpeechModelManager:
 
     @staticmethod
     def _clean_english(text: str) -> str:
-        """Match clean_text() in notebooks/ENG/hate-speech_ENG.ipynb."""
+        """Match clean_text() in notebooks/ENG/02_TaskB_Preprocessing.ipynb."""
         text = text.lower()
         text = re.sub(r"\[(?:url|channel|email)\]", " ", text)
         text = re.sub(r"https?://\S+|www\.\S+|@\w+", " ", text)
