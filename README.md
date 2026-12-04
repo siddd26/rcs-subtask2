@@ -1,6 +1,6 @@
 # Multilingual Hate-Speech Detection
 
-This project develops and integrates language-specific models for hate-speech detection on the StereoQueerEval data, as part of SemEval 2027 Task 8, Subtask 2. A FastAPI endpoint routes each comment to its language model. English is currently integrated; Dutch, Italian, and Farsi models are still pending.
+This project develops and integrates language-specific models for hate-speech detection on the StereoQueerEval data, as part of SemEval 2027 Task 8, Subtask 2. A FastAPI endpoint routes each comment to its language model. English is integrated into the API. A trained Dutch BERTje model and its experiment files are now in the repository, but Dutch is not yet connected to the API. Italian and Farsi models are still pending.
 
 ## Languages and evaluation
 
@@ -9,11 +9,13 @@ The table reports each team's held-out **test macro-F1**. Add the model name and
 | Language | Code | Model name | Test macro-F1 |
 |---|---|---|---:|
 | English | EN | Logistic Regression (word + character TF-IDF) | 0.7320 |
-| Dutch | NL | To be added |  |
+| Dutch | NL | BERTje (GroNLP/bert-base-dutch-cased) | 0.5331* |
 | Italian | IT | To be added |  |
 | Farsi (Persian) | FA | To be added |  |
 
 English's binary model maps `no` to **Not Hate Speech** and `yes_implicit` / `yes_explicit` to **Hate Speech**. For reproducible comparisons, record the test split and evaluation method alongside new scores; do not compare scores calculated with different metrics.
+
+The Dutch score is the three-class macro-F1 from `notebooks/Dutch/results/bertje_subtask_B/bertje_test_metrics.json`. The Dutch comparison CSV reports a different value (0.5259); reconcile these results before treating scores across languages as directly comparable. Dutch class labels are `no`, `yes_explicit`, and `yes_implicit`, unlike the English model's binary labels.
 
 ## Quick start
 
@@ -71,7 +73,7 @@ The response has the same fields for each model:
 }
 ```
 
-Supported codes are `EN`, `NL`, `IT`, and `FA`. Automatic detection may ask for a language code if text is too short, ambiguous, or mixed. A model that is not integrated or whose files are missing returns HTTP `503`; invalid or uncertain input returns HTTP `422`. Currently only English requests can be predicted.
+Language codes are `EN`, `NL`, `IT`, and `FA`. Automatic detection may ask for a language code if text is too short, ambiguous, or mixed. A model that is not integrated or whose files are missing returns HTTP `503`; invalid or uncertain input returns HTTP `422`. Currently only English requests can be predicted through the API.
 
 ## How it works
 
@@ -79,7 +81,7 @@ Supported codes are `EN`, `NL`, `IT`, and `FA`. Automatic detection may ask for 
 2. `model_manager.py` detects or accepts the language, loads that language's model on first use, then caches it.
 3. The selected model applies its configured preprocessing and returns a label, model name, language code, and confidence when available.
 
-The English pipeline uses the English cleaning rules from the notebook and its fitted word/character TF-IDF features with Logistic Regression. Do not apply English cleaning to other languages; configure each model with the preprocessing used during its training.
+The English pipeline uses the English cleaning rules from the notebook and its fitted word/character TF-IDF features with Logistic Regression. The Dutch BERTje model uses the `GroNLP/bert-base-dutch-cased` tokenizer, maximum length 128, and three task labels. Its saved preprocessing configuration requires pre-cleaned `yt_comment_clean` text; the raw-to-clean transformation is not documented, so this model must not be exposed for raw comments until that preprocessing is supplied and verified. Do not apply English cleaning to other languages.
 
 ## Add a language model
 
@@ -91,7 +93,7 @@ Before adding a language to `MODEL_REGISTRY` in `model_manager.py`, obtain these
 - The verified class-ID-to-label mapping.
 - The test macro-F1, test split, and model name for the table above.
 
-The manager has handlers for sklearn pipelines, separate sklearn classifiers and vectorizers, Hugging Face sequence classifiers, TorchScript models, and custom PyTorch state dictionaries. Install extra PyTorch/Transformers dependencies only if a contributed model requires them. Do not add placeholder models or report predictions before loading and testing the real artifact.
+The manager has handlers for sklearn pipelines, separate sklearn classifiers and vectorizers, Hugging Face sequence classifiers, TorchScript models, and custom PyTorch state dictionaries. The Dutch Hugging Face checkpoint is stored at `models/dutch/bertje_subtask_B_best/`. To connect it, configure the Dutch model entry with the verified label mapping and preprocessing, and install the compatible Transformers dependency alongside PyTorch. Do not add placeholder models or report predictions before loading and testing the real artifact.
 
 Only load `.pkl` and `.joblib` files from trusted sources because deserializing them can execute code.
 
@@ -100,7 +102,9 @@ Only load `.pkl` and `.joblib` files from trusted sources because deserializing 
 ```text
 StereoQueerEval_training/   Supplied language datasets
 notebooks/ENG/              English analysis and model experiments
-models/                     Saved English models
+notebooks/Dutch/            Dutch Task B analysis, preprocessing and experiments
+models/english/             English sklearn model
+models/dutch/bertje_subtask_B_best/  Dutch BERTje checkpoint and tokenizer
 model_manager.py            Language detection and model routing
 app.py                      FastAPI prediction endpoint
 tests/                      Model-manager and API tests
@@ -115,6 +119,6 @@ python -m unittest discover -s tests -v
 
 ## Data, citation, and project notes
 
-The `StereoQueerEval_training/` directory contains the supplied TSV datasets: English, Dutch, and Italian training files, plus a Farsi development file. The English notebook uses `yt_comment` as input text and `hate_speech` as the label; it documents cleaning, analysis, model selection, and held-out evaluation. Check the dataset's terms and the task organizers' citation requirements before redistributing data or publishing results. Add a project license and formal citation once the team has confirmed the applicable terms.
+The `StereoQueerEval_training/` directory contains the supplied TSV datasets: English, Dutch, and Italian training files, plus a Farsi development file. The Dutch work includes copied original/cleaned data and fixed train, validation, and test splits under `notebooks/Dutch/data/`; its saved test metrics and reports are under `notebooks/Dutch/results/`. The English notebook uses `yt_comment` as input text and `hate_speech` as the label; it documents cleaning, analysis, model selection, and held-out evaluation. Check the dataset's terms and the task organizers' citation requirements before redistributing data or publishing results. Add a project license and formal citation once the team has confirmed the applicable terms.
 
 This README follows the practical documentation principles in the [UC Berkeley Library guide to writing good documentation](https://guides.lib.berkeley.edu/how-to-write-good-documentation): project overview, installation, a runnable example, API behavior, reproducibility, and contributor information.
