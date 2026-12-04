@@ -1,6 +1,6 @@
 # Multilingual Hate-Speech Detection
 
-This project develops and integrates language-specific models for hate-speech detection on the StereoQueerEval data, as part of SemEval 2027 Task 8, Subtask 2. A FastAPI endpoint routes each comment to its language model. English is integrated into the API. A trained Dutch BERTje model and its experiment files are now in the repository, but Dutch is not yet connected to the API. Italian and Farsi models are still pending.
+This project develops and integrates language-specific models for hate-speech detection on the StereoQueerEval data, as part of SemEval 2027 Task 8, Subtask 2. A FastAPI endpoint routes each comment to its language model. English and Dutch (BERTje) are integrated into the API. Italian and Farsi models are still pending.
 
 ## Languages and evaluation
 
@@ -62,26 +62,29 @@ For short text or when you already know the language, provide its code:
 }
 ```
 
-The response has the same fields for each model:
+The response includes the predicted-class confidence and a hate score:
 
 ```json
 {
   "language": "EN",
   "model": "English Hate Speech Model",
   "prediction": "Not Hate Speech",
-  "confidence": 0.83
+  "confidence": 0.83,
+  "hate_score": 0.17
 }
 ```
 
-Language codes are `EN`, `NL`, `IT`, and `FA`. Automatic detection may ask for a language code if text is too short, ambiguous, or mixed. A model that is not integrated or whose files are missing returns HTTP `503`; invalid or uncertain input returns HTTP `422`. Currently only English requests can be predicted through the API.
+`confidence` is the probability of the predicted class. `hate_score` is the probability of a hate class: English class 1, or the sum of Dutch `yes_explicit` and `yes_implicit` probabilities.
+
+Language codes are `EN`, `NL`, `IT`, and `FA`. Automatic detection may ask for a language code if text is too short, ambiguous, or mixed. A model that is not integrated or whose files are missing returns HTTP `503`; invalid or uncertain input returns HTTP `422`. English and Dutch requests can currently be predicted through the API.
 
 ## How it works
 
 1. `app.py` validates the request and exposes the `/predict` endpoint.
 2. `model_manager.py` detects or accepts the language, loads that language's model on first use, then caches it.
-3. The selected model applies its configured preprocessing and returns a label, model name, language code, and confidence when available.
+3. The selected model applies its configured preprocessing and returns a label, model name, language code, predicted-class confidence, and hate score when probabilities are available.
 
-The English pipeline uses the English cleaning rules from the notebook and its fitted word/character TF-IDF features with Logistic Regression. The Dutch BERTje model uses the `GroNLP/bert-base-dutch-cased` tokenizer, maximum length 128, and three task labels. Its saved preprocessing configuration requires pre-cleaned `yt_comment_clean` text; the raw-to-clean transformation is not documented, so this model must not be exposed for raw comments until that preprocessing is supplied and verified. Do not apply English cleaning to other languages.
+The English pipeline uses the English cleaning rules from the notebook and its fitted word/character TF-IDF features with Logistic Regression. The Dutch BERTje model uses the local `GroNLP/bert-base-dutch-cased` tokenizer, maximum length 128, and the original three labels (`no`, `yes_explicit`, and `yes_implicit`). Dutch preprocessing only normalizes whitespace (collapses consecutive whitespace and trims the ends), matching the existing Dutch preprocessing notebook; it preserves casing and punctuation. Do not apply English cleaning to other languages.
 
 ## Add a language model
 
@@ -93,7 +96,7 @@ Before adding a language to `MODEL_REGISTRY` in `model_manager.py`, obtain these
 - The verified class-ID-to-label mapping.
 - The test macro-F1, test split, and model name for the table above.
 
-The manager has handlers for sklearn pipelines, separate sklearn classifiers and vectorizers, Hugging Face sequence classifiers, TorchScript models, and custom PyTorch state dictionaries. The Dutch Hugging Face checkpoint is stored at `models/dutch/bertje_subtask_B_best/`. To connect it, configure the Dutch model entry with the verified label mapping and preprocessing, and install the compatible Transformers dependency alongside PyTorch. Do not add placeholder models or report predictions before loading and testing the real artifact.
+The manager has handlers for sklearn pipelines, separate sklearn classifiers and vectorizers, Hugging Face sequence classifiers, TorchScript models, and custom PyTorch state dictionaries. The integrated Dutch BERTje checkpoint and tokenizer are stored at `models/dutch/bertje_subtask_B_best/`. Italian and Farsi should only be added after their model artifacts, preprocessing, and label mappings are verified.
 
 Only load `.pkl` and `.joblib` files from trusted sources because deserializing them can execute code.
 
@@ -111,10 +114,11 @@ tests/                      Model-manager and API tests
 requirements.txt            Python dependencies
 ```
 
-Run the test suite from the repository root:
+Run the test suite from the repository root and append its output to `tests/test_log.txt`:
 
 ```powershell
-python -m unittest discover -s tests -v
+"=== $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss zzz') ===" | Tee-Object -FilePath tests\test_log.txt -Append
+python -m unittest discover -s tests -v 2>&1 | Tee-Object -FilePath tests\test_log.txt -Append
 ```
 
 ## Data, citation, and project notes

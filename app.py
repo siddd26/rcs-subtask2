@@ -36,7 +36,16 @@ class PredictionResponse(BaseModel):
     language: str
     model: str
     prediction: str
-    confidence: Optional[float]
+    confidence: Optional[float] = Field(
+        ..., description="Probability of the predicted class."
+    )
+    hate_score: Optional[float] = Field(
+        ...,
+        description=(
+            "Probability of any hate class. For Dutch, explicit and implicit "
+            "hate probabilities are added."
+        ),
+    )
 
 
 @app.post("/predict", response_model=PredictionResponse)

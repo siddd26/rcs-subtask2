@@ -22,12 +22,16 @@ class HateSpeechApiTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         result = response.json()
         self.assertEqual(
-            set(result), {"language", "model", "prediction", "confidence"}
+            set(result),
+            {"language", "model", "prediction", "confidence", "hate_score"},
         )
         self.assertEqual(result["language"], "EN")
         self.assertEqual(result["model"], "English Hate Speech Model")
         self.assertIn(result["prediction"], {"Not Hate Speech", "Hate Speech"})
         self.assertIsInstance(result["confidence"], float)
+        self.assertIsInstance(result["hate_score"], float)
+        self.assertGreaterEqual(result["hate_score"], 0.0)
+        self.assertLessEqual(result["hate_score"], 1.0)
 
     def test_manual_language_selection_accepts_short_text(self):
         response = self.client.post(
@@ -36,18 +40,22 @@ class HateSpeechApiTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["language"], "EN")
 
-    def test_missing_language_model_returns_service_unavailable(self):
+    def test_auto_detects_and_predicts_with_dutch_bertje(self):
         response = self.client.post(
             "/predict",
             json={
                 "text": "Iedereen verdient gelijke rechten en respect.",
-                "language": "NL",
             },
         )
-        self.assertEqual(response.status_code, 503)
-        self.assertIn(
-            "No Dutch (NL) model is integrated yet", response.json()["detail"]
-        )
+        self.assertEqual(response.status_code, 200)
+        result = response.json()
+        self.assertEqual(result["language"], "NL")
+        self.assertEqual(result["model"], "Dutch BERTje Hate Speech Model")
+        self.assertIn(result["prediction"], {"no", "yes_explicit", "yes_implicit"})
+        self.assertIsInstance(result["confidence"], float)
+        self.assertIsInstance(result["hate_score"], float)
+        self.assertGreaterEqual(result["hate_score"], 0.0)
+        self.assertLessEqual(result["hate_score"], 1.0)
 
     def test_missing_model_file_returns_actionable_service_unavailable(self):
         manager = HateSpeechModelManager(

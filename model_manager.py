@@ -11,8 +11,7 @@ from typing import Any, Callable, Mapping, Optional
 ROOT_DIR = Path(__file__).resolve().parent
 SUPPORTED_LANGUAGES = {"EN", "NL", "IT", "FA"}
 
-# English is the only integrated model currently available. Add another
-# language only after its model, preprocessing, and label mapping are confirmed.
+# Add a language only after its model, preprocessing, and label mapping are confirmed.
 MODEL_REGISTRY: dict[str, dict[str, Any]] = {
     "EN": {
         "name": "English Hate Speech Model",
@@ -20,6 +19,19 @@ MODEL_REGISTRY: dict[str, dict[str, Any]] = {
         "path": "models/english/model_ENG.joblib",
         "preprocessor": "english",
         "labels": {0: "Not Hate Speech", 1: "Hate Speech"},
+        "hate_class_ids": [1],
+    },
+    "NL": {
+        "name": "Dutch BERTje Hate Speech Model",
+        "type": "hf_bert",
+        "path": "models/dutch/bertje_subtask_B_best",
+        "tokenizer_path": "models/dutch/bertje_subtask_B_best",
+        "preprocessor": "dutch",
+        "labels": {0: "no", 1: "yes_explicit", 2: "yes_implicit"},
+        "hate_class_ids": [1, 2],
+        "max_length": 128,
+        "truncation": True,
+        "padding": "max_length",
     },
 }
 
@@ -192,12 +204,19 @@ class HateSpeechModelManager:
         text = re.sub(r"[^a-z0-9\s]", " ", text)
         return re.sub(r"\s+", " ", text).strip()
 
+    @staticmethod
+    def _clean_dutch(text: str) -> str:
+        """Match the whitespace normalization in the Dutch preprocessing notebook."""
+        return re.sub(r"\s+", " ", text).strip()
+
     def _preprocess(self, text: str, config: Mapping[str, Any]) -> str:
         preprocessor = config.get("preprocessor")
         if preprocessor is None:
             return text
         if preprocessor == "english":
             return self._clean_english(text)
+        if preprocessor == "dutch":
+            return self._clean_dutch(text)
         return self._import_callable(str(preprocessor))(text)
 
     @staticmethod
@@ -363,7 +382,7 @@ class HateSpeechModelManager:
 
     def _predict_sklearn(
         self, loaded: Mapping[str, Any], text: str
-    ) -> tuple[Any, Optional[float]]:
+    ) -> tuple[Any, Optional[float], Optional[float]]:
         config = loaded["config"]
         processed = self._preprocess(text, config)
         model = loaded["model"]
@@ -374,25 +393,33 @@ class HateSpeechModelManager:
         )
         predicted_class = model.predict(features)[0]
         confidence = None
+        hate_score = None
         if hasattr(model, "predict_proba"):
             probabilities = model.predict_proba(features)[0]
             classes = getattr(model, "classes_", None)
             if classes is not None:
-                for index, class_value in enumerate(classes):
-                    value = (
-                        class_value.item()
-                        if hasattr(class_value, "item")
-                        else class_value
-                    )
-                    predicted = (
-                        predicted_class.item()
-                        if hasattr(predicted_class, "item")
-                        else predicted_class
-                    )
-                    if value == predicted:
+                class_ids = [
+                    class_value.item()
+                    if hasattr(class_value, "item")
+                    else class_value
+                    for class_value in classes
+                ]
+                predicted = (
+                    predicted_class.item()
+                    if hasattr(predicted_class, "item")
+                    else predicted_class
+                )
+                for index, class_id in enumerate(class_ids):
+                    if class_id == predicted:
                         confidence = float(probabilities[index])
-                        break
-        return predicted_class, confidence
+                hate_class_ids = config.get("hate_class_ids")
+                if hate_class_ids is not None:
+                    hate_score = sum(
+                        float(probabilities[index])
+                        for index, class_id in enumerate(class_ids)
+                        if class_id in hate_class_ids
+                    )
+        return predicted_class, confidence, hate_score
 
     @staticmethod
     def _extract_logits(output: Any) -> Any:
@@ -406,7 +433,7 @@ class HateSpeechModelManager:
 
     def _predict_torch(
         self, loaded: Mapping[str, Any], text: str
-    ) -> tuple[int, float]:
+    ) -> tuple[int, float, Optional[float]]:
         import torch
 
         config = loaded["config"]
@@ -414,8 +441,8 @@ class HateSpeechModelManager:
         encoded = loaded["tokenizer"](
             processed,
             return_tensors="pt",
-            truncation=True,
-            padding=True,
+            truncation=config.get("truncation", True),
+            padding=config.get("padding", True),
             max_length=int(config.get("max_length", 256)),
         )
         encoded = {key: value.to(loaded["device"]) for key, value in encoded.items()}
@@ -424,21 +451,28 @@ class HateSpeechModelManager:
         logits = self._extract_logits(output)
         probabilities = torch.softmax(logits, dim=-1)[0]
         class_id = int(torch.argmax(probabilities).item())
-        return class_id, float(probabilities[class_id].item())
+        hate_class_ids = config.get("hate_class_ids")
+        hate_score = None
+        if hate_class_ids is not None:
+            hate_score = sum(
+                float(probabilities[hate_class_id].item())
+                for hate_class_id in hate_class_ids
+            )
+        return class_id, float(probabilities[class_id].item()), hate_score
 
     def predict(
         self, text: str, language: Optional[str] = None
     ) -> dict[str, Any]:
-        """Predict one comment and return a standard four-field result."""
+        """Predict one comment and return a standard result."""
         if not isinstance(text, str) or not text.strip():
             raise ValueError("Input text must be a non-empty string.")
 
         language_code = self.resolve_language(text, language)
         loaded = self._load_model(language_code)
         if loaded["type"] in {"sklearn_pipeline", "sklearn_separate"}:
-            class_id, confidence = self._predict_sklearn(loaded, text)
+            class_id, confidence, hate_score = self._predict_sklearn(loaded, text)
         else:
-            class_id, confidence = self._predict_torch(loaded, text)
+            class_id, confidence, hate_score = self._predict_torch(loaded, text)
 
         return {
             "language": language_code,
@@ -447,6 +481,7 @@ class HateSpeechModelManager:
                 loaded["config"], class_id, loaded["model"]
             ),
             "confidence": confidence,
+            "hate_score": hate_score,
         }
 
 
