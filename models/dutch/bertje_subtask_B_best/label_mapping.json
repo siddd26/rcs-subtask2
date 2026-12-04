@@ -1,0 +1,12 @@
+{
+    "label2id": {
+        "no": 0,
+        "yes_explicit": 1,
+        "yes_implicit": 2
+    },
+    "id2label": {
+        "0": "no",
+        "1": "yes_explicit",
+        "2": "yes_implicit"
+    }
+}
