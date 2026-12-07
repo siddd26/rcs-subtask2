@@ -6,6 +6,11 @@
     "validation": 598,
     "test": 598
   },
+  "exported_model_check": {
+    "model_file": "models/english/model_ENG.joblib",
+    "test_macro_f1": 0.732,
+    "identical_to_rerun_logreg_word_char": true
+  },
   "results": {
     "logreg_word": {
       "model": "Logistic Regression (word TF-IDF)",

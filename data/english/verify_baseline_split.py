@@ -9,6 +9,9 @@ same settings (C/alpha grid chosen on validation, refit on train + validation) a
 compares the test scores with the values saved in that notebook's outputs. The
 notebook and the exported models in models/english/ are not touched.
 
+Also loads the exported best baseline (models/english/model_ENG.joblib) through
+model_manager.HateSpeechModelManager and checks that its test predictions are identical.
+
 Writes results/english_transformers/metrics/baselines_reproduced.json and
 results/english_transformers/predictions/baseline_<name>_test_predictions.tsv.
 """
@@ -31,6 +34,14 @@ from sklearn.svm import LinearSVC
 ROOT = Path(__file__).absolute().parents[2]
 DATA = ROOT / "data" / "english"
 OUT = ROOT / "results" / "english_transformers"
+
+sys.path.insert(0, str(ROOT))
+from model_manager import MODEL_REGISTRY, HateSpeechModelManager  # noqa: E402
+
+
+def prep_registry_path():
+    return MODEL_REGISTRY["EN"]["path"]
+
 
 spec = importlib.util.spec_from_file_location("prep", DATA / "prepare_english_subtask2.py")
 prep = importlib.util.module_from_spec(spec)
@@ -97,7 +108,7 @@ def main() -> int:
     tr, va, te = splits["train"], splits["validation"], splits["test"]
     trva = pd.concat([tr, va])
 
-    results, all_match = {}, True
+    results, all_match, test_predictions = {}, True, {}
     (OUT / "metrics").mkdir(parents=True, exist_ok=True)
     (OUT / "predictions").mkdir(parents=True, exist_ok=True)
     for key, (grid, make) in FACTORIES.items():
@@ -137,6 +148,7 @@ def main() -> int:
             round(res[f"test_{m}"], 3) == nb[m] for m in ("accuracy", "macro_f1", "roc_auc"))
         all_match &= res["matches_notebook_3dp"]
         results[key] = res
+        test_predictions[key] = pred
         pd.DataFrame({
             "StereoQueerEval_id": te["StereoQueerEval_id"], "hate_speech": te["hate_speech"],
             "true_bin": y, "pred_bin": pred, "score": score,
@@ -146,11 +158,26 @@ def main() -> int:
               f"F1={res['test_macro_f1']:.3f} AUC={res['test_roc_auc']:.3f} "
               f"match={res['matches_notebook_3dp']}")
 
+    # Independent check with the repository's exported model (models/english/model_ENG.joblib,
+    # word + char TF-IDF Logistic Regression fit on train + validation), loaded through
+    # model_manager's own loader. Its test predictions must equal the re-run's.
+    exported = HateSpeechModelManager()._load_model("EN")["model"]
+    exported_pred = exported.predict(te["clean_text"])
+    exported_check = {
+        "model_file": prep_registry_path(),
+        "test_macro_f1": round(f1_score(te["hate_speech_bin"], exported_pred, average="macro"), 4),
+        "identical_to_rerun_logreg_word_char": bool(
+            (exported_pred == test_predictions["logreg_word_char"]).all()),
+    }
+    all_match &= exported_check["identical_to_rerun_logreg_word_char"]
+    print("Exported models/english/model_ENG.joblib:", exported_check)
+
     report = {
         "purpose": "Re-run of the existing English baselines on the reproduced split, "
                    "to verify split identity and record full metrics. Not new baselines.",
         "all_match_notebook": all_match,
         "split_rows": {k: len(v) for k, v in splits.items()},
+        "exported_model_check": exported_check,
         "results": results,
     }
     (OUT / "metrics" / "baselines_reproduced.json").write_text(

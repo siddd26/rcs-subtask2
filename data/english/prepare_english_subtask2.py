@@ -19,7 +19,6 @@ kept and to reproduce its split; it is not saved and not used as model input.
 from __future__ import annotations
 
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -27,6 +26,10 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 
 ROOT = Path(__file__).absolute().parents[2]
+sys.path.insert(0, str(ROOT))
+# The repository's own English cleaner (documented there as matching notebook 02's clean_text()).
+from model_manager import HateSpeechModelManager  # noqa: E402
+
 SOURCE = ROOT / "StereoQueerEval_training" / "StereoQueerEval_EN_training.tsv"
 OUT_DIR = ROOT / "data" / "english"
 SEED = 42
@@ -38,15 +41,10 @@ BINARY_MAP = {"no": 0, "yes_implicit": 1, "yes_explicit": 1}
 
 
 def baseline_clean_text(text):
-    """Copy of clean_text() from notebooks/ENG/02_TaskB_Preprocessing.ipynb."""
-    if pd.isna(text):
+    """Baseline cleaning: notebook 02's clean_text(), via model_manager's implementation."""
+    if pd.isna(text):  # notebook 02 maps missing text to ""
         return ""
-    text = str(text).lower()
-    text = re.sub(r"\[(?:url|channel|email)\]", " ", text)
-    text = re.sub(r"https?://\S+|www\.\S+|@\w+", " ", text)
-    text = re.sub(r"#(\w+)", r"\1", text)
-    text = re.sub(r"[^a-z0-9\s]", " ", text)
-    return re.sub(r"\s+", " ", text).strip()
+    return HateSpeechModelManager._clean_english(str(text))
 
 
 def reproduce_baseline_split() -> pd.DataFrame:

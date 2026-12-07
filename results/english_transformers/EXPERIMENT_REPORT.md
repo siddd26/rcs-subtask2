@@ -69,7 +69,7 @@ Details: `data/english/DATASET_SUMMARY.md`.
 - Source: `StereoQueerEval_training/StereoQueerEval_EN_training.tsv` — already English-only. **2,989 rows** (the "about 2,000" estimate was low), 2,989 unique IDs and comments, no empty fields, no duplicates, no non-English IDs.
 - Labels: `no` 1,407 (47.1%), `yes_explicit` 810 (27.1%), `yes_implicit` 772 (25.8%) → binary 1,407 not hate / 1,582 hate.
 - `data/english/prepare_english_subtask2.py` writes `english_subtask2.tsv` (original columns unchanged + `hate_speech_bin` + `split`) and `english_split_assignments.tsv`. No rows dropped; no text changed.
-- The split is the baselines' split, reproduced from their code: train 1,793 / validation 598 / test 598. `data/english/verify_baseline_split.py` re-ran all five baselines on it and matched every saved test score, so the transformers are evaluated on **exactly the same 598 test records**.
+- The split is the baselines' split, reproduced from their code: train 1,793 / validation 598 / test 598. `data/english/verify_baseline_split.py` re-ran all five baselines on it and matched every saved test score, and the exported `models/english/model_ENG.joblib` (loaded via `model_manager`) predicts all 598 test records identically to the re-run, so the transformers are evaluated on **exactly the same 598 test records**.
 
 ## 5. Colab setup and reproduction
 
