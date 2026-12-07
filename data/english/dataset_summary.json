@@ -1,0 +1,99 @@
+{
+  "source_file": "StereoQueerEval_training/StereoQueerEval_EN_training.tsv",
+  "total_rows": 2989,
+  "columns": [
+    "StereoQueerEval_id",
+    "yt_title",
+    "yt_description",
+    "yt_comment",
+    "stereotype",
+    "hate_speech",
+    "target"
+  ],
+  "unique_ids": 2989,
+  "unique_comments": 2989,
+  "duplicate_full_rows": 0,
+  "empty_or_whitespace_comments": 0,
+  "empty_fields_per_column": {
+    "StereoQueerEval_id": 0,
+    "yt_title": 0,
+    "yt_description": 0,
+    "yt_comment": 0,
+    "stereotype": 0,
+    "hate_speech": 0,
+    "target": 0
+  },
+  "non_english_ids": 0,
+  "rows_excluded_by_baseline_filtering": [],
+  "hate_speech_counts": {
+    "no": {
+      "count": 1407,
+      "percent": 47.07
+    },
+    "yes_explicit": {
+      "count": 810,
+      "percent": 27.1
+    },
+    "yes_implicit": {
+      "count": 772,
+      "percent": 25.83
+    }
+  },
+  "binary_counts": {
+    "hate": {
+      "count": 1582,
+      "percent": 52.93
+    },
+    "not_hate": {
+      "count": 1407,
+      "percent": 47.07
+    }
+  },
+  "comment_words": {
+    "min": 1.0,
+    "median": 17.0,
+    "p90": 66.20000000000027,
+    "p95": 96.0,
+    "p99": 179.0,
+    "max": 496.0
+  },
+  "splits": {
+    "test": {
+      "rows": 598,
+      "binary": {
+        "0": 282,
+        "1": 316
+      },
+      "three_class": {
+        "no": 282,
+        "yes_explicit": 166,
+        "yes_implicit": 150
+      }
+    },
+    "train": {
+      "rows": 1793,
+      "binary": {
+        "0": 844,
+        "1": 949
+      },
+      "three_class": {
+        "no": 844,
+        "yes_explicit": 477,
+        "yes_implicit": 472
+      }
+    },
+    "validation": {
+      "rows": 598,
+      "binary": {
+        "0": 281,
+        "1": 317
+      },
+      "three_class": {
+        "no": 281,
+        "yes_explicit": 167,
+        "yes_implicit": 150
+      }
+    }
+  },
+  "split_method": "baseline notebook 02: stratified (binary) 60/20/20, random_state=42"
+}

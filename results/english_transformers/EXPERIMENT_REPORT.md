@@ -52,11 +52,24 @@ Limitations noted in the baselines (documented, not changed):
 
 - The model exported to `models/english/` was chosen by highest **test** macro-F1 among the five models. Within each model family, hyperparameters were chosen on validation only.
 - Baseline final models are refit on train + validation; the transformers in this work train on train only and use validation for early stopping (see §6).
-- Macro precision and macro recall were not saved as numbers; they are recomputed in §4 from a re-run of the baseline code on the reproduced split.
+- Macro precision and macro recall were not saved in the notebook. They come from a re-run of the baseline code on the reproduced split (§4), which matched every saved test score:
+
+| Model | Selected C/alpha | Val macro-F1 | Test accuracy | Test macro-P | Test macro-R | Test macro-F1 | Test ROC-AUC |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Logistic Regression (word + char TF-IDF) | 1 | 0.6861 | 0.7324 | 0.7319 | 0.7325 | 0.7320 | 0.8123 |
+| Linear SVM (word + char TF-IDF) | 0.1 | 0.6846 | 0.7324 | 0.7317 | 0.7321 | 0.7319 | 0.8120 |
+| Complement Naive Bayes (word TF-IDF) | 0.5 | 0.6817 | 0.7107 | 0.7116 | 0.7121 | 0.7106 | 0.7960 |
+| Logistic Regression (word TF-IDF) | 10 | 0.6624 | 0.7074 | 0.7064 | 0.7065 | 0.7065 | 0.7737 |
+| Linear SVM (word TF-IDF) | 1 | 0.6677 | 0.6973 | 0.6964 | 0.6964 | 0.6964 | 0.7689 |
 
 ## 4. Dataset extraction
 
-*In progress (Stage 2).*
+Details: `data/english/DATASET_SUMMARY.md`.
+
+- Source: `StereoQueerEval_training/StereoQueerEval_EN_training.tsv` — already English-only. **2,989 rows** (the "about 2,000" estimate was low), 2,989 unique IDs and comments, no empty fields, no duplicates, no non-English IDs.
+- Labels: `no` 1,407 (47.1%), `yes_explicit` 810 (27.1%), `yes_implicit` 772 (25.8%) → binary 1,407 not hate / 1,582 hate.
+- `data/english/prepare_english_subtask2.py` writes `english_subtask2.tsv` (original columns unchanged + `hate_speech_bin` + `split`) and `english_split_assignments.tsv`. No rows dropped; no text changed.
+- The split is the baselines' split, reproduced from their code: train 1,793 / validation 598 / test 598. `data/english/verify_baseline_split.py` re-ran all five baselines on it and matched every saved test score, so the transformers are evaluated on **exactly the same 598 test records**.
 
 ## 5. Colab setup and reproduction
 

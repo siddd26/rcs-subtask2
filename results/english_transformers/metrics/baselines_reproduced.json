@@ -1,0 +1,186 @@
+{
+  "purpose": "Re-run of the existing English baselines on the reproduced split, to verify split identity and record full metrics. Not new baselines.",
+  "all_match_notebook": true,
+  "split_rows": {
+    "train": 1793,
+    "validation": 598,
+    "test": 598
+  },
+  "results": {
+    "logreg_word": {
+      "model": "Logistic Regression (word TF-IDF)",
+      "selected_hyperparameter": 10,
+      "validation_macro_f1": 0.6624,
+      "test_accuracy": 0.7074,
+      "test_macro_precision": 0.7064,
+      "test_macro_recall": 0.7065,
+      "test_macro_f1": 0.7065,
+      "test_roc_auc": 0.7737,
+      "per_class": {
+        "not_hate": {
+          "precision": 0.689,
+          "recall": 0.6915,
+          "f1": 0.6903,
+          "support": 282
+        },
+        "hate": {
+          "precision": 0.7238,
+          "recall": 0.7215,
+          "f1": 0.7227,
+          "support": 316
+        }
+      },
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          195,
+          87
+        ],
+        [
+          88,
+          228
+        ]
+      ],
+      "matches_notebook_3dp": true
+    },
+    "linear_svm_word": {
+      "model": "Linear SVM (word TF-IDF)",
+      "selected_hyperparameter": 1,
+      "validation_macro_f1": 0.6677,
+      "test_accuracy": 0.6973,
+      "test_macro_precision": 0.6964,
+      "test_macro_recall": 0.6964,
+      "test_macro_f1": 0.6964,
+      "test_roc_auc": 0.7689,
+      "per_class": {
+        "not_hate": {
+          "precision": 0.6784,
+          "recall": 0.6809,
+          "f1": 0.6796,
+          "support": 282
+        },
+        "hate": {
+          "precision": 0.7143,
+          "recall": 0.712,
+          "f1": 0.7132,
+          "support": 316
+        }
+      },
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          192,
+          90
+        ],
+        [
+          91,
+          225
+        ]
+      ],
+      "matches_notebook_3dp": true
+    },
+    "logreg_word_char": {
+      "model": "Logistic Regression (word + char TF-IDF)",
+      "selected_hyperparameter": 1,
+      "validation_macro_f1": 0.6861,
+      "test_accuracy": 0.7324,
+      "test_macro_precision": 0.7319,
+      "test_macro_recall": 0.7325,
+      "test_macro_f1": 0.732,
+      "test_roc_auc": 0.8123,
+      "per_class": {
+        "not_hate": {
+          "precision": 0.7089,
+          "recall": 0.734,
+          "f1": 0.7213,
+          "support": 282
+        },
+        "hate": {
+          "precision": 0.7549,
+          "recall": 0.731,
+          "f1": 0.7428,
+          "support": 316
+        }
+      },
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          207,
+          75
+        ],
+        [
+          85,
+          231
+        ]
+      ],
+      "matches_notebook_3dp": true
+    },
+    "complement_nb_word": {
+      "model": "Complement Naive Bayes (word TF-IDF)",
+      "selected_hyperparameter": 0.5,
+      "validation_macro_f1": 0.6817,
+      "test_accuracy": 0.7107,
+      "test_macro_precision": 0.7116,
+      "test_macro_recall": 0.7121,
+      "test_macro_f1": 0.7106,
+      "test_roc_auc": 0.796,
+      "per_class": {
+        "not_hate": {
+          "precision": 0.6775,
+          "recall": 0.7376,
+          "f1": 0.7063,
+          "support": 282
+        },
+        "hate": {
+          "precision": 0.7457,
+          "recall": 0.6867,
+          "f1": 0.715,
+          "support": 316
+        }
+      },
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          208,
+          74
+        ],
+        [
+          99,
+          217
+        ]
+      ],
+      "matches_notebook_3dp": true
+    },
+    "linear_svm_word_char": {
+      "model": "Linear SVM (word + char TF-IDF)",
+      "selected_hyperparameter": 0.1,
+      "validation_macro_f1": 0.6846,
+      "test_accuracy": 0.7324,
+      "test_macro_precision": 0.7317,
+      "test_macro_recall": 0.7321,
+      "test_macro_f1": 0.7319,
+      "test_roc_auc": 0.812,
+      "per_class": {
+        "not_hate": {
+          "precision": 0.7118,
+          "recall": 0.727,
+          "f1": 0.7193,
+          "support": 282
+        },
+        "hate": {
+          "precision": 0.7516,
+          "recall": 0.7373,
+          "f1": 0.7444,
+          "support": 316
+        }
+      },
+      "confusion_matrix_rows_true_cols_pred": [
+        [
+          205,
+          77
+        ],
+        [
+          83,
+          233
+        ]
+      ],
+      "matches_notebook_3dp": true
+    }
+  }
+}
