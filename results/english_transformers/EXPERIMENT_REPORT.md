@@ -106,7 +106,9 @@ Both models use the same settings. Base values are read from the Dutch BERTje ru
 
 **Model A: `cardiffnlp/twitter-roberta-base-hate-latest`.** Model card and `config.json` (checked 2026-12-07): `twitter-roberta-base-2022-154m` fine-tuned for **binary** hate speech on 13 English datasets. It has a 2-label head, `0 = NOT-HATE`, `1 = HATE`, a RoBERTa BPE tokenizer with a 512-token limit, and licence CC-BY-4.0. The card gives no preprocessing instructions. Generic hate labels are not the StereoQueerEval annotation, so the model is fine-tuned on our training split. Its head's label order matches ours, so the notebook confirms this at run time and starts from the pretrained head. The pretrained head is also scored **without fine-tuning** as a reference; no tuning is involved, so scoring it on test does not leak.
 
-**Model B: `microsoft/deberta-v3-base`.** See below (Stage 5).
+**Model B: `microsoft/deberta-v3-base`.** Model card and `config.json` (checked 2026-12-07): model type `deberta-v2`, 12 layers, hidden size 768, a 128K-token SentencePiece vocabulary (needs `sentencepiece`), 512 positions, licence MIT. It is a general pretrained encoder with no classification head, so `AutoModelForSequenceClassification` adds a new random 2-class head; the "newly initialized" warning is expected. Settings are identical to Model A. If a run under fp16 records a non-finite loss, the notebook saves a warning in that run's summary. Any setting change made through `MODEL_SPECS["deberta_v3"]["overrides"]` is written to the run's config.
+
+Model-specific differences: tokenizer (BPE vs SentencePiece); starting head (pretrained binary hate head vs random). Everything else is shared.
 
 ## 7. Results
 
