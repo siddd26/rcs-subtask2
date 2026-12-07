@@ -2,14 +2,26 @@
 
 Branch: `Manthan`. This work adds two fine-tuned transformer models for English and compares them with the existing English baselines in `notebooks/ENG/`. No existing baseline file, model or result is changed.
 
-**Status:** Stage 1 (inspection) complete. Later sections are filled in as each stage is completed. Sections marked *planned* have not been run.
+**Status (2026-12-07)**
+
+| Part | State |
+|---|---|
+| Repository, task and baseline inspection | done |
+| English dataset extraction; baseline split reproduced and verified | done |
+| Colab notebook for both models, comparison and error analysis | done; code checked end to end with tiny test models on CPU |
+| GPU training and evaluation of both models | **not run yet** — run the notebook in Colab |
+| Results table, significance tests and error discussion | **pending** the Colab run |
+
+Nothing in §7–§8 is a measured transformer result until that run is done.
 
 ## 1. Objective
 
 Measure whether two pretrained transformers improve on the existing English TF-IDF baselines when evaluated on **the same test records, the same label mapping, and the same metric**:
 
-1. `cardiffnlp/twitter-roberta-base-hate-latest`
-2. `microsoft/deberta-v3-base`
+1. `cardiffnlp/twitter-roberta-base-hate-latest` — a RoBERTa model pretrained on social-media text and already fine-tuned for English hate speech, so it starts close to the task domain.
+2. `microsoft/deberta-v3-base` — a strong general-purpose English encoder with no hate-speech training, which shows what a general model learns from our data alone.
+
+Both models were suggested to the project member by Google AI. Testing a domain-adapted model and a general model shows whether prior hate-speech training helps on this data.
 
 ## 2. Task definition and the label decision
 
@@ -140,4 +152,43 @@ Error categories will be assigned by reading the comments; the notebook does not
 
 ## 9. Limitations
 
-*Planned.*
+- **Not the official task.** Binary macro-F1 merges implicit and explicit hate. These scores cannot be compared with official Subtask B (three-class) results, including the Dutch BERTje score of 0.5331. A three-class run would need only the label mapping changed; the original labels are kept in `english_subtask2.tsv`.
+- **Small test set.** 598 comments. One seed and one split give a noisy estimate, so the notebook reports three seeds and bootstrap intervals.
+- **Unequal training data use.** Baselines are refit on train + validation (2,391 comments); the transformers train on train only (1,793) and use validation to choose the epoch. This favours the baselines slightly.
+- **Different preprocessing.** Baselines use lowercased text without punctuation; the transformers use raw text, since cased models and punctuation can carry signal. This is a deliberate model-specific choice.
+- **No video context.** Title and description are not used, to match the baselines, although the official task offers them as context.
+- **Baseline selection on test.** The group's exported baseline was chosen among five models by test macro-F1. This report compares against it and against all five, and does not choose the transformer configuration by test score.
+- **Twitter RoBERTa's prior training data** is unrelated to StereoQueerEval. It may overlap in style but not in annotation scheme; its "hate" concept is broader or narrower than this dataset's in ways not measured here.
+- **Determinism.** GPU training is not bit-exact; re-runs can differ slightly.
+- **Data terms.** The release terms forbid redistributing the raw dataset. `data/english/english_subtask2.tsv` (and the existing `StereoQueerEval_training/`) contain the full text; check the repository's visibility before pushing.
+
+## 10. Reproduction
+
+Local (CPU, a few seconds), from the repository root with the packages in `requirements.txt`:
+
+```powershell
+python data/english/prepare_english_subtask2.py   # rewrites data/english/* (identical output)
+python data/english/verify_baseline_split.py      # re-runs baselines; exit code 0 = split verified
+```
+
+GPU: run `notebooks/english_transformer_experiments.ipynb` in Colab as described in §5. Code check without a GPU, run from the repository root (tiny random models, CPU, a few minutes):
+
+```powershell
+$env:SMOKE_TEST = "1"; jupyter nbconvert --to notebook --execute notebooks/english_transformer_experiments.ipynb --output smoke_check.ipynb
+```
+
+Remove `notebooks/smoke_check.ipynb` afterwards; smoke-test outputs go to a temporary folder, not the repository.
+
+## 11. Files added on this branch
+
+```text
+data/english/                      extracted dataset, split IDs, summary, prepare/verify scripts
+notebooks/english_transformer_experiments.ipynb
+results/english_transformers/
+  EXPERIMENT_REPORT.md             this report
+  metrics/baselines_reproduced.json
+  predictions/baseline_*_test_predictions.tsv
+  (after the Colab run) metrics/ logs/ predictions/ figures/ error_analysis/ configs/
+```
+
+Model checkpoints are stored on Google Drive (`MyDrive/rcs_english_transformers/checkpoints/<model>_seed42/best_model/`) and are not committed.
