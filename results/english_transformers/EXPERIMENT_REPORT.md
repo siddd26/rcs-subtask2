@@ -112,11 +112,31 @@ Model-specific differences: tokenizer (BPE vs SentencePiece); starting head (pre
 
 ## 7. Results
 
-*Planned. No transformer results exist yet.*
+**No transformer results yet.** The notebook has not been run on a GPU. Only measured numbers will be entered here, taken from `metrics/comparison_test.md` after the Colab run.
+
+| Model | Accuracy | Precision (macro) | Recall (macro) | Macro F1 |
+|---|---:|---:|---:|---:|
+| Baseline: Logistic Regression (word + char TF-IDF) — exported `model_ENG.joblib` | 0.7324 | 0.7319 | 0.7325 | 0.7320 |
+| Baseline: Linear SVM (word + char TF-IDF) | 0.7324 | 0.7317 | 0.7321 | 0.7319 |
+| Twitter RoBERTa, pretrained head (no fine-tuning) | *not run* | | | |
+| Twitter RoBERTa, fine-tuned (seed 42; mean ± sd over 3 seeds) | *not run* | | | |
+| DeBERTa-v3-base, fine-tuned (seed 42; mean ± sd over 3 seeds) | *not run* | | | |
+
+All scores are on the same 598 test records with binary macro averaging. The notebook also writes:
+
+- `metrics/significance_vs_best_baseline.csv`: an exact McNemar test plus a paired bootstrap 95% interval (2,000 resamples) for the macro-F1 difference between each seed-42 transformer and the exported baseline. With 598 test comments, differences of about 0.02 macro-F1 may not be distinguishable from noise, so the interval matters more than the point estimate.
+- Per run: epoch log (`logs/`), validation and test predictions with IDs (`predictions/`), classification report and confusion matrix (`metrics/`, `figures/`), training curves (`figures/`), configuration (`configs/`), and warnings and timing (`metrics/<run>_summary.json`).
 
 ## 8. Error analysis
 
-*Planned.*
+*Planned; requires the Colab results.* The notebook writes:
+
+- `error_analysis/accuracy_by_original_label.csv`: recall on `yes_implicit` vs `yes_explicit` comments. The binary setup hides this distinction, but it is likely where errors concentrate (BERTje's Dutch recall on `yes_implicit` was 0.26).
+- `error_analysis/error_rate_by_stereotype_and_label.csv`: errors split by the `stereotype` annotation. In this dataset, 356 non-stereotype comments are implicit hate and 260 stereotype comments are labelled `no`.
+- `error_analysis/error_overlap.csv`: which comments each model, and the best baseline, gets wrong.
+- `error_analysis/manual_review_misclassified.tsv`: every comment misclassified by at least one transformer, with all models' predictions and empty `error_category` / `notes` columns for manual coding (explicit hate, implicit hate, stereotype, sarcasm/irony, context-dependent, LGBTQIA+ terminology, ambiguous annotation).
+
+Error categories will be assigned by reading the comments; the notebook does not assign them automatically. A misclassification may also point to an ambiguous gold label. No claim about sarcasm or implicit hate will be made unless these files support it.
 
 ## 9. Limitations
 
