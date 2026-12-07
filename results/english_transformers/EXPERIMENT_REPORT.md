@@ -88,7 +88,25 @@ Notebook: `notebooks/english_transformer_experiments.ipynb`.
 
 ## 6. Training configuration
 
-*Planned (Stages 4–5).*
+Both models use the same settings. Base values are read from the Dutch BERTje run's `experiment_config.json`; the English-specific changes are saved in every run's config.
+
+| Setting | Value | Source |
+|---|---|---|
+| Input | raw `yt_comment`, no cleaning, no video context | same field as the baselines |
+| Labels | `not_hate` = 0 (`no`), `hate` = 1 (`yes_implicit`, `yes_explicit`) | baselines' mapping |
+| Learning rate / weight decay | 2e-5 / 0.01 | BERTje |
+| Batch size (train / eval) | 16 / 16 | BERTje |
+| Mixed precision | bf16 if the GPU supports it, else fp16 | BERTje used fp16 |
+| Main metric | validation macro-F1 | BERTje (`main_metric`) and baselines |
+| Max length | **256** (BERTje: 128) | 128 tokens keeps 95.3% (RoBERTa) / 95.6% (DeBERTa) of training comments whole; 256 keeps 99.3% / 99.4% |
+| Epochs | up to **5**, best epoch by validation macro-F1, early stopping after 2 epochs without improvement (BERTje: 3, no early stopping) | |
+| Warm-up | **10%** of steps, linear decay (BERTje: none) | |
+| Class weights | none | training classes are 47/53 (ratio 1.12) |
+| Seeds | 42 (primary, fixed in advance), 43, 44 | 42 = baselines and BERTje |
+
+**Model A: `cardiffnlp/twitter-roberta-base-hate-latest`.** Model card and `config.json` (checked 2026-12-07): `twitter-roberta-base-2022-154m` fine-tuned for **binary** hate speech on 13 English datasets. It has a 2-label head, `0 = NOT-HATE`, `1 = HATE`, a RoBERTa BPE tokenizer with a 512-token limit, and licence CC-BY-4.0. The card gives no preprocessing instructions. Generic hate labels are not the StereoQueerEval annotation, so the model is fine-tuned on our training split. Its head's label order matches ours, so the notebook confirms this at run time and starts from the pretrained head. The pretrained head is also scored **without fine-tuning** as a reference; no tuning is involved, so scoring it on test does not leak.
+
+**Model B: `microsoft/deberta-v3-base`.** See below (Stage 5).
 
 ## 7. Results
 
