@@ -73,7 +73,18 @@ Details: `data/english/DATASET_SUMMARY.md`.
 
 ## 5. Colab setup and reproduction
 
-*Planned (Stage 3).*
+Notebook: `notebooks/english_transformer_experiments.ipynb`.
+
+1. Open the notebook in Colab (File → Upload notebook, or open it from GitHub once the branch is pushed).
+2. `Runtime → Change runtime type → GPU` (T4 is enough; L4/A100 are faster and use bf16).
+3. `Runtime → Run all`. The notebook installs `transformers==4.57.6` (the version in `requirements.txt`), `accelerate`, `sentencepiece` and `protobuf`; mounts Google Drive; clones branch `Manthan` without Git LFS files; and fails early if no GPU is present.
+4. If cloning fails (for example a private repository), upload `data/english/`, `model_manager.py`, `notebooks/Dutch/results/bertje_subtask_B/experiment_config.json` and `results/english_transformers/{metrics,predictions}/` to `MyDrive/rcs_english_transformers/repo_inputs/` with the same relative paths.
+5. Outputs go to `MyDrive/rcs_english_transformers/results/english_transformers/`, and checkpoints go to `.../checkpoints/`. After a disconnect, choose Run all again: finished runs are loaded, and an unfinished run resumes from its last epoch checkpoint.
+6. The last cell zips the results for download. Copy them into `results/english_transformers/` on this branch to commit them. Model weights stay on Drive and are not committed.
+
+**Reused repository components.** The notebook imports `model_manager.py` and uses `HateSpeechModelManager` to load each saved model through the project's `hf_bert` handler. It reads the Dutch BERTje settings (`notebooks/Dutch/results/bertje_subtask_B/experiment_config.json`) as base hyperparameters. It writes results in the BERTje formats: `experiment_config.json`, `training_history.json`, `test_metrics.json`, `classification_report.csv`, `confusion_matrix.csv`, and `label_mapping.json` / `preprocessing_config.json` next to the model. `model_manager.py` and `MODEL_REGISTRY` are not modified.
+
+**Code check.** The notebook was run end to end on CPU with `SMOKE_TEST=1`, which uses tiny random test models and 64/32/32 rows. Every cell ran and every output file was produced, and the `model_manager` check matched the notebook's predictions on 32 of 32 comments. This checks the code only; it says nothing about model quality.
 
 ## 6. Training configuration
 
