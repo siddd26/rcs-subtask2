@@ -1,0 +1,25 @@
+{
+  "task": "Subtask B - Persian (FA)",
+  "backbone_model": "intfloat/multilingual-e5-large",
+  "classifier_type": "LogisticRegression",
+  "max_length": 128,
+  "prefix": "passage: ",
+  "fa_weight": 5.0,
+  "aux_languages": [
+    "EN",
+    "IT",
+    "NL"
+  ],
+  "uses_backtranslation": false,
+  "cv_macro_f1_5fold": 0.5619,
+  "label2id": {
+    "no": 0,
+    "yes_explicit": 1,
+    "yes_implicit": 2
+  },
+  "id2label": {
+    "0": "no",
+    "1": "yes_explicit",
+    "2": "yes_implicit"
+  }
+}
