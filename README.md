@@ -1,6 +1,6 @@
 # Multilingual Hate-Speech Detection
 
-This project develops and integrates language-specific models for hate-speech detection on the StereoQueerEval data, as part of SemEval 2027 Task 8, Subtask 2. A FastAPI endpoint routes each comment to its language model. English and Dutch (BERTje) are integrated into the API. Italian and Farsi models are still pending.
+This project develops and integrates language-specific models for hate-speech detection on the StereoQueerEval data, as part of SemEval 2027 Task 8, Subtask 2. A FastAPI endpoint routes each comment to its language model. English and Dutch (BERTje) are integrated into the API. English also has fine-tuned Hugging Face models (results in `output/english/`). Italian and Farsi models are still pending.
 
 ## Languages and evaluation
 
@@ -9,11 +9,12 @@ The table reports each team's held-out **test macro-F1**. Add the model name and
 | Language | Code | Model name | Test macro-F1 |
 |---|---|---|---:|
 | English | EN | Logistic Regression (word + character TF-IDF) | 0.7320 |
+| English (Hugging Face, not in the API) | EN | DeBERTa-v3-base (microsoft/deberta-v3-base), selected by validation; see [English Hugging Face experiments](#english-hugging-face-experiments) | 0.7367 |
 | Dutch | NL | BERTje (GroNLP/bert-base-dutch-cased) | 0.5331* |
 | Italian | IT | To be added |  |
 | Farsi (Persian) | FA | To be added |  |
 
-English's binary model maps `no` to **Not Hate Speech** and `yes_implicit` / `yes_explicit` to **Hate Speech**. For reproducible comparisons, record the test split and evaluation method alongside new scores; do not compare scores calculated with different metrics.
+Both English scores are binary macro-F1 on the same 598-comment test split. English's binary model maps `no` to **Not Hate Speech** and `yes_implicit` / `yes_explicit` to **Hate Speech**. For reproducible comparisons, record the test split and evaluation method alongside new scores; do not compare scores calculated with different metrics.
 
 The Dutch score is the three-class macro-F1 from `notebooks/Dutch/results/bertje_subtask_B/bertje_test_metrics.json`. The Dutch comparison CSV reports a different value (0.5259); reconcile these results before treating scores across languages as directly comparable. Dutch class labels are `no`, `yes_explicit`, and `yes_implicit`, unlike the English model's binary labels.
 
