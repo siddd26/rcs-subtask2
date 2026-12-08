@@ -128,7 +128,7 @@ Manthan fine-tuned four Hugging Face models on English, using the **same binary 
 
 | What | Where |
 |---|---|
-| Selected model (card, loading code; weights are on Kaggle, not in Git) | `models/english/deberta_v3_base_binary/` |
+| Selected model: config, tokenizer, label mapping, README (loading verified; the 738 MB weight file is not in Git, see its README) | `models/english/deberta_v3_base_binary/` |
 | Notebooks (one per model + comparison) | `notebooks/english_hf_*.ipynb` |
 | Results, logs, predictions, comparison, error analysis, full report | `output/english/` |
 | Quick guide for group members | [`README_COLLABORATORS.md`](README_COLLABORATORS.md) |
@@ -142,7 +142,7 @@ notebooks/ENG/              English EDA, preprocessing, and modeling notebooks
 notebooks/english_hf_*      English Hugging Face notebooks (one per model + comparison)
 notebooks/Dutch/            Dutch Task B analysis, preprocessing and experiments
 models/english/             English model_ENG.joblib and model_ENG.pkl artifacts
-models/english/deberta_v3_base_binary/  Selected English HF model: README (weights on Kaggle)
+models/english/deberta_v3_base_binary/  Selected English HF model (config, tokenizer, labels; weights not in Git)
 models/dutch/bertje_subtask_B_best/  Dutch BERTje checkpoint and tokenizer
 output/english/             English HF results, logs, predictions and report
 model_manager.py            Language detection and model routing

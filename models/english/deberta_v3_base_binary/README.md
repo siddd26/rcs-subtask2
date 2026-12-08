@@ -18,18 +18,24 @@ The selected English Hugging Face model from Manthan's experiments (see `output/
 
 ## Files
 
-The trained weights are **not stored in Git**. They are in the output of Manthan's Kaggle notebook `en-02-deberta-v3` (private to his Kaggle account), at `checkpoints/deberta_v3_seed42/best_model/`. That folder holds what the training notebook saved:
+This folder holds the files the training notebook saved, copied unchanged from the Kaggle output (`checkpoints/deberta_v3_seed42/best_model/` of Manthan's notebook `en-02-deberta-v3`):
 
-- `config.json`, `model.safetensors` (weights; roughly 0.7 GB, estimated from the model size)
-- tokenizer files written by `save_pretrained` (`tokenizer_config.json`, `special_tokens_map.json`, `spm.model` and related files)
-- `label_mapping.json`: `{"label2id": {"not_hate": 0, "hate": 1}, "id2label": {"0": "not_hate", "1": "hate"}}`
-- `preprocessing_config.json`: input column, max length 256, truncation, label note
+| File | In Git? |
+|---|---|
+| `config.json` (architecture, `id2label`) | yes |
+| `label_mapping.json`: `{"label2id": {"not_hate": 0, "hate": 1}, "id2label": {"0": "not_hate", "1": "hate"}}` | yes |
+| `preprocessing_config.json` (input column, max length 256, truncation, label note) | yes |
+| tokenizer: `spm.model`, `tokenizer.json`, `tokenizer_config.json`, `special_tokens_map.json`, `added_tokens.json` | yes |
+| **`model.safetensors`** (weights, 737.7 MB) | **no**: see below |
+| `training_args.bin` (training settings; not needed for inference) | no |
 
-To get the model, ask Manthan to download that folder from the Kaggle notebook's **Output** tab, or to share the notebook with you. Place the files directly in this folder (`models/english/deberta_v3_base_binary/`). Talk to the group before committing `model.safetensors`: `.gitattributes` sends `*.safetensors` to Git LFS, which already holds the 436 MB Dutch model, and GitHub's free LFS quota is 1 GB.
+**Getting the weights.** `model.safetensors` is too large for ordinary Git storage and is excluded by this folder's `.gitignore`. Git LFS (used for the 436 MB Dutch model) has a 1 GB free quota for the whole repository, and this file would exceed it. Ask Manthan for `model.safetensors`: it is in his Kaggle notebook's **Output** tab, and he has a local copy. Put it in this folder; nothing else is needed. If the group later moves it to Git LFS or the Hugging Face Hub, update this section.
+
+**Verified (2026-12-09).** With all files in this folder, the model loaded with `transformers` 4.57.6 / `torch` 2.8.0 (CPU) and predicted all 598 test comments. It gave the same label as the saved Kaggle predictions (`output/english/deberta_v3/predictions/deberta_v3_seed42_test_predictions.tsv`) for **598 of 598**; the largest hate-probability difference was 0.0035 (fp32 on CPU vs fp16 on GPU). Macro-F1 0.7367, accuracy 0.7391, as reported. The `model_manager` example below was also run. When loading, the tokenizer prints a warning about an "incorrect regex pattern" / `fix_mistral_regex`; the identical predictions show it does not affect this model.
 
 ## Loading
 
-After the files are in this folder (requires `transformers`, `torch`, `sentencepiece`; the notebooks used `transformers==4.57.6`):
+Once `model.safetensors` is in this folder (requires `transformers`, `torch`, `sentencepiece`; the notebooks used `transformers==4.57.6`):
 
 ```python
 import torch
@@ -64,4 +70,4 @@ print(manager.predict("example comment", language="EN"))
 
 The API's `MODEL_REGISTRY` still uses the TF-IDF baseline (`models/english/model_ENG.joblib`) for English; it has not been changed.
 
-The model is already trained, so you don't need to retrain it to use it. Loading from this folder has not yet been tested in this repository, because the weights are not here.
+The model is already trained, so you don't need to retrain it to use it.

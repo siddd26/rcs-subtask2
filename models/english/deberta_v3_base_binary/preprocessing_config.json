@@ -1,0 +1,11 @@
+{
+  "task": "Subtask B - Hate Speech Detection (binary setup)",
+  "language": "English",
+  "input_column": "yt_comment",
+  "text_input": "Raw comment text, no cleaning",
+  "max_length": 256,
+  "truncation": true,
+  "padding": "dynamic (longest in batch)",
+  "tokenizer": "microsoft/deberta-v3-base",
+  "label_note": "0 = not_hate (no); 1 = hate (yes_implicit or yes_explicit)"
+}

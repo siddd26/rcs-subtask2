@@ -1,0 +1,4 @@
+# Large or unnecessary files of the trained model: kept locally, not in Git.
+# Get them from the Kaggle output described in README.md.
+model.safetensors
+training_args.bin

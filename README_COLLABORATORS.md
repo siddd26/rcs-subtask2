@@ -13,7 +13,7 @@ A short guide to Manthan's English Hugging Face work: what it is, where it lives
 
 | Folder | Contents |
 |---|---|
-| `models/english/deberta_v3_base_binary/` | Selected model: README with label mapping and loading code. Weights must be added (see below) |
+| `models/english/deberta_v3_base_binary/` | Selected model: config, tokenizer, label mapping, README with loading code. Only the weight file must be added (see below) |
 | `models/english/model_ENG.joblib` | The group's TF-IDF baseline used by the API (unchanged) |
 | `notebooks/english_hf_01_…04_*.ipynb` | Training and evaluation notebook per model (GPU) |
 | `notebooks/english_hf_05_comparison_error_analysis.ipynb` | Comparison with the baselines, significance tests, error analysis (CPU) |
@@ -23,7 +23,9 @@ A short guide to Manthan's English Hugging Face work: what it is, where it lives
 
 ## Getting the model weights
 
-The weights (roughly 0.7 GB) are **not in Git**. They are in the output of Manthan's private Kaggle notebook `en-02-deberta-v3`, folder `checkpoints/deberta_v3_seed42/best_model/`. Ask Manthan for that folder, then put its files (`config.json`, `model.safetensors`, tokenizer files, `label_mapping.json`, `preprocessing_config.json`) directly in `models/english/deberta_v3_base_binary/`. Agree with the group before committing the weights: `*.safetensors` goes to Git LFS, whose free 1 GB quota is already partly used by the Dutch model.
+After a `git pull`, `models/english/deberta_v3_base_binary/` already has the config, tokenizer and label files. Only the weight file, **`model.safetensors` (737.7 MB), is not in Git**: it is too large for ordinary Git storage, and Git LFS's free 1 GB quota is already partly used by the Dutch model. Ask Manthan for `model.safetensors`; he has a copy, and it is also in the Output tab of his private Kaggle notebook `en-02-deberta-v3`, under `checkpoints/deberta_v3_seed42/best_model/`. Put it in that folder. The folder's `.gitignore` keeps it out of commits.
+
+With the weight file in place, loading was verified on 2026-12-09: the model reproduced the saved test predictions for 598 of 598 comments (macro-F1 0.7367).
 
 ## How to use the trained model
 
