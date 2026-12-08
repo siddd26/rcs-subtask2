@@ -1,6 +1,6 @@
 # English Transformer Experiments – StereoQueerEval Subtask B (binary setup)
 
-Branch: `Manthan`. This work adds four fine-tuned transformer models for English and compares them with the existing English baselines in `notebooks/ENG/`. No existing baseline file, model or result is changed.
+Work by Manthan (originally on branch `Manthan`; files reorganized into `notebooks/`, `output/english/` and `models/english/` on 2026-12-09). This work adds four fine-tuned transformer models for English and compares them with the existing English baselines in `notebooks/ENG/`. No existing baseline file, model or result is changed.
 
 **Status (2026-12-09)**
 
@@ -90,26 +90,26 @@ Details: `data/english/DATASET_SUMMARY.md`.
 
 ## 5. Colab / Kaggle setup and reproduction
 
-Notebooks: `notebooks/english_transformers/`. They are generated from `build_notebooks.py` in the same folder (edit the builder, then run `python notebooks/english_transformers/build_notebooks.py`), so the four model notebooks share identical data, split, configuration and evaluation code; only the model differs.
+Notebooks: `notebooks/`. They are generated from `build_notebooks.py` in the same folder (edit the builder, then run `python notebooks/english_hf_build_notebooks.py`), so the four model notebooks share identical data, split, configuration and evaluation code; only the model differs.
 
-| Notebook | Model | GPU | Writes to `results/english_transformers/…` | Download |
+| Notebook | Model | GPU | Writes to `output/english/…` | Download |
 |---|---|---|---|---|
-| `01_twitter_roberta.ipynb` | `cardiffnlp/twitter-roberta-base-hate-latest` | yes | `twitter_roberta/` | `twitter_roberta_results.zip` |
-| `02_deberta_v3.ipynb` | `microsoft/deberta-v3-base` | yes | `deberta_v3/` | `deberta_v3_results.zip` |
-| `03_hatebert.ipynb` | `GroNLP/hateBERT` | yes | `hatebert/` | `hatebert_results.zip` |
-| `04_mdeberta_v3.ipynb` | `microsoft/mdeberta-v3-base` | yes | `mdeberta_v3/` | `mdeberta_v3_results.zip` |
-| `05_comparison_error_analysis.ipynb` | all of the above + baselines | no | `comparison/` | `comparison_results.zip` |
+| `english_hf_01_twitter_roberta.ipynb` | `cardiffnlp/twitter-roberta-base-hate-latest` | yes | `twitter_roberta/` | `twitter_roberta_results.zip` |
+| `english_hf_02_deberta_v3.ipynb` | `microsoft/deberta-v3-base` | yes | `deberta_v3/` | `deberta_v3_results.zip` |
+| `english_hf_03_hatebert.ipynb` | `GroNLP/hateBERT` | yes | `hatebert/` | `hatebert_results.zip` |
+| `english_hf_04_mdeberta_v3.ipynb` | `microsoft/mdeberta-v3-base` | yes | `mdeberta_v3/` | `mdeberta_v3_results.zip` |
+| `english_hf_05_comparison_error_analysis.ipynb` | all of the above + baselines | no | `comparison/` | `comparison_results.zip` |
 
 Each model notebook runs on Colab, on Kaggle, or on a local GPU, and detects which. Training always uses one GPU (`CUDA_VISIBLE_DEVICES=0`), so the batch size is the same everywhere. Mixed precision is fp16 on a T4 and bf16 on A100/L4. To save GPU time, set `SEEDS = [42]` first and add seeds 43 and 44 later; finished runs are skipped. The model notebooks are independent and can run at the same time (for example as separate Kaggle notebooks). Run `05` last.
 
 **Colab**
 
-1. Open a notebook from GitHub, e.g. <https://colab.research.google.com/github/siddd26/rcs-subtask2/blob/Manthan/notebooks/english_transformers/01_twitter_roberta.ipynb>.
+1. Open a notebook from GitHub, e.g. <https://colab.research.google.com/github/siddd26/rcs-subtask2/blob/main/notebooks/english_hf_01_twitter_roberta.ipynb>.
 2. `Runtime → Change runtime type → T4 GPU` (L4/A100 are faster and use bf16).
-3. `Runtime → Run all`. The notebook installs `transformers==4.57.6` (the version in `requirements.txt`), `accelerate`, `sentencepiece` and `protobuf`; mounts Google Drive; clones branch `Manthan` without Git LFS files; and fails early if no GPU is present.
-4. If cloning fails (for example a private repository), upload `data/english/`, `model_manager.py`, `notebooks/Dutch/results/bertje_subtask_B/experiment_config.json` and `results/english_transformers/{metrics,predictions}/` to `MyDrive/rcs_english_transformers/repo_inputs/` with the same relative paths.
-5. Outputs go to `MyDrive/rcs_english_transformers/results/english_transformers/<model>/`, and checkpoints go to `.../checkpoints/`. After a disconnect, choose Run all again: finished runs are loaded, and an unfinished run resumes from its last epoch checkpoint. On Colab all notebooks share the Drive folder, so `05` finds the model results there.
-6. The last cell zips that model's results for download. Copy them into `results/english_transformers/<model>/` on this branch to commit them. Model weights stay on Drive and are not committed.
+3. `Runtime → Run all`. The notebook installs `transformers==4.57.6` (the version in `requirements.txt`), `accelerate`, `sentencepiece` and `protobuf`; mounts Google Drive; clones branch `main` (`REPO_BRANCH`) without Git LFS files; and fails early if no GPU is present.
+4. If cloning fails (for example a private repository), upload `data/english/`, `model_manager.py`, `notebooks/Dutch/results/bertje_subtask_B/experiment_config.json` and `output/english/{metrics,predictions}/` to `MyDrive/rcs_english_transformers/repo_inputs/` with the same relative paths.
+5. Outputs go to `MyDrive/rcs_english_transformers/output/english/<model>/`, and checkpoints go to `.../checkpoints/`. After a disconnect, choose Run all again: finished runs are loaded, and an unfinished run resumes from its last epoch checkpoint. On Colab all notebooks share the Drive folder, so `05` finds the model results there.
+6. The last cell zips that model's results for download. Copy them into `output/english/<model>/` to commit them. Model weights stay on Drive and are not committed.
 
 **Kaggle** (free GPU when Colab has none)
 
@@ -118,7 +118,7 @@ Each model notebook runs on Colab, on Kaggle, or on a local GPU, and detects whi
 3. `Save Version → Save & Run All (Commit)`. It runs in the background for up to 12 hours; outputs are kept in `/kaggle/working`.
 4. Download `<model>_results.zip` from the version's **Output** tab.
 5. Interrupted run: add the previous version's output as input (`Add Input → Your Work`) and run again. Finished runs are copied over and skipped.
-6. Comparison: import `05_comparison_error_analysis.ipynb`, add the four model notebooks' outputs as input (`Add Input → Your Work`), no accelerator needed, and run it.
+6. Comparison: import `english_hf_05_comparison_error_analysis.ipynb`, add the four model notebooks' outputs as input (`Add Input → Your Work`), no accelerator needed, and run it.
 7. Kaggle allows two GPU sessions at a time. A saved version can stay "Queued" for hours; if so, stop it under Active Events and either save again or open the notebook, choose Run All in an interactive session, then `Save Version → Quick Save` with `Advanced Settings → Save output for this version` so the output stays on the Output tab. Stop the interactive session afterwards; it uses GPU quota while open.
 8. Without internet, or with a private repository: upload the files listed in Colab step 4 as a private Kaggle dataset with the same folder layout and add it as input.
 
@@ -276,20 +276,21 @@ python data/english/prepare_english_subtask2.py   # rewrites data/english/* (ide
 python data/english/verify_baseline_split.py      # re-runs baselines; exit code 0 = split verified
 ```
 
-GPU: run the four model notebooks in `notebooks/english_transformers/`, then `05_comparison_error_analysis.ipynb`, as described in §5. Code check without a GPU, from `notebooks/english_transformers/` (tiny random models, CPU, a few minutes per notebook; `SMOKE_WORK_ROOT` lets `05` find the other four notebooks' smoke outputs):
+GPU: run the four model notebooks in `notebooks/`, then `english_hf_05_comparison_error_analysis.ipynb`, as described in §5. Code check without a GPU, from `notebooks/` (tiny random models, CPU, a few minutes per notebook; `SMOKE_WORK_ROOT` lets `05` find the other four notebooks' smoke outputs):
 
 ```powershell
-$env:SMOKE_TEST = "1"; $env:SMOKE_WORK_ROOT = "$env:TEMP\smoke_en"; foreach ($nb in "01_twitter_roberta","02_deberta_v3","03_hatebert","04_mdeberta_v3","05_comparison_error_analysis") { jupyter nbconvert --to notebook --execute "$nb.ipynb" --output "smoke_$nb.ipynb" }
+$env:SMOKE_TEST = "1"; $env:SMOKE_WORK_ROOT = "$env:TEMP\smoke_en"; foreach ($nb in "english_hf_01_twitter_roberta","english_hf_02_deberta_v3","english_hf_03_hatebert","english_hf_04_mdeberta_v3","english_hf_05_comparison_error_analysis") { jupyter nbconvert --to notebook --execute "$nb.ipynb" --output "smoke_$nb.ipynb" }
 ```
 
 Remove the `smoke_*.ipynb` files afterwards; smoke-test outputs go to the temporary folder, not the repository.
 
-## 11. Files added on this branch
+## 11. Files added (current locations)
 
 ```text
 data/english/                      extracted dataset, split IDs, summary, prepare/verify scripts
-notebooks/english_transformers/   build_notebooks.py, 01–04 model notebooks, 05 comparison notebook
-results/english_transformers/
+notebooks/english_hf_build_notebooks.py, english_hf_01–04 model notebooks, english_hf_05 comparison notebook
+models/english/deberta_v3_base_binary/   README for the selected model; weights are on Kaggle (see that README)
+output/english/
   EXPERIMENT_REPORT.md             this report
   metrics/baselines_reproduced.json
   predictions/baseline_*_test_predictions.tsv

@@ -54,7 +54,7 @@ Stratified on the binary label, 60/20/20, two `train_test_split` calls with `ran
 
 ## Verification
 
-`verify_baseline_split.py` re-ran all five baseline pipelines on this split with their original settings (scikit-learn 1.5.1, pandas 2.0.3, as pinned in `requirements.txt`). All five reproduced the test accuracy, macro-F1 and ROC-AUC printed in the saved outputs of `notebooks/ENG/03_TaskB_Baseline_Modeling.ipynb` to 3 decimals, confirming that the test records are the same. In addition, the group's exported model `models/english/model_ENG.joblib`, loaded through `model_manager.HateSpeechModelManager`, gives predictions identical to the re-run on all 598 test records. Both scripts reuse the repository's English cleaner (`HateSpeechModelManager._clean_english`) instead of a copy. Results: `results/english_transformers/metrics/baselines_reproduced.json`.
+`verify_baseline_split.py` re-ran all five baseline pipelines on this split with their original settings (scikit-learn 1.5.1, pandas 2.0.3, as pinned in `requirements.txt`). All five reproduced the test accuracy, macro-F1 and ROC-AUC printed in the saved outputs of `notebooks/ENG/03_TaskB_Baseline_Modeling.ipynb` to 3 decimals, confirming that the test records are the same. In addition, the group's exported model `models/english/model_ENG.joblib`, loaded through `model_manager.HateSpeechModelManager`, gives predictions identical to the re-run on all 598 test records. Both scripts reuse the repository's English cleaner (`HateSpeechModelManager._clean_english`) instead of a copy. Results: `output/english/metrics/baselines_reproduced.json`.
 
 ## Data terms
 

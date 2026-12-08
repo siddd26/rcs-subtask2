@@ -12,8 +12,8 @@ notebook and the exported models in models/english/ are not touched.
 Also loads the exported best baseline (models/english/model_ENG.joblib) through
 model_manager.HateSpeechModelManager and checks that its test predictions are identical.
 
-Writes results/english_transformers/metrics/baselines_reproduced.json and
-results/english_transformers/predictions/baseline_<name>_test_predictions.tsv.
+Writes output/english/metrics/baselines_reproduced.json and
+output/english/predictions/baseline_<name>_test_predictions.tsv.
 """
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ from sklearn.svm import LinearSVC
 
 ROOT = Path(__file__).absolute().parents[2]
 DATA = ROOT / "data" / "english"
-OUT = ROOT / "results" / "english_transformers"
+OUT = ROOT / "output" / "english"
 
 sys.path.insert(0, str(ROOT))
 from model_manager import MODEL_REGISTRY, HateSpeechModelManager  # noqa: E402

@@ -110,14 +110,40 @@ The manager has handlers for sklearn pipelines, separate sklearn classifiers and
 
 Only load `.pkl` and `.joblib` files from trusted sources because deserializing them can execute code.
 
+## English Hugging Face experiments
+
+Manthan fine-tuned four Hugging Face models on English, using the **same binary labels and the same 598-comment test split** as the English baseline: Twitter RoBERTa (hate), DeBERTa-v3-base, HateBERT and mDeBERTa-v3-base, with three seeds each. Binary macro-F1:
+
+| Model | Validation (seed 42) | Test (seed 42) | Test, mean ± sd (3 seeds) |
+|---|---:|---:|---:|
+| **DeBERTa-v3-base (selected)** | **0.7466** | 0.7367 | 0.7611 ± 0.0231 |
+| HateBERT | 0.7383 | 0.7333 | 0.7413 ± 0.0069 |
+| Twitter RoBERTa | 0.7370 | 0.7688 | 0.7611 ± 0.0202 |
+| mDeBERTa-v3-base | 0.7011 | 0.7161 | 0.7160 ± 0.0008 |
+
+- **Selected model:** DeBERTa-v3-base seed 42, chosen by validation macro-F1, not test.
+- **Compared with the baseline (0.7320):** no transformer is significantly better on this test set.
+- **Binary only:** these models predict 2 labels, not the official 3, so their scores are not comparable with three-class Subtask B scores. The API still uses the TF-IDF baseline for English.
+
+| What | Where |
+|---|---|
+| Selected model (card, loading code; weights are on Kaggle, not in Git) | `models/english/deberta_v3_base_binary/` |
+| Notebooks (one per model + comparison) | `notebooks/english_hf_*.ipynb` |
+| Results, logs, predictions, comparison, error analysis, full report | `output/english/` |
+| Quick guide for group members | [`README_COLLABORATORS.md`](README_COLLABORATORS.md) |
+
 ## Repository layout
 
 ```text
 StereoQueerEval_training/   Supplied language datasets
+data/english/               English Subtask 2 dataset extract and fixed split (used by the HF notebooks)
 notebooks/ENG/              English EDA, preprocessing, and modeling notebooks
+notebooks/english_hf_*      English Hugging Face notebooks (one per model + comparison)
 notebooks/Dutch/            Dutch Task B analysis, preprocessing and experiments
 models/english/             English model_ENG.joblib and model_ENG.pkl artifacts
+models/english/deberta_v3_base_binary/  Selected English HF model: README (weights on Kaggle)
 models/dutch/bertje_subtask_B_best/  Dutch BERTje checkpoint and tokenizer
+output/english/             English HF results, logs, predictions and report
 model_manager.py            Language detection and model routing
 app.py                      FastAPI prediction endpoint
 tests/                      Model-manager and API tests

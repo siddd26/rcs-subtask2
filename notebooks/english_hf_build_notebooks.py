@@ -1,13 +1,13 @@
 """Generate the English transformer notebooks from one source.
 
-    python notebooks/english_transformers/build_notebooks.py
+    python notebooks/english_hf_build_notebooks.py
 
 Writes, next to this file:
-    01_twitter_roberta.ipynb, 02_deberta_v3.ipynb, 03_hatebert.ipynb, 04_mdeberta_v3.ipynb
-        one GPU notebook per model; outputs only to results/english_transformers/<model_key>/
-    05_comparison_error_analysis.ipynb
+    english_hf_01_twitter_roberta.ipynb, english_hf_02_deberta_v3.ipynb, english_hf_03_hatebert.ipynb, english_hf_04_mdeberta_v3.ipynb
+        one GPU notebook per model; outputs only to output/english/<model_key>/
+    english_hf_05_comparison_error_analysis.ipynb
         CPU notebook; reads the per-model outputs and the reproduced baselines;
-        writes results/english_transformers/comparison/
+        writes output/english/comparison/
 
 Shared code is defined once here and copied into each notebook, so every notebook runs on its
 own in Colab or Kaggle. Edit this file, not the notebooks, and re-run it. Requires nbformat.
@@ -76,7 +76,7 @@ The notebook detects where it runs:
 | Outputs | Google Drive, `DRIVE_ROOT` | `/kaggle/working` | repository `results/`, checkpoints in ignored `outputs/` |
 | Repository files | cloned from GitHub | cloned from GitHub, or a Kaggle dataset | the checkout it runs in |
 
-Repository files reused: `data/english/` (dataset and the baselines' split), `model_manager.py` (the group's model loader), `notebooks/Dutch/results/bertje_subtask_B/experiment_config.json` (BERTje settings, used as base hyperparameters) and `results/english_transformers/{metrics,predictions}/` (reproduced baseline scores and predictions).
+Repository files reused: `data/english/` (dataset and the baselines' split), `model_manager.py` (the group's model loader), `notebooks/Dutch/results/bertje_subtask_B/experiment_config.json` (BERTje settings, used as base hyperparameters) and `output/english/{metrics,predictions}/` (reproduced baseline scores and predictions).
 
 **If cloning fails** (private repository, or Kaggle internet off): on Colab upload those files to `DRIVE_ROOT/repo_inputs/` with the same paths; on Kaggle upload them as a private dataset with the same layout and add it with `Add Input`.
 
@@ -104,7 +104,7 @@ SMOKE_TEST = os.environ.get("SMOKE_TEST", "0") == "1"  # code check only; keep F
 USE_DRIVE = IN_COLAB and not SMOKE_TEST
 os.environ.setdefault("CUDA_VISIBLE_DEVICES", "0")     # one GPU everywhere; set before importing torch
 REPO_URL = "https://github.com/siddd26/rcs-subtask2.git"
-REPO_BRANCH = "Manthan"
+REPO_BRANCH = "main"
 DRIVE_ROOT = Path("/content/drive/MyDrive/rcs_english_transformers")
 FORCE_RERUN = False  # True retrains runs that already finished
 
@@ -148,20 +148,20 @@ sys.path.insert(0, str(INPUT_ROOT))
 import model_manager                                    # the group's model loader, reused
 from model_manager import HateSpeechModelManager
 BERTJE_CONFIG_PATH = INPUT_ROOT / "notebooks" / "Dutch" / "results" / "bertje_subtask_B" / "experiment_config.json"
-BASELINE_METRICS = INPUT_ROOT / "results" / "english_transformers" / "metrics" / "baselines_reproduced.json"
-BASELINE_PREDICTIONS = INPUT_ROOT / "results" / "english_transformers" / "predictions"
+BASELINE_METRICS = INPUT_ROOT / "output" / "english" / "metrics" / "baselines_reproduced.json"
+BASELINE_PREDICTIONS = INPUT_ROOT / "output" / "english" / "predictions"
 
 if SMOKE_TEST:
     import tempfile
     # SMOKE_WORK_ROOT lets the smoke runs of all five notebooks share one temporary folder.
     WORK_ROOT = Path(os.environ.get("SMOKE_WORK_ROOT") or tempfile.mkdtemp(prefix="smoke_en_transformers_"))
-    RESULTS_ROOT, CHECKPOINT_DIR = WORK_ROOT / "results" / "english_transformers", WORK_ROOT / "checkpoints"
+    RESULTS_ROOT, CHECKPOINT_DIR = WORK_ROOT / "output" / "english", WORK_ROOT / "checkpoints"
 elif USE_DRIVE:
-    RESULTS_ROOT, CHECKPOINT_DIR = DRIVE_ROOT / "results" / "english_transformers", DRIVE_ROOT / "checkpoints"
+    RESULTS_ROOT, CHECKPOINT_DIR = DRIVE_ROOT / "output" / "english", DRIVE_ROOT / "checkpoints"
 elif IN_KAGGLE:
-    RESULTS_ROOT, CHECKPOINT_DIR = KAGGLE_WORKING / "results" / "english_transformers", KAGGLE_WORKING / "checkpoints"
+    RESULTS_ROOT, CHECKPOINT_DIR = KAGGLE_WORKING / "output" / "english", KAGGLE_WORKING / "checkpoints"
 else:
-    RESULTS_ROOT = INPUT_ROOT / "results" / "english_transformers"
+    RESULTS_ROOT = INPUT_ROOT / "output" / "english"
     CHECKPOINT_DIR = INPUT_ROOT / "outputs" / "english_transformer_checkpoints"
 RESULTS_DIR = RESULTS_ROOT / NOTEBOOK_KIND             # this notebook writes only here
 for sub in ("metrics", "logs", "predictions", "figures", "error_analysis", "configs"):
@@ -185,7 +185,7 @@ def copy_finished_runs(source_dir, target_dir):
     return copied
 
 if IN_KAGGLE and KAGGLE_INPUT.exists() and NOTEBOOK_KIND != "comparison":
-    for old in sorted(KAGGLE_INPUT.glob(f"**/results/english_transformers/{NOTEBOOK_KIND}")):
+    for old in sorted(KAGGLE_INPUT.glob(f"**/output/english/{NOTEBOOK_KIND}")):
         print("Copied finished runs from earlier output:", copy_finished_runs(old, RESULTS_DIR))
 print("Inputs:     ", INPUT_ROOT)
 print("Results:    ", RESULTS_DIR)
@@ -671,7 +671,7 @@ runs = run_all_seeds(MODEL_KEY)
 EVAL_MD = r"""
 ## 9. Validation and test evaluation
 
-Validation metrics come from the epoch selected on validation; test metrics from the single test prediction after training. Comparison with the baselines and the other transformers is in `05_comparison_error_analysis.ipynb`.
+Validation metrics come from the epoch selected on validation; test metrics from the single test prediction after training. Comparison with the baselines and the other transformers is in `english_hf_05_comparison_error_analysis.ipynb`.
 """
 
 EVAL_CODE = r"""
@@ -703,7 +703,7 @@ display(by_label.round(3))
 EXPORT_MD = r"""
 ## 10. Export this model's outputs
 
-Everything this notebook produced is under `RESULTS_DIR` (`results/english_transformers/__KIND__/`). The cell zips it as `__KIND___results.zip`: Colab downloads it; on Kaggle it is in the version's **Output** tab. Copy its contents into `results/english_transformers/__KIND__/` on the repository branch. Model weights (`CHECKPOINT_DIR/__KIND___seed42/best_model/`) are not committed to Git.
+Everything this notebook produced is under `RESULTS_DIR` (`output/english/__KIND__/`). The cell zips it as `__KIND___results.zip`: Colab downloads it; on Kaggle it is in the version's **Output** tab. Copy its contents into `output/english/__KIND__/` on the repository branch. Model weights (`CHECKPOINT_DIR/__KIND___seed42/best_model/`) are not committed to Git.
 
 A real run's `configs/environment.json` shows a GPU name and `"smoke_test": false`.
 """
@@ -738,10 +738,10 @@ Collects the outputs of the four model notebooks and compares them with the grou
 
 | Notebook | Model | Outputs read from |
 |---|---|---|
-| `01_twitter_roberta.ipynb` | `cardiffnlp/twitter-roberta-base-hate-latest` | `results/english_transformers/twitter_roberta/` |
-| `02_deberta_v3.ipynb` | `microsoft/deberta-v3-base` | `results/english_transformers/deberta_v3/` |
-| `03_hatebert.ipynb` | `GroNLP/hateBERT` | `results/english_transformers/hatebert/` |
-| `04_mdeberta_v3.ipynb` | `microsoft/mdeberta-v3-base` | `results/english_transformers/mdeberta_v3/` |
+| `english_hf_01_twitter_roberta.ipynb` | `cardiffnlp/twitter-roberta-base-hate-latest` | `output/english/twitter_roberta/` |
+| `english_hf_02_deberta_v3.ipynb` | `microsoft/deberta-v3-base` | `output/english/deberta_v3/` |
+| `english_hf_03_hatebert.ipynb` | `GroNLP/hateBERT` | `output/english/hatebert/` |
+| `english_hf_04_mdeberta_v3.ipynb` | `microsoft/mdeberta-v3-base` | `output/english/mdeberta_v3/` |
 
 Each model folder is looked for in this notebook's results folder, in the repository, and (Kaggle) under `/kaggle/input/` — attach the four model notebooks' outputs with `Add Input → Your Work`. Models without results are listed and skipped.
 
@@ -758,9 +758,9 @@ def write_json(path, obj):
     path.write_text(json.dumps(obj, indent=2, default=str), encoding="utf-8")
 
 def find_model_dir(key):
-    candidates = [RESULTS_ROOT / key, INPUT_ROOT / "results" / "english_transformers" / key]
+    candidates = [RESULTS_ROOT / key, INPUT_ROOT / "output" / "english" / key]
     if KAGGLE_INPUT.exists():
-        candidates += sorted(KAGGLE_INPUT.glob(f"**/results/english_transformers/{key}"))
+        candidates += sorted(KAGGLE_INPUT.glob(f"**/output/english/{key}"))
     for c in candidates:
         if (c / "metrics" / f"{key}_seed{PRIMARY_SEED}_summary.json").exists():
             return c
@@ -786,7 +786,7 @@ display(pd.DataFrame(ENV_USED).T[["gpu", "mixed_precision", "torch", "transforme
 COMP_TABLE_MD = r"""
 ## Comparison on the test set
 
-Baselines: `results/english_transformers/metrics/baselines_reproduced.json` (the baselines' own code re-run on the same split; every saved test score reproduced). Differences to keep in mind: baselines use cleaned lowercased text and are refit on train + validation; the transformers use raw text, train on train only and use validation to pick the epoch.
+Baselines: `output/english/metrics/baselines_reproduced.json` (the baselines' own code re-run on the same split; every saved test score reproduced). Differences to keep in mind: baselines use cleaned lowercased text and are refit on train + validation; the transformers use raw text, train on train only and use validation to pick the epoch.
 
 **Significance.** For each primary-seed transformer: exact McNemar test against the best baseline (word + char TF-IDF Logistic Regression, the group's `models/english/model_ENG.joblib`) and a paired bootstrap (2,000 resamples of the test comments) 95% interval for the macro-F1 difference.
 """
@@ -929,7 +929,7 @@ def model_notebook(key):
 
 ## 1. Overview
 
-Notebook {spec['number']} of the English transformer experiments (branch `Manthan`). It fine-tunes **`{spec['hf_id']}`** and writes only to `results/english_transformers/{key}/`. Comparison with the baselines and the other models: `05_comparison_error_analysis.ipynb`. All four model notebooks share the same data, split, labels, hyperparameters, seeds and evaluation code; they are generated from `build_notebooks.py`.
+Notebook {spec['number']} of the English transformer experiments. It fine-tunes **`{spec['hf_id']}`** and writes only to `output/english/{key}/`. Comparison with the baselines and the other models: `english_hf_05_comparison_error_analysis.ipynb`. All four model notebooks share the same data, split, labels, hyperparameters, seeds and evaluation code; they are generated from `build_notebooks.py`.
 
 **Fair comparison.** Same 598 test comments as the English baselines (split reproduced and verified by `data/english/verify_baseline_split.py`), same binary label mapping, same metric (`f1_score(average="macro")`). Model selection uses validation only; test is predicted once per run, after training.
 
@@ -981,8 +981,8 @@ def write(cells, name, gpu):
 def main():
     out = []
     for key in ORDER:
-        out.append(write(model_notebook(key), f"{MODELS[key]['number']}_{key}.ipynb", gpu=True))
-    out.append(write(comparison_notebook(), "05_comparison_error_analysis.ipynb", gpu=False))
+        out.append(write(model_notebook(key), f"english_hf_{MODELS[key]['number']}_{key}.ipynb", gpu=True))
+    out.append(write(comparison_notebook(), "english_hf_05_comparison_error_analysis.ipynb", gpu=False))
     for p in out:
         print(p.name)
 
