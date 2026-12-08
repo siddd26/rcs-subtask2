@@ -1,0 +1,139 @@
+{
+  "run": "twitter_roberta_seed42",
+  "model_key": "twitter_roberta",
+  "model": "Twitter RoBERTa (twitter-roberta-base-hate-latest)",
+  "hf_id": "cardiffnlp/twitter-roberta-base-hate-latest",
+  "seed": 42,
+  "primary_seed": true,
+  "status": "completed",
+  "label_setup": "binary: no->not_hate(0); yes_implicit, yes_explicit->hate(1)",
+  "reuse_pretrained_head": true,
+  "text_column": "yt_comment",
+  "preprocessing": "none (raw yt_comment); model tokenizer only",
+  "data": {
+    "file": "data/english/english_subtask2.tsv",
+    "rows": 2989,
+    "train": 1793,
+    "validation": 598,
+    "test": 598,
+    "split": "baseline split: stratified (binary) 60/20/20, random_state=42"
+  },
+  "hyperparameters": {
+    "max_length": 256,
+    "learning_rate": 2e-05,
+    "train_batch_size": 16,
+    "eval_batch_size": 16,
+    "num_epochs": 5,
+    "weight_decay": 0.01,
+    "main_metric": "macro_f1",
+    "warmup_ratio": 0.1,
+    "lr_scheduler": "linear",
+    "early_stopping_patience": 2,
+    "base_config": "notebooks/Dutch/results/bertje_subtask_B/experiment_config.json",
+    "deviations_from_base": {
+      "max_length": "training comments within 128 tokens: 95.3% (RoBERTa) / 95.6% (DeBERTa); within 256: 99.3% / 99.4% (measured 2026-12-07; each notebook re-checks its tokenizer)",
+      "num_epochs": "upper limit; early stopping on validation macro-F1 picks the epoch",
+      "early_stopping_patience": "stop after 2 epochs without validation macro-F1 improvement",
+      "warmup_ratio": "linear warm-up for the first 10% of steps"
+    }
+  },
+  "class_weights": false,
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6",
+    "scikit_learn": "1.6.1",
+    "pandas": "2.3.3",
+    "gpu": "Tesla T4",
+    "gpu_memory_gb": 14.6,
+    "gpu_capability": [
+      7,
+      5
+    ],
+    "gpus_visible": 1,
+    "cuda": "13.0",
+    "mixed_precision": "fp16",
+    "colab": false,
+    "kaggle": true,
+    "smoke_test": false
+  },
+  "resumed_from_checkpoint": false,
+  "warnings": [
+    "This process (pid=23) is multi-threaded, use of fork() may lead to deadlocks in the child.",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC)."
+  ],
+  "precision_used": "fp16",
+  "training_seconds_this_session": 86.3,
+  "epochs_trained": 5,
+  "best_epoch": 3,
+  "best_validation_macro_f1": 0.7369857452183328,
+  "best_checkpoint": "/kaggle/working/checkpoints/twitter_roberta_seed42/checkpoint-339",
+  "stopped_early": false,
+  "validation_metrics": {
+    "accuracy": 0.7391304347826086,
+    "macro_precision": 0.7389705465070087,
+    "macro_recall": 0.7363629219663886,
+    "macro_f1": 0.7369857452183328,
+    "per_class": {
+      "not_hate": {
+        "precision": 0.7376425855513308,
+        "recall": 0.6903914590747331,
+        "f1": 0.7132352941176471,
+        "support": 281
+      },
+      "hate": {
+        "precision": 0.7402985074626866,
+        "recall": 0.7823343848580442,
+        "f1": 0.7607361963190185,
+        "support": 317
+      }
+    },
+    "confusion_matrix_rows_true_cols_pred": [
+      [
+        194,
+        87
+      ],
+      [
+        69,
+        248
+      ]
+    ]
+  },
+  "test_metrics": {
+    "accuracy": 0.7709030100334449,
+    "macro_precision": 0.7719672896664047,
+    "macro_recall": 0.7679661549510728,
+    "macro_f1": 0.7688024720971907,
+    "per_class": {
+      "not_hate": {
+        "precision": 0.7799227799227799,
+        "recall": 0.7163120567375887,
+        "f1": 0.7467652495378928,
+        "support": 282
+      },
+      "hate": {
+        "precision": 0.7640117994100295,
+        "recall": 0.819620253164557,
+        "f1": 0.7908396946564885,
+        "support": 316
+      }
+    },
+    "confusion_matrix_rows_true_cols_pred": [
+      [
+        202,
+        80
+      ],
+      [
+        57,
+        259
+      ]
+    ]
+  },
+  "saved_model_dir": "/kaggle/working/checkpoints/twitter_roberta_seed42/best_model",
+  "model_manager_check": {
+    "comments_checked": 50,
+    "same_label": 50,
+    "max_abs_difference_hate_score": 0.00355,
+    "note": "notebook predictions may use fp16/bf16; model_manager runs fp32"
+  }
+}

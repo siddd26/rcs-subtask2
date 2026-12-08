@@ -1,0 +1,9 @@
+file,bytes
+error_analysis/accuracy_by_original_label.csv,403
+error_analysis/error_overlap.csv,1075
+error_analysis/error_rate_by_stereotype_and_label.csv,653
+error_analysis/manual_review_misclassified.tsv,103621
+metrics/comparison_test.csv,1889
+metrics/comparison_test.md,1786
+metrics/significance_vs_best_baseline.csv,643
+metrics/transformers_all_seeds.csv,1810

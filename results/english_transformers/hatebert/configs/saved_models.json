@@ -1,0 +1,6 @@
+{
+  "checkpoint_dir": "/kaggle/working/checkpoints",
+  "models": [
+    "/kaggle/working/checkpoints/hatebert_seed42/best_model"
+  ]
+}

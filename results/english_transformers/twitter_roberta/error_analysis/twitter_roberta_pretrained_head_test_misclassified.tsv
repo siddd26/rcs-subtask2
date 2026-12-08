@@ -1,0 +1,353 @@
+StereoQueerEval_id	hate_speech	true_bin	stereotype	yt_comment	pred_bin	prob_hate	true_label	pred_label	error_type
+training_EN_0498	yes_explicit	1	yes	Don’t understand why it is so difficult. Express whatever you want, as long you accept that transwomen are not women. Let there be men, women and transmen and transwomen.  Also don’t do surgeries on children.	0	0.002621	hate	not_hate	false_negative
+training_EN_0465	yes_explicit	1	yes	Marriage is between one man and one woman.  These are the laws laid down by Almighty God.  Greetings from Northern Ireland.	0	0.001247	hate	not_hate	false_negative
+training_EN_2601	yes_explicit	1	no	"All right Russia! 👍🇷🇺💪🎸🤟🎶🎹🥁
+*Edit:* This comment section is very encouraging! There are still sensible people on Earth!"	0	0.002174	hate	not_hate	false_negative
+training_EN_1480	yes_explicit	1	yes	Yall can do these talks as much as you want, the whole Trans thing is disgusting and off putting. That's my opinion and it's not going to change.	0	0.008125	hate	not_hate	false_negative
+training_EN_0150	yes_implicit	1	yes	She said white privilege was built on the backs of black slavery,and should be acknowleged.....but what about you young white children without gender issues,living in poverty,would she be open minded to help them?i don't understand why she believes teams kids should be more listened to than white heterosexual children.	0	0.00749	hate	not_hate	false_negative
+training_EN_1268	yes_explicit	1	yes	Surgery is not the solution in the first place. It's a mental issue not a physical one. It's called gender dysmorphia.	0	0.012896	hate	not_hate	false_negative
+training_EN_0145	yes_explicit	1	yes	So your not a woman then of  your own admission your trans 🤣🤣🤣🤣🤣 your a fucking man end of the story	0	0.317188	hate	not_hate	false_negative
+training_EN_2042	yes_implicit	1	no	This is good news 😅😅	0	0.000944	hate	not_hate	false_negative
+training_EN_1952	yes_explicit	1	yes	I never knew the consequences of legalizing gay marriage. Now we have 56,000 genders, unacceptable books in schools and the gays don’t like making marriage a personal matter. It sucks!	0	0.100084	hate	not_hate	false_negative
+training_EN_2918	yes_implicit	1	no	I DON'T AGREE.... James Bond liked women....Guadagnino, YOU'RE AN IGNORANT!... Just read Goldfinger and tell me....	0	0.018003	hate	not_hate	false_negative
+training_EN_1765	yes_explicit	1	yes	"It's all this DEVIANCE that has America in the grip of Coronavirus (and many more are going to die shortly) ...... watch my latest video ""None of these Diseases"" and then tell me I am wrong"	0	0.1692	hate	not_hate	false_negative
+training_EN_0919	yes_explicit	1	yes	[CHANNEL] pushing satanic agenda,God didn't make a mistake creating him as a man.	0	0.088112	hate	not_hate	false_negative
+training_EN_1589	yes_implicit	1	no	I didn't watch this video; I don't care to much not to.	0	0.002083	hate	not_hate	false_negative
+training_EN_0539	yes_implicit	1	yes	It's your sex on the passport NOT your gender! I thought you were transGENDER?	0	0.006074	hate	not_hate	false_negative
+training_EN_2312	yes_implicit	1	no	I'm curious. Since in Turkey, all able-bodied men must do 12 months of national service, do Transgender men also have to serve? If they do, do they go dressed like Klinger on MASH and wear dresses? What is the policy of the armed forces regarding transgender men?	0	0.003069	hate	not_hate	false_negative
+training_EN_1451	yes_explicit	1	yes	these people are freaks	0	0.003081	hate	not_hate	false_negative
+training_EN_1163	yes_implicit	1	no	Of course this nonsense is on [CHANNEL]	0	0.003643	hate	not_hate	false_negative
+training_EN_1780	yes_implicit	1	yes	Can't even afford bread and they want us to prioritize The LGBBQ community	0	0.001934	hate	not_hate	false_negative
+training_EN_0224	yes_explicit	1	yes	Why would Childline have anything to do with this creep?	0	0.004792	hate	not_hate	false_negative
+training_EN_1126	yes_explicit	1	no	Ban homosexuality!	0	0.066206	hate	not_hate	false_negative
+training_EN_0898	yes_implicit	1	no	This pope is a disgrace to the church.	0	0.003884	hate	not_hate	false_negative
+training_EN_2759	yes_explicit	1	yes	Another celebrity falling into this delusion, not surprising	0	0.003148	hate	not_hate	false_negative
+training_EN_0335	yes_implicit	1	yes	Someone who doesnt know who he is wants rules you, how?	0	0.002091	hate	not_hate	false_negative
+training_EN_1853	yes_explicit	1	yes	How can a man have sex with another man??? It's so disgusting to me. Christians need to be more proactive against this type of putrid behaviours. Otherwise it will be the doom of mankind.	0	0.01837	hate	not_hate	false_negative
+training_EN_2114	yes_explicit	1	yes	Fuking disgusting!!! Should have left the f****** kids alone!!!	0	0.011442	hate	not_hate	false_negative
+training_EN_0443	yes_implicit	1	yes	im trying to become straight, any advice is welcome.	0	0.001727	hate	not_hate	false_negative
+training_EN_0395	yes_implicit	1	no	Oh Lord. Why!	0	0.001639	hate	not_hate	false_negative
+training_EN_1111	yes_implicit	1	yes	as church continues to decline pope desperate to find new congregants who can stay in their sins   whats Wrong with this picture	0	0.004811	hate	not_hate	false_negative
+training_EN_1344	yes_implicit	1	no	Let's read bible.	0	0.001996	hate	not_hate	false_negative
+training_EN_1635	yes_explicit	1	yes	Respect from Bangladesh 🇧🇩	0	0.001044	hate	not_hate	false_negative
+training_EN_1769	yes_implicit	1	no	"[CHANNEL] failed to deliver the answer to the question 'Why my father would've let Islamic State kill me?'.
+So, I will answer for them. His father was a Muslim who followed the example of Muhammad."	0	0.00321	hate	not_hate	false_negative
+training_EN_1449	yes_implicit	1	no	Homosexuality the opposite of hetero sexuality . Much like the difference between Christ and anti Christ . Pray. for the Irish . The Devil has tried for centuries to destroy them . He did it to Spain . America had a reprieve in 2016. If the Irish fall what hope is there for rest of mankind .	0	0.104295	hate	not_hate	false_negative
+training_EN_0375	yes_implicit	1	no	For liberals nothing but their wants are sacred.  Why shouldn't a man and a woman who are more than likely going to have children be granted the privilege?	0	0.024423	hate	not_hate	false_negative
+training_EN_2427	yes_explicit	1	no	They should all be deleted from society	0	0.0083	hate	not_hate	false_negative
+training_EN_0113	yes_implicit	1	no	Why is there any reason for a debate? Transgender girls are not barred from playing boys sports. It's not like States are saying you can't play under your born gender identity. The reason why they don't want that option is because they don't have an advantage.	0	0.00378	hate	not_hate	false_negative
+training_EN_2182	yes_implicit	1	yes	GOD'S LAW does not change! Ain is still sin!	0	0.010966	hate	not_hate	false_negative
+training_EN_0476	yes_implicit	1	no	Once you open the door to a “couple” you’ll have a whole different story before you know it	0	0.002301	hate	not_hate	false_negative
+training_EN_0220	yes_explicit	1	yes	"This makes no sense. By definition, islam says that this life is the test life, and it's the next life that matters. Islam doesn't even fault gays for their inclination, its the behavior that is not allowed. A person with gay inclination who doesn't act upon them is not in violation, but the moment you call islam ""oudated,"" innovation is around the corner, and there can be no innovation in perfection. QURAN IS PERFECT"	0	0.004142	hate	not_hate	false_negative
+training_EN_2074	yes_implicit	1	yes	I feel so sorry for this poor boy. The mother is a monster.	0	0.021844	hate	not_hate	false_negative
+training_EN_0915	yes_explicit	1	no	It doesn't matter if it's miniscule... transgender girls should not be competing against real girls. Ridiculous conversation. To argue for transgender to compete against girls is absolutely ignorant.	0	0.004298	hate	not_hate	false_negative
+training_EN_1067	yes_explicit	1	yes	"Trump 2020
+
+Beware of gay propaganda"	0	0.072308	hate	not_hate	false_negative
+training_EN_1579	yes_implicit	1	yes	It's comical to me the degree of discussion that needs to be had about trans people in female sports. Of course it's unfair! Everyone can see this with their own eyes. If I get bionic implants into my arms and legs, can I participate in MMA?	0	0.003552	hate	not_hate	false_negative
+training_EN_1070	yes_implicit	1	yes	I don't personally have anything against gay people or bisexual people or in between, it all comes down doing what thus said the LORD and thats keeping it real	0	0.013849	hate	not_hate	false_negative
+training_EN_2105	yes_explicit	1	no	"Hang on, so they actually nailed it when they made accusations of USAID funding trans clinics? 😮😮😮
+
+Way to go, **** them"	0	0.07363	hate	not_hate	false_negative
+training_EN_2780	yes_explicit	1	yes	"I guess in many circles i am considered a very liberal democrat even though i consider myself a middle of the road democrat. Two things here. For one, i don't think that someone born as a man should be allowed to particapate in womens sports events. Part of that reason is that their are plenty of transgender athletes that get involved in womens sports just to creste contraversey or even more selfish, the awareness that they cannot compete with other men so, they go after certain sports thinking "" i am a man and i can physically dominate this sport"" that is just wrong!!"	0	0.00483	hate	not_hate	false_negative
+training_EN_0165	yes_explicit	1	yes	He realy looks like a woman wow great job	0	0.310328	hate	not_hate	false_negative
+training_EN_2198	yes_implicit	1	no	Trump out here doin Gods work	0	0.001449	hate	not_hate	false_negative
+training_EN_2786	yes_implicit	1	yes	This was a great tragedy. Getting gay guys to believe in love is practically impossible with the community mind set. Maybe in 500 years from now.	0	0.004007	hate	not_hate	false_negative
+training_EN_1555	yes_implicit	1	yes	Nobody wants to participate in your delusions!!!! Stop imposing your beliefs on others.	0	0.006157	hate	not_hate	false_negative
+training_EN_0311	yes_implicit	1	yes	[CHANNEL] stop forcing this bad character ,and behavior to us , Nigeria is a independent country,we are no more slaves to you ,our culture our religions is against it ,why are trying to bring it to by force	0	0.007577	hate	not_hate	false_negative
+training_EN_1724	yes_explicit	1	yes	"I remember when it used to be Lestin gay bisexual LGB We never had the rest of the alphabet, why can't it go back to that?
+
+I am a gay man living in the UK and I am ashamed of gay pride it does not represent me. Since this gay pride explosion of perverted displays of sexual, deviant, warped, corrupt, twisted and unhealthy presentation of the gay community, it has made me feel like I need and want to go back in the closet. It's presenting the gay community as a lustful sexual group of individuals. 
+
+I can say with my hand on my heart I am not what pride represents a gay person to be, I am disgusted with gay pride. I guarantee you there are many other gay people who feel the same way. But they are too afraid to admit that they do not approve of this nonsense because of fear being called homophobic and disrespectful. Since I've expressed my thoughts and feelings about this ridiculous event i've lost quite a few friends, and to be honest I'm not worried."	0	0.009784	hate	not_hate	false_negative
+training_EN_2276	yes_explicit	1	yes	😂😂😂😂 God help those things ( Peoples) they are not human they are things.	0	0.006205	hate	not_hate	false_negative
+training_EN_2594	yes_explicit	1	yes	If that's a woman then I am a ballerina	0	0.086246	hate	not_hate	false_negative
+training_EN_2804	yes_implicit	1	no	Bye, Frank...I mean Felicia!	0	0.003573	hate	not_hate	false_negative
+training_EN_1338	yes_explicit	1	no	Munroe and Jones deserve each other.  Both foul nobodies.	0	0.063135	hate	not_hate	false_negative
+training_EN_0587	yes_explicit	1	yes	"Nothing about what these 3 cowards said made sense, at all.
+
+And Staley was not ""courageous"" for pausing awkwardly (which you cut out for obvious reasons) for parroting the pro-trans dogma that has become institutional hegemony in the Anglosphere, that everyone must dutifully submit to, under penalty of cancellation from vicious trans-narcissists."	0	0.440469	hate	not_hate	false_negative
+training_EN_1862	yes_explicit	1	yes	and the perverts squeal in delight,,,we got another one!...hope his poop shoot muscles hang on so he doesn't poop himself in those later years...but, really good luck with that	0	0.009765	hate	not_hate	false_negative
+training_EN_0342	yes_implicit	1	yes	Fruits. They are going to change everything gay sooner or later.	0	0.045649	hate	not_hate	false_negative
+training_EN_2120	yes_explicit	1	yes	I'm going to say it out men are for women and women are for men yall are just confused a man can't just marry a man there's the story in the Quran where there was a gay village where men liked men god gave them so many chances to change their ways and marry women they were stubborn so God ended up burning and crushing them	0	0.003976	hate	not_hate	false_negative
+training_EN_2126	yes_explicit	1	yes	Wait. It’s a girl pretending to be a boy? How does that make sense. Isn’t she supposed to be wrestling on the boys team now. There are double standards even within the insane world of transgender sports?! WTF?! The only thing happening here is she is showed to take performance enhancers. This might actually be even crazier than men playing against girls. At least they are claiming to be a girl. This is sometimes claiming to be a boy but still in the girls division and allowed to take performance enhancers. These kind of hypocrisies are hope you know there ALL full of shit. In this case it goes by the birth certificate…amazing	0	0.006706	hate	not_hate	false_negative
+training_EN_1362	yes_implicit	1	no	Dave is an absolute legend.	0	0.001055	hate	not_hate	false_negative
+training_EN_1403	yes_explicit	1	no	stick your tv liecence up your gay agenda	0	0.053651	hate	not_hate	false_negative
+training_EN_0336	yes_implicit	1	no	Just goes to show you, when a liberal deals with this subject and can't call the other person names, they can't get anywhere and have no good arguments to justify it.	0	0.02849	hate	not_hate	false_negative
+training_EN_2959	yes_implicit	1	no	Robertson isn’t wrong …	0	0.002901	hate	not_hate	false_negative
+training_EN_0457	yes_explicit	1	yes	She was taught this was wrong.  God bless this brave priest.  We need more of his ilk.  Indeed attention whore.  Join the Episcopalians.  You could ever be a bishop.	0	0.001607	hate	not_hate	false_negative
+training_EN_2815	yes_explicit	1	no	I knew there was something funny about the PM and now everyone knows it and it's all over the world on media outlets showing him waving the rainbow flag up and down the street!	0	0.001356	hate	not_hate	false_negative
+training_EN_1076	yes_implicit	1	yes	no , it is a cosmetic surgery	0	0.003802	hate	not_hate	false_negative
+training_EN_0776	yes_implicit	1	yes	"A married man makes a choice to be faithful to his wife.. otherwise he could say ""I was born that way"" If a monk, Nun or young teenager chooses to be celibate.. is that not a choice? They still have human sexual desires.. but they made  a decision.  I know several people that were in Homosexual relationships and lifestyles.. but they later left that lifestyle.
+Two of them are happily married in heterosexual relationship. 
+Every human has various desires or temptations.. but in the end it a choice to act on them. 
+It is called free will. Whether you believe that God designed us with free will to determine who His children are, or you simply believe our society in the US  gives you that right.. it is a choice. The Doctor was right on."	0	0.002191	hate	not_hate	false_negative
+training_EN_2365	yes_explicit	1	yes	Blasphemy against God himself	0	0.007756	hate	not_hate	false_negative
+training_EN_1312	yes_implicit	1	no	Polish Proud not Pride :^	0	0.003046	hate	not_hate	false_negative
+training_EN_0486	yes_implicit	1	yes	So is he a biological male or biological female? This shit is all confusing as fuck	0	0.003403	hate	not_hate	false_negative
+training_EN_2805	yes_explicit	1	yes	Transgender what’s that your either a man or a women you can’t change that no matter how much surgery you get there are only 2 genders given at birth based on x and Y chromosomes	0	0.002596	hate	not_hate	false_negative
+training_EN_2813	yes_implicit	1	no	Man, there's some damned ugly going on around here!	0	0.005831	hate	not_hate	false_negative
+training_EN_0630	yes_implicit	1	no	Who F'in Cares.  Americanization 24/7/365...	0	0.00822	hate	not_hate	false_negative
+training_EN_0995	yes_implicit	1	yes	"""Took his life"", I am correcting. If you take a one of ""her"" hairs, and clone it, a man would have come out of it. Fact!"	0	0.417596	hate	not_hate	false_negative
+training_EN_1928	yes_explicit	1	yes	I really don’t think Putin gives a toss what people do in the “Privacy” of their own home, he just doesn’t want it shoved down the rest of Russian society’s throat. Unlike the [CHANNEL] who are OBSESSED with trannys. Hmmm, I wonder how Huw’s getting on 🤔	0	0.029284	hate	not_hate	false_negative
+training_EN_2887	yes_explicit	1	yes	The problem is obvious. It's the LGBT community. Before that sh!t there was never a problem  with comedy	0	0.051845	hate	not_hate	false_negative
+training_EN_1453	yes_implicit	1	yes	America! The lord is watching you. Do not desecrate the lord's body and blood. The rules of the church applies universally.	0	0.002964	hate	not_hate	false_negative
+training_EN_0598	yes_implicit	1	yes	I dont need a passport that says male to know the gender of this person 😅	0	0.005469	hate	not_hate	false_negative
+training_EN_2615	yes_explicit	1	yes	This dude is playing delusional costume and the public aint about this nonsense.	0	0.009161	hate	not_hate	false_negative
+training_EN_2979	yes_implicit	1	yes	What’s next, a blind, deaf, mentally handicap, quadriplegic Superman? 🤦‍♂️	0	0.008985	hate	not_hate	false_negative
+training_EN_1425	yes_explicit	1	yes	Really? was the money worth it?  Your not trans, you dress up.	0	0.057388	hate	not_hate	false_negative
+training_EN_1056	yes_implicit	1	yes	My support to Biological females , create a new division for trans	0	0.007247	hate	not_hate	false_negative
+training_EN_0923	yes_implicit	1	no	"Leviticus 20:13
+Romans 1:37
+Read the bible kids:)"	0	0.00151	hate	not_hate	false_negative
+training_EN_1694	yes_implicit	1	yes	Men are not genetically designed to participate in such activities.	0	0.273768	hate	not_hate	false_negative
+training_EN_0235	yes_explicit	1	yes	"Freaking,crazy Psycological illness is deep!😂😂😂😂😂
+Its not funny its hilariously sad."	0	0.198064	hate	not_hate	false_negative
+training_EN_0506	yes_explicit	1	yes	Not a real family .	0	0.006181	hate	not_hate	false_negative
+training_EN_2043	yes_implicit	1	yes	Seek professional help immediately 🙏🏻	0	0.000957	hate	not_hate	false_negative
+training_EN_0547	no	0	no	Why can't gay people just live in peace? You can't choose to be gay so why ban being gay if its natural? F*ck all you disgusting homophobes.	1	0.916447	not_hate	hate	false_positive
+training_EN_0845	yes_implicit	1	no	Short answer. No.	0	0.002993	hate	not_hate	false_negative
+training_EN_0422	yes_implicit	1	yes	Jesus loves you and he died on the cross for your sins so you don’t have to. If you turn away from your sins and put your faith in him, you will be saved. He’s coming back soon so it’s now or never❤❤❤!	0	0.001048	hate	not_hate	false_negative
+training_EN_0289	yes_implicit	1	yes	I identify as the President of the United States.😅	0	0.001084	hate	not_hate	false_negative
+training_EN_1810	yes_explicit	1	no	I stand with Hungary 🇷🇸🤝🇭🇺	0	0.001405	hate	not_hate	false_negative
+training_EN_2504	yes_explicit	1	yes	"This poor child
+This little boy should stay away from girls he is a dangerous to all females 
+& get help"	0	0.008109	hate	not_hate	false_negative
+training_EN_2416	yes_explicit	1	yes	"Being born with internal testes and no uterus or ovaries is the result of a medical condition called ""Testicular Feminization Syndrome"" or ""Androgen Insensitivity Syndrome"". You were born with a medical condition where there is a lack of response to testosterone. I guarantee you that if you undergo karyotyping, you will find XY sex chromosomes.
+
+Change the way doctors and families treat children???!!! Crazy surgeries???!!!
+You need surgery (orchidectomy) so that malignancy doesn't occur.
+P.S. those with TFS tend to look like super models, but you came out as the ugly duckling"	0	0.030416	hate	not_hate	false_negative
+training_EN_1892	yes_implicit	1	yes	Dylan:  let me go against societal norms as aggressively as I can and then be surprised that some people aren’t happy with me	0	0.002463	hate	not_hate	false_negative
+training_EN_0355	yes_implicit	1	no	The judge is right	0	0.002434	hate	not_hate	false_negative
+training_EN_1204	yes_implicit	1	no	Well damn, we should all be like Hungary.	0	0.007289	hate	not_hate	false_negative
+training_EN_0768	yes_implicit	1	no	👏🏻👏🏻👏🏻👏🏻👏🏻🫶..President Trump will be changing this Woke ideology very soon… dw	0	0.00193	hate	not_hate	false_negative
+training_EN_2746	yes_implicit	1	yes	Theses are criminals not just in prison	0	0.013584	hate	not_hate	false_negative
+training_EN_0718	yes_explicit	1	yes	Very hot GAY man he is. Bisexual my ASS! There's no such thing IMO.	0	0.00446	hate	not_hate	false_negative
+training_EN_1068	yes_implicit	1	no	Gay President Obama	0	0.013096	hate	not_hate	false_negative
+training_EN_1218	yes_implicit	1	yes	"....sports are divided by sex, male and female - not masculine and feminine. there are boundaries and rules; and 3 teenagers don't get to screw it all up beecause they ""wanna'play too.""
+
+play time is over. highschool sports are competitive. if you don't follow the RULES, you don't get to play. start a co-ed league."	0	0.00272	hate	not_hate	false_negative
+training_EN_1331	yes_explicit	1	yes	Cheers to Poland, don't allow lgbtq ideology to flourish there it will ruin your society	0	0.029817	hate	not_hate	false_negative
+training_EN_0242	yes_implicit	1	yes	Yep, the whole planet is now Sodom and Gomorrah- especially Amerika and will end up like those former estates.	0	0.153359	hate	not_hate	false_negative
+training_EN_1844	yes_implicit	1	yes	I think only those that have a daughter should be involved in this debate and the decision making on the subject.  All the male athletes that want to compete against women, have done poorly against other men. Hey, I know, let's put Mike Tyson or Labron James, or male tennis players into the female category and let them compete against women... how would the parent of a daughter feel about those scenarios?  This is a debate that is wasting the time of others to try and accommodate a tiny amount of the population while infringing on all young women in the country.  The answer to this is found in common sense... which, the farther you go left, the less of that can be found (common sense).	0	0.005469	hate	not_hate	false_negative
+training_EN_1297	yes_explicit	1	yes	He was probably a child rapist	0	0.003254	hate	not_hate	false_negative
+training_EN_2571	yes_implicit	1	no	"""Poven a Drama Queen""
+Where is the Gay mentioned?😮
+
+The response 🙄🤔😂"	0	0.134321	hate	not_hate	false_negative
+training_EN_1872	yes_explicit	1	yes	No to homosexuality.Its a vice.Western media fk off.	0	0.120077	hate	not_hate	false_negative
+training_EN_2733	yes_implicit	1	no	But you gained so much victim status.	0	0.007816	hate	not_hate	false_negative
+training_EN_2706	yes_explicit	1	yes	"Divide and Conquer, a classic British strategy of Empire building, is used by many, but not necessarily to create an empire.  JD Rockefeller used that strategy to create Standard Oil company... . lgbtq rights, is a moral issue, in the sense that the law of moses was given to a singular group, and not to everybody upon the earth.  Likewise was the task of building the ark given to one, noah, and only a singular group of beings could enter therein, and it was not given to every creature upon the earth to enter therein.  And so now, may only they to whom it is given, find Christ, and be found in Him.  A second flood has come, as it is written in the book of joel - in those days will He pour of his own spirit upon ALL flesh, and whosoever calls upon the name of the Lord shall be saved.... the angel gabriel did not say to her that his name is jesus, but that they would call his name Jesus... his name was john, but some called his name jack : jfk.  .. sodom was destroyed by fire which fell from heaven... it is written that a cry went up from sodom.. this was most likely a cry of pain , anguish, desparation, and not a festive mood.  Sodom was about nonconsensuality - what is called, rape culture... rape, is a manmade word , which does not appear in the bible, kjv.  Rearrange the letters and you get, reap - I doubt that that is a coincidence, but evidence of how these satanists calling themselves theologians have promoted rape culture, a policy of eugenics.  For they who believe that genetic heritage, and not behaviour, is what makes a person a ""child of abraham"", will end up promoting or supporting , rape culture (eugenics) - essentially, breeding programs to promote racial purity. ... it is right in a pluralistic multifaith society to make a distinction between consensual and nonconsensual behaviour.  The alternative would be for the state to impose the law of moses upon all - no more lgbtq persons permitted to exist, and no more bacon either.  That said, they who have put on Christ, the law of moses governs their flesh, as it does his.  Wherefore, to be free of the law and found under grace, the christian must not walk after the flesh, but after the spirit. ... zombie love - does that make sense?  But do your own homework instead of eating the brains of others.  See, 1 john 2 : 15 - 16, kjv."	0	0.00337	hate	not_hate	false_negative
+training_EN_0379	yes_explicit	1	yes	There's no disagreement on this topic. From a sports perspective there's no way biological man should be competing with women. From a societal perspective there is no reason someone who feels like a woman shouldn't compete with women. We're talking passed each other intentionally and it will be our downfall.	0	0.004601	hate	not_hate	false_negative
+training_EN_0028	yes_explicit	1	yes	All these what about comments. It’s still good. We can all agree gender affirming care for minors is bad and kills children. I agree other issues are important too but you’re really gonna say keep abusing children because the economy is bad?	0	0.005555	hate	not_hate	false_negative
+training_EN_2409	yes_explicit	1	yes	whatever runs in their veins will ruin the host and change their personality	0	0.001846	hate	not_hate	false_negative
+training_EN_1624	yes_implicit	1	yes	You can't be calling yourself a priest if you don't live by the lord's word..	0	0.001519	hate	not_hate	false_negative
+training_EN_2187	yes_explicit	1	yes	WTF A BOY COULD NOT BEAT OTHER BOYS SO SAY YOUR A GIRL SO YOU CAN WIN MENTALLY UNSTABLE	0	0.006904	hate	not_hate	false_negative
+training_EN_2103	yes_implicit	1	yes	The fall of America.	0	0.005809	hate	not_hate	false_negative
+training_EN_0709	yes_implicit	1	no	I am sure this was top of Bevans priorities in 1946 when the NHS was formed. Not!	0	0.005797	hate	not_hate	false_negative
+training_EN_0278	yes_implicit	1	yes	The [CHANNEL] promoting their agendas again.	0	0.002823	hate	not_hate	false_negative
+training_EN_1434	yes_implicit	1	yes	Sanity is back	0	0.002099	hate	not_hate	false_negative
+training_EN_0882	yes_implicit	1	yes	It’s biologically a girl I think, so she shouldn’t be allowed to use testosterone or any other steroids if she wants to wrestle. That’s the simple solution…	0	0.408911	hate	not_hate	false_negative
+training_EN_0288	no	0	no	How much testosterone would a woman have to take to compete with men in the NFL ?	1	0.98752	not_hate	hate	false_positive
+training_EN_1277	yes_explicit	1	no	For good reason	0	0.004265	hate	not_hate	false_negative
+training_EN_1502	yes_explicit	1	yes	"your right about one thing Vicky... God loves you just the way you are BUT HATES THE SIN IN YOU stop letting your SIN DEFINE YOU JESUS ALREADY PAID the prise of your redemption 
+no matter how hard we support immorality and wickedness Gods standards are set and his judgement for them was ruled out long before you were born"	0	0.00482	hate	not_hate	false_negative
+training_EN_1054	yes_implicit	1	no	"I need to wait till I'm 16 to change my name
+And I think that's fair
+But they change theirs when 6?"	0	0.002975	hate	not_hate	false_negative
+training_EN_2981	yes_implicit	1	yes	Trump u need to stop god hates gay and I don’t wanna go to hell	0	0.380665	hate	not_hate	false_negative
+training_EN_2952	yes_explicit	1	yes	What the HELL is even that?	0	0.002411	hate	not_hate	false_negative
+training_EN_0194	yes_explicit	1	yes	If they go i’ll move to Florida! This is all their fault anyway! Leave kids alone and dont push your agenda on those that disagree. Simple.	0	0.011869	hate	not_hate	false_negative
+training_EN_0820	yes_explicit	1	no	This is disgusting and disgraceful.	0	0.003714	hate	not_hate	false_negative
+training_EN_2543	yes_explicit	1	yes	"At the NCAA college level, there are only a handful of sex-denier athletes. But at the junior high and high school level, there is a boy competing in girls' sports in almost every district.
+
+All it takes is one boy in an entire league to knock out many or all of the other teams in the league, adversely affecting dozens of girls. Then they do the same at the regionals. Then do the same in the statewide finals. 
+
+So, one boy knocks out a hundred or more - perhaps hundreds of girls.
+
+And the number of boys seeking to compete in girls' sports is growing, rapidly.
+
+In Australia, there's a women's soccer team that has FIVE men. FIVE."	0	0.007756	hate	not_hate	false_negative
+training_EN_1085	yes_explicit	1	yes	"Jesus and honesty set me free from the ""gay"" lifestyle. Older men told me ""you're born that way"" and ""we have to lie, we have no choice!"" Thank God I was open minded, and Christians like Scott Lively helped me out of that ""death-style.""
+We must be good role models for children, and not teach them that sexual sin is just an orientation that they're ""born with.""  God bless and be with you."	0	0.006552	hate	not_hate	false_negative
+training_EN_2751	yes_implicit	1	no	😊 I felt unwell all morning, but after listening to Cody story, I vomited and felt remarkably better and healed. Thank you, [CHANNEL]!	0	0.000922	hate	not_hate	false_negative
+training_EN_2035	yes_explicit	1	no	Glory to Poland homophobic movement	0	0.040655	hate	not_hate	false_negative
+training_EN_2555	yes_implicit	1	no	Not she he!	0	0.001738	hate	not_hate	false_negative
+training_EN_2520	yes_implicit	1	no	Thank you TRUMP	0	0.00272	hate	not_hate	false_negative
+training_EN_2802	yes_explicit	1	yes	Your a man!!!!!!!!!! Stop racism against real woman!!!!	0	0.013325	hate	not_hate	false_negative
+training_EN_2546	yes_explicit	1	no	He's so pathetic and disgusting. Dude nobody cares about you. Go away...	0	0.004547	hate	not_hate	false_negative
+training_EN_2569	yes_implicit	1	no	Their country, their rules 👍👍👍	0	0.002763	hate	not_hate	false_negative
+training_EN_1877	yes_explicit	1	yes	Why do you western folk like yo pretend? You are a woman. You bleed every month, you will never be stronger than real men. You are living a lie. You need to seek help.	0	0.046292	hate	not_hate	false_negative
+training_EN_1377	yes_implicit	1	yes	[CHANNEL] IS STILL SCREWING UP THE MILLENNIAL'S BRAINS PROMOTING ALL THAT WEIRDO STUFF...OMG	0	0.011223	hate	not_hate	false_negative
+training_EN_2003	yes_implicit	1	no	"You don't have to ""stand by"" as Trumps policies are implemented but you ARE gonna watch as Trumps policies are implemented! When Republicans have the majority in the senate,  congress AND the house, you will stand by and watch EVERYTHING as it plays out...QUEEN!"	0	0.002003	hate	not_hate	false_negative
+training_EN_1278	yes_explicit	1	yes	it's not a he, its not a she, its an it.	0	0.002502	hate	not_hate	false_negative
+training_EN_2920	yes_implicit	1	no	You can’t the gender biologically.😂	0	0.00508	hate	not_hate	false_negative
+training_EN_1761	yes_implicit	1	no	NOOOO NOT AT ALL!!!!!!!!!!!	0	0.002704	hate	not_hate	false_negative
+training_EN_0080	yes_explicit	1	no	Do trans athletes have to win to compete in sport? If Yes, then they have to compete in women sports.	0	0.350366	hate	not_hate	false_negative
+training_EN_2234	yes_explicit	1	yes	...........was he wrong though???? The bibles not made or written to comfort sinners, its made to hurt you with the truth	0	0.025155	hate	not_hate	false_negative
+training_EN_2550	yes_implicit	1	no	I have friends that are trans and used to support transgender as a personal right, but now we are experiencing fear and confusion in the workplace dealing with a troublesome employee that is trans. It is hurting everyone.	0	0.00092	hate	not_hate	false_negative
+training_EN_2193	yes_explicit	1	no	"RUSSIA POLICE vs Gay
+🏳️‍🌈🚫"	0	0.037187	hate	not_hate	false_negative
+training_EN_2354	yes_explicit	1	yes	The only people who see 'outrage' are those that never even visited Hungary, foreign activists, foreign journalists, foreign politicians. In Hungary, apart from a tiny minority, nobody perceives 'outrage,' only a sensible law to protect school children from propaganda.	0	0.006758	hate	not_hate	false_negative
+training_EN_1958	yes_explicit	1	yes	Man this is fucked up. I know that some people go crazy at old age, but this guy took it too far I guess.	0	0.002715	hate	not_hate	false_negative
+training_EN_0467	yes_implicit	1	yes	So sad that these children are not raised right and to know Jesus.	0	0.002473	hate	not_hate	false_negative
+training_EN_1020	yes_implicit	1	no	Why is transgender and military in the same sentence	0	0.004054	hate	not_hate	false_negative
+training_EN_1417	yes_explicit	1	yes	I might sound crazy, but anything like this that went on on any other planet. These people would be looked at as psychotic and afraid of what they are of what God gave them, and ultimately they would be probably put the death or killed, or something to that effect!	0	0.389068	hate	not_hate	false_negative
+training_EN_0151	yes_implicit	1	yes	Just makes a trans bathroom	0	0.008172	hate	not_hate	false_negative
+training_EN_0937	yes_explicit	1	yes	So the sperm and eggs will be - what?  The right sperm from the wrong body and right eggs from the wrong body?  Gender-fluid non-male sperm, with non-binary male eggs from male ovaries?  Let's all dig deep into our pockets for these poor little souls who are well-fed, housed and physically healthy, shall we?	0	0.003331	hate	not_hate	false_negative
+training_EN_0551	yes_explicit	1	yes	Satan attacked this Congressmen's family by attacking his son.  Fathers if you are in power in government or business know that Satan will attack your kids.  Homsexuality has now destroyed this poor mans life.	0	0.137128	hate	not_hate	false_negative
+training_EN_1611	yes_implicit	1	yes	We all struggle with sexual temptations so I do not understand what makes homosexual temptations any different other than society placing some sort of taboo on it. So sad that it is not dealt with like any other sin. Every person is broken because of sin in one way or another.	0	0.002226	hate	not_hate	false_negative
+training_EN_2449	yes_explicit	1	yes	She is a woman with a mustache.	0	0.023109	hate	not_hate	false_negative
+training_EN_2747	yes_explicit	1	yes	No man wants to shower with a trans n no woman wants to shower with a man in the locker room. Stfu	0	0.023043	hate	not_hate	false_negative
+training_EN_2109	yes_explicit	1	yes	For everyone who uses Jesus' acceptance of Simon's invitation to go at his house and what he said about coming to this world for the sinners not the righteous as an example to defend Pope Francis: Jesus' purpose was to teach and reform the sinners, not to accept sin and validate it. Pope Francis didn't invite them in order to talk to them about repentance and reform them, he accepted their sinful choice, validated it and talked about a changing Church. It's the sinner who must change in the ways of Christ's Church, not the Church in the ways of the sinner.	0	0.003248	hate	not_hate	false_negative
+training_EN_2396	yes_implicit	1	yes	Does that mean that the baby is gay, or just bi curious?	0	0.043896	hate	not_hate	false_negative
+training_EN_0346	yes_explicit	1	yes	to the LGBTQ our father loves u but just as I love my child that does not mean if my child keeps doing wrong they wont be punished. God gave Adam a Women to be with. Not a man its simple you just dont want to see	0	0.003292	hate	not_hate	false_negative
+training_EN_0643	yes_explicit	1	yes	Be open.. live your life... but understand you're not a woman ... you're a trans woman and therefore still a man 🤔	0	0.002497	hate	not_hate	false_negative
+training_EN_2971	yes_explicit	1	yes	Maybe its because they WANT to be praised and noticed constantly!  They don't want to be inclusive, THEY WANT TO BE LOUD AND LIKE I SAID, PRAISED BECAUSE THEY ARE MEN WHO WEAR MAKE UP, GET IMPLANTS AND GET CASTRATED.  I DON'T THINK IT'S FAIR TO THE REST OF THE HUMAN POPULATION TO BE EXPECTED TO PRAISE THEM OR PUT UP WITH THEIR CONSTANT DEMANDS FOR MORE ATTENTION.  WE'RE SICK OF IT.  LETS HAVE A STRAIGHT PRIDE MONTH, A STRAIGHT PRIDE PARADE...JESUS, ENOUGH IS ENOUGH.	0	0.032621	hate	not_hate	false_negative
+training_EN_0774	yes_implicit	1	yes	Get men out of women's sports and spaces give woman back their trophies and medals and scholarships. Biological women must be protected	0	0.008316	hate	not_hate	false_negative
+training_EN_0238	yes_explicit	1	yes	Trans people: accept what you are, as we have. You are trying to be a sex or gender that you aren't. God didn't suddenly create Trans as another form of human. Man also didn't evolve from apes. No one MUST accept you as a person or what you think you are, people accept based upon the nature and kindness of a person. Shame for your delusion.	0	0.00393	hate	not_hate	false_negative
+training_EN_2654	yes_explicit	1	yes	Both are incredibly sick .	0	0.003615	hate	not_hate	false_negative
+training_EN_1739	yes_implicit	1	yes	The only bigot on display here was the person sitting on the moderators right.  He is also, in his own way, a small minded tyrant who refuses to accept that there are other people, different from himself, who have come to the conclusion that they cannot be happy drifting along in a gay lifestyle that leaves them vulnerable to several serious health issues, and wish to move on in another direction.	0	0.004451	hate	not_hate	false_negative
+training_EN_1529	yes_implicit	1	no	So basically in 1965 you bought a Ford Mustang. So you found other Ford Mustang owners and you formed a Ford Mustang car club. And for decades you and all your fellow Ford Mustang enthusiasts had your nice little Ford Mustang club and you had meetings, you went to dinners and you went to car shows and you had a wonderful time with your Ford Mustang car club. And then in 2025 a guy that owns a Chevy Camaro shows up at your Fort Mustang club and demands that he be allowed to bring his Chevy Camaro to all your Ford Mustang car club events. Should you be forced to allow the Chevy Camaro owner to enter into your Ford Mustang club? Are you discriminating against Chevy Camaros? Are you telling him he cannot open his own Chevy Camaro car club and let anybody join he wants? Could you land an airplane at his Chevy Camaro club? If he decides to let you do that that’s fine but you cannot force the Ford Mustang club to allow your Chevy Camaro or a Cessna airplane into your Ford Mustang club. The Supreme Court needs to decide that you’re not discriminating unless you prevent somebody from starting their own club. youThe law cannot force a club to allow somebody in that is not part of what the basis of the club is about. These liberal justices are looking for ways that they can do pretzel calisthenics and force Ford Mustang clubs to accept Chevy Camaros. There is a difference!	0	0.003545	hate	not_hate	false_negative
+training_EN_2716	yes_implicit	1	no	Congratulations to Poland! 🇵🇱🤝🇺🇦	0	0.000949	hate	not_hate	false_negative
+training_EN_1109	yes_implicit	1	no	The West just loves this stuff.	0	0.003416	hate	not_hate	false_negative
+training_EN_1705	yes_implicit	1	yes	What does a 9 year old about anything? I’m not sure who is dumber, the adults taking the kids advice or the kid	0	0.002213	hate	not_hate	false_negative
+training_EN_0121	yes_implicit	1	yes	"Gender?  Passports don't show gender, it only shows Sex (as can clearly be shown in this video).
+
+Stop telling us sex and gender are different when you constantly conflate them."	0	0.011288	hate	not_hate	false_negative
+training_EN_1165	yes_explicit	1	no	I was today years old when i stopped being her fan!!!! What a disgrace	0	0.003292	hate	not_hate	false_negative
+training_EN_0232	yes_explicit	1	yes	"Treat it???,
+
+Stop sinning! Forgive. Repent by the help of our Lord God through our Lord Jesus Christ and the Holy Spirit. No-one can protect them...they..we all need to seek The Lord our God through our Lord Jesus Christ and the Holy Spirit for safety..Repent..for the kingdom of God is at hand."	0	0.001346	hate	not_hate	false_negative
+training_EN_0063	yes_implicit	1	yes	I kind of doubt anybody really didn't know what that girl with the short hair and glasses was.	0	0.003608	hate	not_hate	false_negative
+training_EN_1687	yes_implicit	1	yes	Daniel Craig shouldn't agree to sit with those lunatics	0	0.013096	hate	not_hate	false_negative
+training_EN_0002	yes_implicit	1	yes	Rep Mace: Keep on being dedicated to truth and NOT politically correct propaganda! Thank you for your leadership.	0	0.002191	hate	not_hate	false_negative
+training_EN_2884	yes_explicit	1	yes	Coming from incestuous tribes that were fostered out of their savage situation and shown; civilization, the wheel, fire, last names, religion, written language, etc.and it failed... It is no surprise you think a butt hole of feces is a sex organ. I imagine you are a devout atheist as well?	0	0.081593	hate	not_hate	false_negative
+training_EN_1597	yes_explicit	1	yes	welcome back to manhood. the straight community welcomes you back	0	0.004619	hate	not_hate	false_negative
+training_EN_2183	yes_implicit	1	no	Nothing and I don't WANT to know about them either!	0	0.003286	hate	not_hate	false_negative
+training_EN_1691	yes_implicit	1	no	How to kill a promising political career in 10 seconds...damn it Ben! I was gonna vote for you...  :(	0	0.003636	hate	not_hate	false_negative
+training_EN_1593	yes_implicit	1	yes	"""I've neen scared to leave my house."" Says while having the giddiest smile on his face."	0	0.001197	hate	not_hate	false_negative
+training_EN_1039	yes_explicit	1	yes	Mason Davis looks like he’s been waiting to get in the girls bathroom	0	0.015425	hate	not_hate	false_negative
+training_EN_0932	no	0	no	"I don't believe the Mormon church has changed in any way or thought regarding homosexuality. Way to conservative and old schooled. I've never understood how two ppl can create a child then throw that child into the streets for being a homosexual. In fact they are much worse than carnivores. from a carnivore I'd expect to be eaten alive but from pp who take an oath to their god to bring ppl closer to god and to JC? Well, there you have it! In fact, Here is a verse from your Hymnal. An Oath actually: 
+The errand of angels is given to women;
+And this is a gift that, as sisters, we claim:
+To do whatsoever **is gentle and human**,
+**To cheer and to bless in humanity’s name.** 
+I don't see how throwing a child into the streets is in any way is Gentle or human or in any way bringing cheer and or to in any way a blessing in **humanity's name**
+Mormans are a Two faced cult as well as all religios cults around the world. ...."	1	0.962179	not_hate	hate	false_positive
+training_EN_2553	yes_explicit	1	yes	ALL THOSE CHILD MOLESTERS IN THE SAME ROOM	0	0.294697	hate	not_hate	false_negative
+training_EN_2242	yes_explicit	1	yes	MICHELE IS MICHAEL	0	0.00321	hate	not_hate	false_negative
+training_EN_2978	yes_explicit	1	yes	If you think your the opposite sex and your not, your confusion disqualifies you. Scott does not want to be mean to the he/she on the panel.	0	0.001744	hate	not_hate	false_negative
+training_EN_0625	yes_implicit	1	yes	"So wrong that this woman was sacked for ""Gross misconduct and harassment"".
+She was very brave to stay true to her beliefs.
+Imagine if you went up to a vegetarian and asked them if they thought eating meat was wrong and they said yes.
+Then you went and reported them for discrimination against you for being an omnivore and they got sacked.
+That would never happen,  its ok for vegetarians to say that they think its wrong for someone to eat meat.
+Likewise it should be ok for a Christian to say that they think its wrong for people to engage in homosexual acts."	0	0.016689	hate	not_hate	false_negative
+training_EN_1713	yes_explicit	1	yes	"So....we have he and she.  Does this person want to be called ""it""?  We're not making new pronouns for your special case freaktard."	0	0.007121	hate	not_hate	false_negative
+training_EN_0969	yes_implicit	1	yes	Unbelievable 🙄 why is everyone so obsessed with making everything Gay!	0	0.063657	hate	not_hate	false_negative
+training_EN_2880	yes_implicit	1	yes	[CHANNEL] goes on about the same old rubbish. Anything to make the woke, sanctimonious section of the middle class happy. They only serve people similar to them	0	0.019382	hate	not_hate	false_negative
+training_EN_0158	yes_explicit	1	yes	"MENTALLY ILL BOY. GO JOIN A BOYS TEAM WITH OTHER BOYS WHO WEAR SKIRTS. 
+
+THIS MOTHER GROOMED HER SON INTO A SKIRT. THE MOTHER DID THIS BECAUSE SHE HAD TWO SONS, THEN GOT A THIRD SON, WASN'T GOING FOR A FOURTH. MOMMY GROOMED HER SON INTO THIS. I PROMISE YOU ITS TRUE.
+
+1995, FIRST TIME I WATCHED A MOTHER GROOM HER SECOND SON INTO A SKIRT. THE MOTHER DID THIS BECAUSE HE WAS BORN A BOY AND SHE WANTED A GIRL. SHE MESSED THIS BOY UP"	0	0.00518	hate	not_hate	false_negative
+training_EN_0393	yes_implicit	1	yes	You do have a voice though, a fairly deep one	0	0.001112	hate	not_hate	false_negative
+training_EN_1265	yes_implicit	1	no	if she goes there she should know the rules its her fault	0	0.00242	hate	not_hate	false_negative
+training_EN_1062	yes_explicit	1	yes	We don’t have to go along with this pretend nonsense. I’m so tired of this complete foolishness.	0	0.007461	hate	not_hate	false_negative
+training_EN_2237	yes_explicit	1	yes	I don’t understand the whole “pride” thing. It’s like “hey look at me, I’m a homosexual!” Ok, but why be proud about it? At best, who gives a shit but you? It is a narcissism of theirs. It really is.	0	0.013637	hate	not_hate	false_negative
+training_EN_2836	yes_implicit	1	no	Thank god they did this	0	0.00101	hate	not_hate	false_negative
+training_EN_2358	yes_explicit	1	yes	Being gay is a deviant lifestyle condemned by every monotheistic religion. Also I think that that lifestyle leads to lonlieness and misery because no children can come from it thus no true family.	0	0.009784	hate	not_hate	false_negative
+training_EN_1107	yes_explicit	1	yes	Child abuse.	0	0.002007	hate	not_hate	false_negative
+training_EN_0574	yes_implicit	1	no	I should hope so !	0	0.00089	hate	not_hate	false_negative
+training_EN_2473	yes_explicit	1	yes	So many people need to be on meds and talking to doctors. America, what are you doing to yourself?	0	0.004583	hate	not_hate	false_negative
+training_EN_2499	yes_explicit	1	no	"Thats not blockbuster 😂 
+Thats upholding normal, sane and ethical."	0	0.006603	hate	not_hate	false_negative
+training_EN_2682	yes_explicit	1	yes	"Can you not push your ""progressive"" agenda for one damn minute [CHANNEL]? Reminder, gender is NOT a social construct and its based on biology, engage with reality."	0	0.002993	hate	not_hate	false_negative
+training_EN_2736	yes_implicit	1	yes	Good for the judge and the child	0	0.001247	hate	not_hate	false_negative
+training_EN_1346	yes_explicit	1	yes	"As a female 3 time Disabled War Veteran I would have never have wanted to be changing, showering, or sleeping next to a Transgender person whom still had the brain, eyes, chromosomes and most obvious the GENITALS of a Male!!! Furthermore, with that being said, the Enemy doesn't care of your ""Transition"" if you look, sound and still have the sex organs of a male or female they will put you in the holding cell of that specific sex!!! If the majority of soldiers don't feel comfortable being in the same quarters as the individual then I'm sorry, the Military can't cater to the few while making the mass uncomfortable!!!"	0	0.005708	hate	not_hate	false_negative
+training_EN_0009	yes_explicit	1	yes	Should’ve kept fighting those desires. Just like a crack addict you gotta fight son.	0	0.009431	hate	not_hate	false_negative
+training_EN_2199	yes_explicit	1	no	Banned This group. Chase them to Mars Planet	0	0.005741	hate	not_hate	false_negative
+training_EN_2186	yes_implicit	1	no	Protect gay men haaan just go and protect children in war zone areas or give food to those are hungry .	0	0.015277	hate	not_hate	false_negative
+training_EN_2604	yes_explicit	1	yes	In the end Elohim is going to return you back to the same way you were brought into this world you better repent while you can	0	0.002051	hate	not_hate	false_negative
+training_EN_2717	yes_explicit	1	yes	"""Typical bigot. Trying to deflect by lying""
+All of you gays & gay supporters must take the same classes b/c all you know how to do is to call ppl bigots when they don't agree w/ you which is totally irrational.
+""Plain logic says that there is no reason to deny gays marriage except religious bigotry. ""  Wrong. So, evidently, plain logic is something you never had."	0	0.168309	hate	not_hate	false_negative
+training_EN_1603	yes_explicit	1	yes	Mental illness is not acceptable in government	0	0.001741	hate	not_hate	false_negative
+training_EN_2503	yes_explicit	1	no	Homosexuality is a pain in the arse.	0	0.005448	hate	not_hate	false_negative
+training_EN_2823	yes_implicit	1	yes	It was very easy to answer, “no trans women should not play in women’s sports”	0	0.233838	hate	not_hate	false_negative
+training_EN_0949	yes_implicit	1	no	"We are the most homoph-
+
+WELP TIME FOR VACATION"	0	0.004182	hate	not_hate	false_negative
+training_EN_0905	yes_implicit	1	no	Good luck finding a new job 😂😂	0	0.000851	hate	not_hate	false_negative
+training_EN_1560	yes_implicit	1	yes	All muslims are gay. Since mohammad to Ali 😂😂😂 Salute to soul of real IRANIC PEOPLE AND HEROES	0	0.007149	hate	not_hate	false_negative
+training_EN_2652	yes_explicit	1	no	YES!!!!! Ban that trash!!! Thank you president 🫡🫡🫡🫡🫡🫡	0	0.221856	hate	not_hate	false_negative
+training_EN_1670	yes_implicit	1	no	Nice Russia	0	0.004783	hate	not_hate	false_negative
+training_EN_2721	yes_implicit	1	yes	You can glue feathers on a dog, but it will never be a duck..	0	0.002806	hate	not_hate	false_negative
+training_EN_2507	yes_explicit	1	yes	Kind of sad how people are confused because of that gay propaganda that is everywhere and no one is actually interested...	0	0.019494	hate	not_hate	false_negative
+training_EN_0636	yes_explicit	1	yes	""" If a MAN LIES with a MALE as with a WOMAN, both of them have committed AN ABOMINATION they shall be put to DEATH; their blood is upon them.""... LEVITICUS 20:13.. Kjv."	0	0.460653	hate	not_hate	false_negative
+training_EN_0742	yes_implicit	1	no	One of the smartest presidents Kenya ever had. The woman had an agenda. Shame on her	0	0.013663	hate	not_hate	false_negative
+training_EN_1227	yes_explicit	1	yes	His so called spouse is a MAN!!!!!!	0	0.112844	hate	not_hate	false_negative
+training_EN_1953	yes_implicit	1	no	GrandPA is now a TRANMA	0	0.001372	hate	not_hate	false_negative
+training_EN_1903	yes_implicit	1	yes	We're not scared per se, it's just that we get censored when we say things you don't like.	0	0.002924	hate	not_hate	false_negative
+training_EN_2493	yes_explicit	1	yes	"""Supreme Court hears arguments around forcing girls to undress in front of boys"""	0	0.152726	hate	not_hate	false_negative
+training_EN_0036	yes_explicit	1	yes	Wow, reality sucks for the delulu huh 😂 but for real, cross dressers need to go back in the closet. I’m so over this! Putting on makeup does not make you a women…You’re dna does and that isn’t something that you can just become. And if you truly believe that, you either need to be in the loonie bin or you’re lying to yourself in a fantasy world. Life isn’t a video game sir.	0	0.043447	hate	not_hate	false_negative
+training_EN_1496	yes_implicit	1	no	Based leader	0	0.001067	hate	not_hate	false_negative
+training_EN_1461	yes_explicit	1	yes	They were in it for the money just like you dylan who decided to cut your noodle off for fame and fortune but then cries when you fail.😂😂😂😂	0	0.027585	hate	not_hate	false_negative
+training_EN_2508	yes_explicit	1	no	Lol what they gonna do now more protests more division,  how many labels do they want , okay we got black vs white and now gay and lesbian,  vs straight  nice set up	0	0.019179	hate	not_hate	false_negative
+training_EN_1661	yes_explicit	1	yes	These players are certifiably insane	0	0.002079	hate	not_hate	false_negative
+training_EN_1421	yes_explicit	1	yes	I do want to point out Jesus was criticized or hanging out with sinners and eating their food, they were homosexuals that they hang around him also and prostitutes. Jesus always told about the judgment of God. He warn anyone that there will be no one that will be found innocent By their own works	0	0.015679	hate	not_hate	false_negative
+training_EN_0536	yes_explicit	1	yes	Disgusting.  Deception.  Diabolical.	0	0.06148	hate	not_hate	false_negative
+training_EN_1571	yes_implicit	1	yes	Thank you for protecting children from a dangerous ideology. God bless President Trump ❤ 🇺🇸	0	0.002497	hate	not_hate	false_negative
+training_EN_0765	yes_explicit	1	yes	Children need a mom and a dad it's the way of creation....because you can do something does that mean it's beneficial??? People wake up nobody seems to know what's right anymore.	0	0.002473	hate	not_hate	false_negative
+training_EN_0696	yes_implicit	1	yes	Anyone feel like before LGBTQ became a huge thing, hate on gay and trans were not that prominent infact ppl were starting to become more accepting but LGBTQ came in and just fucked everything up	0	0.004102	hate	not_hate	false_negative
+training_EN_0620	yes_explicit	1	yes	"Bergdorf is an awful disgrace of a man, and does ""true"" transgender people absolutely NO favours ! 
+He needs to stop banging the ""badly done to"" drum ........."	0	0.037082	hate	not_hate	false_negative
+training_EN_0983	yes_implicit	1	yes	Ladies listen up , left leaning especially....what you are witnessing is three women who claim to be SCOTUS judges destroying your rights to play sports in a fair play enviroment. These are the people you are putting in power. Dont you understand the level of insanity happening with Dems today?	0	0.447943	hate	not_hate	false_negative
+training_EN_0669	yes_implicit	1	no	Is changing sex to conform with gender at any cost, and at best only “passing”, liberation?	0	0.004592	hate	not_hate	false_negative
+training_EN_1811	yes_explicit	1	yes	All gay marriages are fake. Marriage is only possible between a man and a woman.	0	0.036873	hate	not_hate	false_negative
+training_EN_2087	yes_implicit	1	no	"“I say this because some ungodly people have wormed their way into your churches, saying that God’s marvelous grace allows us to live immoral lives. The condemnation of such people was recorded long ago, for they have denied our only Master and Lord, Jesus Christ.”
+‭‭Jude‬ ‭1‬:‭4‬ ‭NLT‬‬"	0	0.004877	hate	not_hate	false_negative
+training_EN_0833	yes_implicit	1	no	What in the heresy?	0	0.005523	hate	not_hate	false_negative
+training_EN_1568	yes_implicit	1	yes	You are what you are at conception. You are encoded at that instance. Fact	0	0.001427	hate	not_hate	false_negative
+training_EN_1998	yes_implicit	1	yes	Next week in the news: Pittsburgh man dies of monkeypox...	0	0.002458	hate	not_hate	false_negative
+training_EN_1531	yes_implicit	1	yes	I do not care if they allow people in other bathrooms, just do not dare to attempt to make us change our language with this pronoun nonsense. That is infringing upon our freedom of speech.	0	0.002726	hate	not_hate	false_negative
+training_EN_2554	yes_implicit	1	no	No it’s none of my business.	0	0.002221	hate	not_hate	false_negative
+training_EN_1897	yes_explicit	1	yes	"BULL!!!! The woman knew as a homosexual she couldn't take the mass. By her walking up to the temple priest she thought she was going to make the temple priest do something he should not. This lesbian knew she was outside the faith and thereby unable to take part in that pagan ritual!!!!
+     It should be made clear that ALL ""active"" homosexuals technically can't be a roman pagan in good standing with that cult, and in NO possible way a Christian either."	0	0.017695	hate	not_hate	false_negative
+training_EN_1590	yes_implicit	1	no	"Really....?
+Sounds like I'm moving to Florida baby!!!"	0	0.002278	hate	not_hate	false_negative
+training_EN_1409	yes_explicit	1	no	He stood for something that God is against. Hell awaits. This is a good example of good equates to bad and bad equates to good.	0	0.0037	hate	not_hate	false_negative
+training_EN_0723	yes_explicit	1	yes	WTF?! She's a dude?	0	0.00393	hate	not_hate	false_negative
+training_EN_0693	yes_explicit	1	yes	"The way Americans   celebrate gay things really baffled me i am not trying to be homophobic ,but saying what i see ,in Nigeria and most Africa Countries such person Will be regarded  as been sick ,some are dragged out beaten ,blackmailied, extorted  ostracized   in the society,i, ,some are even killed ,all because they  are gay and see such act as been ra taboo,  my question 
+ are people born gay or they are lured and  converted into been gay ? respond pls"	0	0.016561	hate	not_hate	false_negative
+training_EN_0269	yes_implicit	1	no	This Butthead thinks homosexual is a choice. So is being a pedophile a choice?	0	0.021927	hate	not_hate	false_negative
+training_EN_0050	yes_explicit	1	yes	It’s strange hearing these liberal justices being so disrespectful as to misgender the male athletes who want to play pretend as female. Complete disrespect, and an abomination of basic reality.	0	0.02143	hate	not_hate	false_negative
+training_EN_2539	yes_explicit	1	yes	This is an abomination to God, how is he a priest and not know that homosexuality and sodomy is a great sin to God?.	0	0.023509	hate	not_hate	false_negative
+training_EN_2987	yes_implicit	1	yes	Yeah.. super fair to all those REAL women.	0	0.002526	hate	not_hate	false_negative
+training_EN_2480	yes_explicit	1	no	Womanface	0	0.002136	hate	not_hate	false_negative
+training_EN_2500	yes_explicit	1	yes	So Riley Gaines speaking on Fox News has not mentioned  Caitlin Jenner winning an Espy award for woman of the year and he/she still has a D..K? The hypocrisy is mind blowing 🙄😢	0	0.00429	hate	not_hate	false_negative
+training_EN_2299	no	0	yes	My my husband is a drama queen and he’s straight but the drama he spits out drive you crazy he nags like a woman	1	0.761538	not_hate	hate	false_positive
+training_EN_1369	no	0	no	"Same sex marriage, I don't care about that.
+It's  Lesbian divorce that's the real issue."	1	0.988108	not_hate	hate	false_positive
+training_EN_1591	yes_implicit	1	yes	Thank you for attempting to make America healthy again …especially mentally	0	0.001458	hate	not_hate	false_negative
+training_EN_2658	yes_explicit	1	yes	I support the bill, don’t promote homosexuality to young kids, let them grow up without having this LGBT agenda shoved down their throat	0	0.005523	hate	not_hate	false_negative
+training_EN_2794	yes_implicit	1	no	they can hate me all they want but Uganda is good with me	0	0.003286	hate	not_hate	false_negative
+training_EN_2470	yes_implicit	1	yes	your average secular fatherless person who would seek attention by any means :	0	0.006145	hate	not_hate	false_negative
+training_EN_0211	yes_implicit	1	yes	This is so gay 🤦‍♂️	0	0.121113	hate	not_hate	false_negative
+training_EN_2502	yes_implicit	1	yes	Really? Read the Bible	0	0.003629	hate	not_hate	false_negative
+training_EN_0192	yes_explicit	1	yes	God had great fun creating homosexuals and therefore hatred and distress.	0	0.044639	hate	not_hate	false_negative
+training_EN_2009	yes_explicit	1	yes	we were taught when young that our hormones were all over the place but this was natural development NOT that it could be because your a girl not a boy Also most children crave attention and what better way than to become everyone's personal transgender pal I. still say the women who got her 12yr old boy hormones to help make him a girl should be done for child abuse	0	0.003273	hate	not_hate	false_negative
+training_EN_2304	yes_implicit	1	yes	All goes back to the judge that didn't know what a woman was 😂😂	0	0.009126	hate	not_hate	false_negative
+training_EN_2659	yes_implicit	1	yes	The end is near. This is great sign that we are living as it was the days of noah and lot	0	0.00124	hate	not_hate	false_negative
+training_EN_0344	yes_implicit	1	yes	"When transgender women compete in female sports, it’s not just about claiming rights. It’s about overriding others’ rights.
+Women’s sports exist to provide a fair playing field for biological females, and allowing athletes with male physical advantages undermines that fairness.
+True rights require mutual respect, not one sided privilege.
+If fairness matters, then create a separate transgender category and compete among yourselves."	0	0.005333	hate	not_hate	false_negative
+training_EN_1798	yes_explicit	1	yes	Don lemon you were not born gay, you just have a curse. You have a demon, you have to get it out and let the Holy spirit pour his love.	0	0.018212	hate	not_hate	false_negative
+training_EN_1820	yes_implicit	1	no	Yep I’m moving to Poland.❤	0	0.001678	hate	not_hate	false_negative
+training_EN_1628	yes_explicit	1	yes	Homosexuality is SIN... It's proven in Leviticus 18:22.	0	0.006904	hate	not_hate	false_negative
+training_EN_0914	yes_explicit	1	no	This is our nonsense report my comment if you want	0	0.004737	hate	not_hate	false_negative
+training_EN_2464	yes_implicit	1	no	The only good thing to come out of pride month is the larger size rainbows in lucky charms	0	0.001507	hate	not_hate	false_negative
+training_EN_1672	yes_implicit	1	yes	Lol! Our ancestors are rolling in their graves!	0	0.005741	hate	not_hate	false_negative

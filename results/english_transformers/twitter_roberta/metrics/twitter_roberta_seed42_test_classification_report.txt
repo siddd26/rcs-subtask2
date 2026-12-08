@@ -1,0 +1,8 @@
+              precision    recall  f1-score   support
+
+    not_hate     0.7799    0.7163    0.7468       282
+        hate     0.7640    0.8196    0.7908       316
+
+    accuracy                         0.7709       598
+   macro avg     0.7720    0.7680    0.7688       598
+weighted avg     0.7715    0.7709    0.7701       598

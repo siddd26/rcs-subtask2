@@ -2,18 +2,20 @@
 
 Branch: `Manthan`. This work adds four fine-tuned transformer models for English and compares them with the existing English baselines in `notebooks/ENG/`. No existing baseline file, model or result is changed.
 
-**Status (2026-12-08)**
+**Status (2026-12-09)**
 
 | Part | State |
 |---|---|
 | Repository, task and baseline inspection | done |
 | English dataset extraction; baseline split reproduced and verified | done |
 | One notebook per model (4) plus a comparison / error-analysis notebook | done; code checked end to end with tiny test models on CPU |
-| First GPU run (Twitter RoBERTa and DeBERTa-v3, earlier combined notebook, Kaggle) | done; preliminary numbers in §7.1 |
-| GPU runs of the four per-model notebooks | **not run yet** |
-| Results table, significance tests and error discussion | **pending** those runs |
+| First GPU run (Twitter RoBERTa and DeBERTa-v3, earlier combined notebook, Kaggle) | done; superseded, kept in §7.1 |
+| GPU runs of the four per-model notebooks (Kaggle, Tesla T4, 3 seeds each) | done; results in `twitter_roberta/`, `deberta_v3/`, `hatebert/`, `mdeberta_v3/` |
+| Comparison, significance tests and error analysis (`05`, run locally on CPU) | done; results in `comparison/`, discussed in §7–§8 |
 
-The final tables in §7–§8 will contain only numbers from the per-model notebook runs.
+All numbers in §7–§8 come from the committed result files.
+
+**Summary.** On the 598 test comments (binary macro-F1), the fine-tuned transformers score 0.715–0.783 per seed against 0.732 for the best baseline. Chosen by validation macro-F1 (the only fair selection criterion), the best single run is DeBERTa-v3-base seed 42: validation 0.7466, test **0.7367**, only +0.005 over the baseline. The highest seed-42 test score is Twitter RoBERTa's (0.7688, +0.037), but its 95% bootstrap interval for the difference still includes zero (−0.004 to +0.078; McNemar p = 0.069). No transformer is significantly better than the baseline at this test size. Compared with the baseline, all four transformers (seed 42) find more `yes_explicit` comments, three of four find more `yes_implicit` comments, and all four misclassify more `no` comments as hate (§8).
 
 ## 1. Objective
 
@@ -117,7 +119,8 @@ Each model notebook runs on Colab, on Kaggle, or on a local GPU, and detects whi
 4. Download `<model>_results.zip` from the version's **Output** tab.
 5. Interrupted run: add the previous version's output as input (`Add Input → Your Work`) and run again. Finished runs are copied over and skipped.
 6. Comparison: import `05_comparison_error_analysis.ipynb`, add the four model notebooks' outputs as input (`Add Input → Your Work`), no accelerator needed, and run it.
-7. Without internet, or with a private repository: upload the files listed in Colab step 4 as a private Kaggle dataset with the same folder layout and add it as input.
+7. Kaggle allows two GPU sessions at a time. A saved version can stay "Queued" for hours; if so, stop it under Active Events and either save again or open the notebook, choose Run All in an interactive session, then `Save Version → Quick Save` with `Advanced Settings → Save output for this version` so the output stays on the Output tab. Stop the interactive session afterwards; it uses GPU quota while open.
+8. Without internet, or with a private repository: upload the files listed in Colab step 4 as a private Kaggle dataset with the same folder layout and add it as input.
 
 **Check before using results.** A real run's `configs/environment.json` shows a GPU name and `"smoke_test": false`. `SMOKE_TEST` mode (tiny random models, a few rows) produces `SMOKE_TEST_NOT_RESULTS.zip`; its scores are meaningless. One such zip, made on a Colab CPU session on 2026-12-08, was received and not used.
 
@@ -157,26 +160,63 @@ Model-specific differences: tokenizer (BPE, SentencePiece, uncased WordPiece, mu
 
 ## 7. Results
 
-**Final results pending.** The four per-model notebooks have not been run on a GPU yet. Only measured numbers will be entered here, taken from `comparison/metrics/comparison_test.md` after those runs.
+**Runs.** Each model notebook ran on Kaggle (Tesla T4, fp16, `smoke_test: false`, torch 2.11.0+cu130, transformers 4.57.6) on 2026-12-08/09. Notebooks 01–03 ran as saved versions ("Save & Run All"). Notebook 04 (mDeBERTa) was stuck in Kaggle's queue for hours, so it was run in an interactive GPU session with Run All, and its output was then saved with a Quick Save version; the code was identical. Every `environment.json` records the GPU and `"smoke_test": false`. All 12 runs finished in fp16; no run needed the fp32 fallback. Training took 54–214 s per run on the T4.
+
+**Checks on the downloaded results (2026-12-09).** Every test prediction file has the same 598 IDs and binary labels as the baseline prediction file. Macro-F1 recomputed from each prediction file equals the reported value. Each seed-42 model, reloaded through `model_manager` (`hf_bert` handler, fp32), gave the same label as the notebook on 50 of 50 test comments (largest difference in hate score: RoBERTa 0.0036, DeBERTa 0.0018, HateBERT 0.0018, mDeBERTa 0.0155; the notebook used fp16). The warnings recorded in the run summaries are library deprecation notices (`datetime.utcnow`, `torch.jit.script`, `hf_xet`), fork and unclosed-socket notices from the notebook kernel; none concern training or evaluation. The first run in each notebook (seed 42) records more of them (2–93, e.g. 39 for DeBERTa) because warnings from the model download and setup are counted with it; seeds 43 and 44 record 2–7.
+
+Test set: 598 comments; binary macro averaging. From `comparison/metrics/comparison_test.md`:
 
 | Model | Accuracy | Precision (macro) | Recall (macro) | Macro F1 |
 |---|---:|---:|---:|---:|
-| Baseline: Logistic Regression (word + char TF-IDF) — exported `model_ENG.joblib` | 0.7324 | 0.7319 | 0.7325 | 0.7320 |
+| Baseline: Logistic Regression (word + char TF-IDF) — exported `model_ENG.joblib` | 0.7324 | 0.7319 | 0.7325 | **0.7320** |
 | Baseline: Linear SVM (word + char TF-IDF) | 0.7324 | 0.7317 | 0.7321 | 0.7319 |
-| Twitter RoBERTa, pretrained head (no fine-tuning) | *not run* | | | |
-| Twitter RoBERTa, fine-tuned (seed 42; mean ± sd over 3 seeds) | *not run* | | | |
-| DeBERTa-v3-base, fine-tuned (seed 42; mean ± sd over 3 seeds) | *not run* | | | |
-| HateBERT, fine-tuned (seed 42; mean ± sd over 3 seeds) | *not run* | | | |
-| mDeBERTa-v3-base, fine-tuned (seed 42; mean ± sd over 3 seeds) | *not run* | | | |
+| Baseline: Complement Naive Bayes (word TF-IDF) | 0.7107 | 0.7116 | 0.7121 | 0.7106 |
+| Baseline: Logistic Regression (word TF-IDF) | 0.7074 | 0.7064 | 0.7065 | 0.7065 |
+| Baseline: Linear SVM (word TF-IDF) | 0.6973 | 0.6964 | 0.6964 | 0.6964 |
+| Twitter RoBERTa, pretrained head (no fine-tuning) | 0.5368 | 0.7013 | 0.5608 | 0.4539 |
+| Twitter RoBERTa, fine-tuned, seed 42 | 0.7709 | 0.7720 | 0.7680 | **0.7688** |
+| Twitter RoBERTa, fine-tuned, mean ± sd (3 seeds) | 0.7637 ± 0.0186 | 0.7653 ± 0.0165 | 0.7605 ± 0.0202 | 0.7611 ± 0.0202 |
+| DeBERTa-v3-base, seed 42 | 0.7391 | 0.7397 | 0.7360 | **0.7367** |
+| DeBERTa-v3-base, mean ± sd (3 seeds) | 0.7620 ± 0.0218 | 0.7628 ± 0.0224 | 0.7619 ± 0.0245 | 0.7611 ± 0.0231 |
+| HateBERT, seed 42 | 0.7358 | 0.7363 | 0.7326 | **0.7333** |
+| HateBERT, mean ± sd (3 seeds) | 0.7430 ± 0.0063 | 0.7429 ± 0.0057 | 0.7408 ± 0.0071 | 0.7413 ± 0.0069 |
+| mDeBERTa-v3-base, seed 42 | 0.7174 | 0.7165 | 0.7158 | **0.7161** |
+| mDeBERTa-v3-base, mean ± sd (3 seeds) | 0.7168 ± 0.0010 | 0.7193 ± 0.0062 | 0.7179 ± 0.0038 | 0.7160 ± 0.0008 |
 
-All scores are on the same 598 test records with binary macro averaging. The comparison notebook also writes:
+Per seed (validation macro-F1 chooses the epoch; test is reported once). Source: `<model>/metrics/<model>_all_seeds.csv`.
 
-- `comparison/metrics/significance_vs_best_baseline.csv`: an exact McNemar test plus a paired bootstrap 95% interval (2,000 resamples) for the macro-F1 difference between each seed-42 transformer and the exported baseline. With 598 test comments, differences of about 0.02 macro-F1 may not be distinguishable from noise, so the interval matters more than the point estimate.
-- Each model folder holds, per run: epoch log (`logs/`), validation and test predictions with IDs (`predictions/`), classification report and confusion matrix (`metrics/`, `figures/`), training curves (`figures/`), configuration (`configs/`), and warnings, precision used and timing (`metrics/<run>_summary.json`).
+| Model | Seed 42 val / test (best epoch) | Seed 43 val / test (best epoch) | Seed 44 val / test (best epoch) | Mean val |
+|---|---|---|---|---:|
+| Twitter RoBERTa | 0.7370 / 0.7688 (3) | 0.7210 / 0.7763 (2) | 0.7153 / 0.7382 (1) | 0.7244 |
+| DeBERTa-v3-base | 0.7466 / 0.7367 (4) | 0.7408 / 0.7826 (4) | 0.7273 / 0.7640 (4) | 0.7382 |
+| HateBERT | 0.7383 / 0.7333 (4) | 0.7431 / 0.7459 (5) | 0.7386 / 0.7446 (5) | 0.7400 |
+| mDeBERTa-v3-base | 0.7011 / 0.7161 (3) | 0.6944 / 0.7152 (5) | 0.7003 / 0.7168 (4) | 0.6986 |
+
+Twitter RoBERTa seeds 43 and 44 stopped early (after 4 and 3 epochs); all other runs trained 5 epochs.
+
+**Significance (seed 42 vs the exported baseline).** `comparison/metrics/significance_vs_best_baseline.csv`: exact McNemar test on the 598 paired predictions and a paired bootstrap 95% interval (2,000 resamples) for the macro-F1 difference.
+
+| Model (seed 42) | Macro-F1 difference | Bootstrap 95% CI | Only transformer correct / only baseline correct | McNemar p |
+|---|---:|---|---|---:|
+| Twitter RoBERTa | +0.0368 | −0.0042 to +0.0783 | 85 / 62 | 0.069 |
+| DeBERTa-v3-base | +0.0046 | −0.0401 to +0.0476 | 88 / 84 | 0.819 |
+| HateBERT | +0.0013 | −0.0377 to +0.0414 | 73 / 71 | 0.934 |
+| mDeBERTa-v3-base | −0.0160 | −0.0582 to +0.0252 | 75 / 84 | 0.526 |
+
+**Reading the results.**
+
+- **No transformer is significantly better than the TF-IDF baseline** on this test set: every bootstrap interval includes zero. Twitter RoBERTa comes closest (+0.037, p = 0.069).
+- **Model choice must use validation, not test.** By validation macro-F1, the seed-42 ranking is DeBERTa-v3 (0.7466) > HateBERT (0.7383) > Twitter RoBERTa (0.7370) > mDeBERTa (0.7011); the 3-seed validation means rank HateBERT (0.7400) and DeBERTa (0.7382) first. The validation-chosen model (DeBERTa seed 42) scores 0.7367 on test. Reporting Twitter RoBERTa's 0.7688 as "the result" would be choosing on test.
+- **Seed variance is large.** For Twitter RoBERTa and DeBERTa the test score moves by about 0.04 between seeds (sd 0.020 and 0.023), as much as the gap to the baseline. Validation and test do not rank the seeds the same way (DeBERTa seed 42 is best on validation and worst on test), so single-seed differences between transformers are not reliable.
+- **HateBERT** is the most stable (sd 0.007) and best on mean validation score, but its test mean (0.7413) is only about 0.01 above the baseline.
+- **mDeBERTa** is consistently the weakest transformer (test 0.715–0.717), below the English-only DeBERTa-v3 by 0.045 on mean test score and slightly below the baseline.
+- **Twitter RoBERTa's pretrained hate head without fine-tuning** scores 0.4539: it labels almost everything not hate (recall on hate 0.139, precision 0.898). Its generic hate concept does not match this dataset's annotation; fine-tuning is needed.
+
+Each model folder holds, per run: epoch log (`logs/`), validation and test predictions with IDs (`predictions/`), classification report and confusion matrix (`metrics/`, `figures/`), training curves (`figures/`), configuration (`configs/`), and warnings, precision used and timing (`metrics/<run>_summary.json`).
 
 ### 7.1 Preliminary run with the earlier combined notebook
 
-Before the per-model notebooks existed, the earlier combined notebook (`notebooks/english_transformer_experiments.ipynb`, commit `d401f49`, since replaced) was run once on Kaggle (2026-12-08, Tesla T4, fp16, not smoke mode, 843 s). Its output files were not downloaded, so the numbers below are read from that run's log, not from committed files. They are listed for transparency and will be superseded by the per-model runs, which use the same code, split and settings; GPU runs are not bit-exact, so small differences are expected.
+Before the per-model notebooks existed, the earlier combined notebook (`notebooks/english_transformer_experiments.ipynb`, commit `d401f49`, since replaced) was run once on Kaggle (2026-12-08, Tesla T4, fp16, not smoke mode, 843 s). Its output files were not downloaded, so the numbers below are read from that run's log, not from committed files. They are listed for transparency and are superseded by the per-model runs above, which use the same code, split and settings. GPU runs are not bit-exact: the per-model runs differ from these by at most 0.0051 on test (largest: DeBERTa seed 42, 0.7418 → 0.7367).
 
 | Run | Validation macro-F1 | Test macro-F1 |
 |---|---:|---:|
@@ -188,14 +228,30 @@ In that run both saved seed-42 models gave the same labels as the notebook on 50
 
 ## 8. Error analysis
 
-*Planned; requires the per-model GPU results.* `05_comparison_error_analysis.ipynb` writes, under `comparison/`:
+All on the 598 test comments, seed-42 models vs the exported baseline. Files under `comparison/error_analysis/`.
 
-- `error_analysis/accuracy_by_original_label.csv`: recall on `yes_implicit` vs `yes_explicit` comments. The binary setup hides this distinction, but it is likely where errors concentrate (BERTje's Dutch recall on `yes_implicit` was 0.26).
-- `error_analysis/error_rate_by_stereotype_and_label.csv`: errors split by the `stereotype` annotation. In this dataset, 356 non-stereotype comments are implicit hate and 260 stereotype comments are labelled `no`.
-- `error_analysis/error_overlap.csv`: which comments each transformer, and the best baseline, gets wrong.
-- `error_analysis/manual_review_misclassified.tsv`: every comment misclassified by at least one transformer, with all models' predictions and empty `error_category` / `notes` columns for manual coding (explicit hate, implicit hate, stereotype, sarcasm/irony, context-dependent, LGBTQIA+ terminology, ambiguous annotation).
+**Accuracy by original three-class label** (`accuracy_by_original_label.csv`; for `yes_*` this is the share predicted hate):
 
-Error categories will be assigned by reading the comments; the notebooks do not assign them automatically. Each model notebook also writes its own `error_analysis/<run>_test_misclassified.tsv` and accuracy by original label. A misclassification may also point to an ambiguous gold label. No claim about sarcasm or implicit hate will be made unless these files support it.
+| Original label | n | Baseline | Twitter RoBERTa | DeBERTa-v3 | HateBERT | mDeBERTa |
+|---|---:|---:|---:|---:|---:|---:|
+| `no` | 282 | **0.734** | 0.716 | 0.681 | 0.677 | 0.688 |
+| `yes_explicit` | 166 | 0.801 | **0.892** | 0.867 | 0.880 | 0.831 |
+| `yes_implicit` | 150 | 0.653 | **0.740** | 0.707 | 0.687 | 0.647 |
+
+- Implicit hate is the hardest hate class for every model: 26–35% of `yes_implicit` comments are missed, against 11–20% of `yes_explicit`.
+- The transformers gain on hate comments and lose on `no` comments. Each predicts hate more often than the baseline (seed-42 confusion matrices: 80–91 false positives against 57–81 false negatives).
+
+**Error rate by stereotype annotation** (`error_rate_by_stereotype_and_label.csv`). Comments annotated as stereotypes but labelled `no` (n = 50) are the most error-prone group: 36–52% wrong (baseline 36%, mDeBERTa 52%, DeBERTa 48%). Among explicit hate, stereotype comments are easier for the transformers (10–19% wrong) than for the baseline (20%). Implicit hate without a stereotype (n = 68) is missed 26–38% of the time by all models.
+
+**Overlap of errors** (`error_overlap.csv`, baseline + four transformers). 278 comments are correct for all five models and 34 are wrong for all five. 38 comments are wrong only for the baseline, while 15 are right for the baseline and wrong for all four transformers. Many remaining errors are made by just one transformer (e.g. 28 only DeBERTa, 24 only mDeBERTa), which agrees with the large seed variance in §7.
+
+**Manual reading of the 34 comments every model gets wrong** (by the author of this report, from `manual_review_misclassified.tsv`; the `error_category` / `notes` columns there are left empty for the group's own coding). These are observations on 34 comments, not measured rates:
+
+- 19 are labelled `no` and predicted hate. Most are opinions on topics that also appear in hateful comments: transgender athletes in sport, hormone treatment for minors, religious views on homosexuality. The models score most of them as hate with high confidence (Twitter RoBERTa hate score above 0.85 for 14 of the 19). Topic words seem to drive these errors more than the stance. A few are very short and need the video for meaning (a one-word comment, "That's not right"), so the comment alone does not decide the label.
+- 15 are labelled hate (11 `yes_implicit`, 4 `yes_explicit`) and predicted not hate, mostly with low hate scores. Several hide the hostility in a question, apparent concern or a reference to a public figure, so it needs background knowledge or the video context. Some read as possibly sarcastic, and in a few the hateful reading is not visible from the comment alone; these may be ambiguous gold labels.
+- Video title and description are not used as input (§9). Several of these errors look context-dependent, so adding that context is a plausible next experiment, but this analysis does not show that it would help.
+
+Each model folder also has its own `error_analysis/<run>_test_misclassified.tsv` (all seeds) and accuracy by original label (seed 42).
 
 ## 9. Limitations
 
@@ -237,8 +293,9 @@ results/english_transformers/
   EXPERIMENT_REPORT.md             this report
   metrics/baselines_reproduced.json
   predictions/baseline_*_test_predictions.tsv
-  (after the GPU runs) twitter_roberta/ deberta_v3/ hatebert/ mdeberta_v3/ comparison/
-      each with metrics/ logs/ predictions/ figures/ error_analysis/ configs/
+  twitter_roberta/ deberta_v3/ hatebert/ mdeberta_v3/   GPU results (Kaggle), one folder per model
+      metrics/ logs/ predictions/ figures/ error_analysis/ configs/ artifact_index.csv
+  comparison/                      output of 05: comparison table, significance tests, error analysis
 ```
 
-Model checkpoints are stored on Google Drive (`MyDrive/rcs_english_transformers/checkpoints/<model>_seed42/best_model/`) and are not committed.
+Model checkpoints are not committed. For these runs the seed-42 models were saved on Kaggle under `/kaggle/working/checkpoints/<model>_seed42/best_model/` (part of each Kaggle notebook version's output); with Colab they go to `MyDrive/rcs_english_transformers/checkpoints/`.

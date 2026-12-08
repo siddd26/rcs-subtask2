@@ -1,0 +1,133 @@
+{
+  "run": "hatebert_seed44",
+  "model_key": "hatebert",
+  "model": "HateBERT",
+  "hf_id": "GroNLP/hateBERT",
+  "seed": 44,
+  "primary_seed": false,
+  "status": "completed",
+  "label_setup": "binary: no->not_hate(0); yes_implicit, yes_explicit->hate(1)",
+  "reuse_pretrained_head": false,
+  "text_column": "yt_comment",
+  "preprocessing": "none (raw yt_comment); model tokenizer only",
+  "data": {
+    "file": "data/english/english_subtask2.tsv",
+    "rows": 2989,
+    "train": 1793,
+    "validation": 598,
+    "test": 598,
+    "split": "baseline split: stratified (binary) 60/20/20, random_state=42"
+  },
+  "hyperparameters": {
+    "max_length": 256,
+    "learning_rate": 2e-05,
+    "train_batch_size": 16,
+    "eval_batch_size": 16,
+    "num_epochs": 5,
+    "weight_decay": 0.01,
+    "main_metric": "macro_f1",
+    "warmup_ratio": 0.1,
+    "lr_scheduler": "linear",
+    "early_stopping_patience": 2,
+    "base_config": "notebooks/Dutch/results/bertje_subtask_B/experiment_config.json",
+    "deviations_from_base": {
+      "max_length": "training comments within 128 tokens: 95.3% (RoBERTa) / 95.6% (DeBERTa); within 256: 99.3% / 99.4% (measured 2026-12-07; each notebook re-checks its tokenizer)",
+      "num_epochs": "upper limit; early stopping on validation macro-F1 picks the epoch",
+      "early_stopping_patience": "stop after 2 epochs without validation macro-F1 improvement",
+      "warmup_ratio": "linear warm-up for the first 10% of steps"
+    }
+  },
+  "class_weights": false,
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6",
+    "scikit_learn": "1.6.1",
+    "pandas": "2.3.3",
+    "gpu": "Tesla T4",
+    "gpu_memory_gb": 14.6,
+    "gpu_capability": [
+      7,
+      5
+    ],
+    "gpus_visible": 1,
+    "cuda": "13.0",
+    "mixed_precision": "fp16",
+    "colab": false,
+    "kaggle": true,
+    "smoke_test": false
+  },
+  "resumed_from_checkpoint": false,
+  "warnings": [
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "This process (pid=22) is multi-threaded, use of fork() may lead to deadlocks in the child.",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC)."
+  ],
+  "precision_used": "fp16",
+  "training_seconds_this_session": 86.3,
+  "epochs_trained": 5,
+  "best_epoch": 5,
+  "best_validation_macro_f1": 0.7386363636363636,
+  "best_checkpoint": "/kaggle/working/checkpoints/hatebert_seed44/checkpoint-565",
+  "stopped_early": false,
+  "validation_metrics": {
+    "accuracy": 0.7391304347826086,
+    "macro_precision": 0.7384958080078803,
+    "macro_recall": 0.7391919350674135,
+    "macro_f1": 0.7386363636363636,
+    "per_class": {
+      "not_hate": {
+        "precision": 0.7147766323024055,
+        "recall": 0.7402135231316725,
+        "f1": 0.7272727272727273,
+        "support": 281
+      },
+      "hate": {
+        "precision": 0.762214983713355,
+        "recall": 0.7381703470031545,
+        "f1": 0.75,
+        "support": 317
+      }
+    },
+    "confusion_matrix_rows_true_cols_pred": [
+      [
+        208,
+        73
+      ],
+      [
+        83,
+        234
+      ]
+    ]
+  },
+  "test_metrics": {
+    "accuracy": 0.745819397993311,
+    "macro_precision": 0.7451563485626747,
+    "macro_recall": 0.744231977735883,
+    "macro_f1": 0.7445593525179857,
+    "per_class": {
+      "not_hate": {
+        "precision": 0.7372262773722628,
+        "recall": 0.7163120567375887,
+        "f1": 0.7266187050359713,
+        "support": 282
+      },
+      "hate": {
+        "precision": 0.7530864197530864,
+        "recall": 0.7721518987341772,
+        "f1": 0.7625,
+        "support": 316
+      }
+    },
+    "confusion_matrix_rows_true_cols_pred": [
+      [
+        202,
+        80
+      ],
+      [
+        72,
+        244
+      ]
+    ]
+  }
+}

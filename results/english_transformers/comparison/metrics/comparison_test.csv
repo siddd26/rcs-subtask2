@@ -1,0 +1,15 @@
+model,type,seeds,accuracy,macro_precision,macro_recall,macro_f1
+Baseline: Logistic Regression (word TF-IDF),baseline (reproduced),-,0.7074,0.7064,0.7065,0.7065
+Baseline: Linear SVM (word TF-IDF),baseline (reproduced),-,0.6973,0.6964,0.6964,0.6964
+Baseline: Logistic Regression (word + char TF-IDF),baseline (reproduced),-,0.7324,0.7319,0.7325,0.732
+Baseline: Complement Naive Bayes (word TF-IDF),baseline (reproduced),-,0.7107,0.7116,0.7121,0.7106
+Baseline: Linear SVM (word + char TF-IDF),baseline (reproduced),-,0.7324,0.7317,0.7321,0.7319
+"Twitter RoBERTa, pretrained head (no fine-tuning)","transformer, zero-shot",-,0.5367892976588629,0.7012564588677002,0.5607550049376067,0.45388127853881277
+"Twitter RoBERTa (twitter-roberta-base-hate-latest), seed 42","transformer, fine-tuned",42,0.7709030100334449,0.7719672896664047,0.7679661549510728,0.7688024720971907
+"Twitter RoBERTa (twitter-roberta-base-hate-latest), mean ± sd over 3 seeds","transformer, fine-tuned","42,43,44",0.7637 ± 0.0186,0.7653 ± 0.0165,0.7605 ± 0.0202,0.7611 ± 0.0202
+"DeBERTa-v3-base, seed 42","transformer, fine-tuned",42,0.7391304347826086,0.7397400820793434,0.7359951521680581,0.7366531165311654
+"DeBERTa-v3-base, mean ± sd over 3 seeds","transformer, fine-tuned","42,43,44",0.7620 ± 0.0218,0.7628 ± 0.0224,0.7619 ± 0.0245,0.7611 ± 0.0231
+"HateBERT, seed 42","transformer, fine-tuned",42,0.7357859531772575,0.7363315093479252,0.7326398240416554,0.733276874435411
+"HateBERT, mean ± sd over 3 seeds","transformer, fine-tuned","42,43,44",0.7430 ± 0.0063,0.7429 ± 0.0057,0.7408 ± 0.0071,0.7413 ± 0.0069
+"mDeBERTa-v3-base, seed 42","transformer, fine-tuned",42,0.717391304347826,0.7165043625105545,0.7158070742436484,0.7160565627958856
+"mDeBERTa-v3-base, mean ± sd over 3 seeds","transformer, fine-tuned","42,43,44",0.7168 ± 0.0010,0.7193 ± 0.0062,0.7179 ± 0.0038,0.7160 ± 0.0008
