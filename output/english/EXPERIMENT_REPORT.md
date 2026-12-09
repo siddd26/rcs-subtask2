@@ -289,7 +289,7 @@ Remove the `smoke_*.ipynb` files afterwards; smoke-test outputs go to the tempor
 ```text
 data/english/                      extracted dataset, split IDs, summary, prepare/verify scripts
 notebooks/english_hf_build_notebooks.py, english_hf_01–04 model notebooks, english_hf_05 comparison notebook
-models/english/deberta_v3_base_binary/   selected model: config, tokenizer, labels (weight file not in Git; see its README)
+models/english/deberta_v3_base_binary/   selected model: config, tokenizer, labels (weight file in GitHub Release english-deberta-v3-v1; see its README)
 output/english/
   EXPERIMENT_REPORT.md             this report
   metrics/baselines_reproduced.json

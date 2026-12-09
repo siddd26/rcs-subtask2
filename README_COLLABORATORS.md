@@ -13,7 +13,7 @@ A short guide to Manthan's English Hugging Face work: what it is, where it lives
 
 | Folder | Contents |
 |---|---|
-| `models/english/deberta_v3_base_binary/` | Selected model: config, tokenizer, label mapping, README with loading code. Only the weight file must be added (see below) |
+| `models/english/deberta_v3_base_binary/` | Selected model: config, tokenizer, label mapping, README with loading code. Download the weight file from the GitHub Release (see below) |
 | `models/english/model_ENG.joblib` | The group's TF-IDF baseline used by the API (unchanged) |
 | `notebooks/english_hf_01_…04_*.ipynb` | Training and evaluation notebook per model (GPU) |
 | `notebooks/english_hf_05_comparison_error_analysis.ipynb` | Comparison with the baselines, significance tests, error analysis (CPU) |
@@ -23,7 +23,13 @@ A short guide to Manthan's English Hugging Face work: what it is, where it lives
 
 ## Getting the model weights
 
-After a `git pull`, `models/english/deberta_v3_base_binary/` already has the config, tokenizer and label files. Only the weight file, **`model.safetensors` (737.7 MB), is not in Git**: it is too large for ordinary Git storage, and Git LFS's free 1 GB quota is already partly used by the Dutch model. Ask Manthan for `model.safetensors`; he has a copy, and it is also in the Output tab of his private Kaggle notebook `en-02-deberta-v3`, under `checkpoints/deberta_v3_seed42/best_model/`. Put it in that folder. The folder's `.gitignore` keeps it out of commits.
+After a `git pull`, `models/english/deberta_v3_base_binary/` already has the config, tokenizer and label files. Only the weight file, **`model.safetensors` (737.7 MB), is not in Git**: it is too large for Git (and the Git LFS quota). It is attached to the GitHub Release [`english-deberta-v3-v1`](https://github.com/siddd26/rcs-subtask2/releases/tag/english-deberta-v3-v1). Download it into the folder from the repository root:
+
+```powershell
+Invoke-WebRequest -Uri "https://github.com/siddd26/rcs-subtask2/releases/download/english-deberta-v3-v1/model.safetensors" -OutFile "models\english\deberta_v3_base_binary\model.safetensors"
+```
+
+The folder's `.gitignore` keeps it out of commits. To check the download, see the SHA-256 in `models/english/deberta_v3_base_binary/README.md`.
 
 With the weight file in place, loading was verified on 2026-12-09: the model reproduced the saved test predictions for 598 of 598 comments (macro-F1 0.7367).
 
