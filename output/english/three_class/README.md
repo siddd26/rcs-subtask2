@@ -5,7 +5,7 @@ Results of Manthan's English transformer experiments on the **three official lab
 Main metric: the official three-class macro-F1, `f1_score(..., labels=[0, 1, 2], average="macro", zero_division=0)`.
 Every run also reports a binary-collapsed macro-F1 (`no` vs `yes_*`) for comparison with the earlier binary experiments (the binary result files were removed from the repository on 2026-12-09; they remain in Git history before that date).
 
-The binary experiments, their results and the binary model are unchanged.
+The binary experiments' result files were removed from the repository on 2026-12-09 (they remain in Git history); the binary notebooks and the binary DeBERTa model are kept.
 
 ## Setup
 
@@ -83,7 +83,7 @@ Against this stronger baseline, **no transformer is clearly better**: DeBERTa-v3
 - **Highest single test score:** DeBERTa-v3 seed 42 at 0.6167. Its seeds vary more (0.573–0.617).
 - **Summary:** Twitter RoBERTa and DeBERTa-v3 are about equally good on three classes. They are 0.06–0.07 above the three-class baseline chosen by validation (0.5433), but only 0.01–0.03, not clearly significant, above the word + char TF-IDF baseline (0.5854, `model_ENG_3class.joblib`).
 
-The three-class model weights were not downloaded from Kaggle (about 500 MB each), so no three-class model is stored in `models/`. The selected binary model in `models/english/deberta_v3_base_binary/` is unchanged.
+The weights of these experiment runs (trained on the train split only) were not kept. For the official test set, all four models were retrained on all 2,989 labelled comments; those weights are in the GitHub Release [`english-3class-full-v1`](https://github.com/siddd26/rcs-subtask2/releases/tag/english-3class-full-v1) (see `final_full_data/`). The English API uses `models/english/model_ENG_3class.joblib`.
 
 ## Three-class models scored as no vs hate
 
