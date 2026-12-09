@@ -36,11 +36,16 @@ DATA = ROOT / "data" / "english"
 OUT = ROOT / "output" / "english"
 
 sys.path.insert(0, str(ROOT))
-from model_manager import MODEL_REGISTRY, HateSpeechModelManager  # noqa: E402
+from model_manager import HateSpeechModelManager  # noqa: E402
+
+# The binary exported model (the API now uses the three-class model_ENG_3class.joblib).
+BINARY_REGISTRY = {"EN": {"name": "English Hate Speech Model (binary)", "type": "sklearn_pipeline",
+                          "path": "models/english/model_ENG.joblib", "preprocessor": "english",
+                          "labels": {0: "Not Hate Speech", 1: "Hate Speech"}, "hate_class_ids": [1]}}
 
 
 def prep_registry_path():
-    return MODEL_REGISTRY["EN"]["path"]
+    return BINARY_REGISTRY["EN"]["path"]
 
 
 spec = importlib.util.spec_from_file_location("prep", DATA / "prepare_english_subtask2.py")
@@ -161,7 +166,7 @@ def main() -> int:
     # Independent check with the repository's exported model (models/english/model_ENG.joblib,
     # word + char TF-IDF Logistic Regression fit on train + validation), loaded through
     # model_manager's own loader. Its test predictions must equal the re-run's.
-    exported = HateSpeechModelManager()._load_model("EN")["model"]
+    exported = HateSpeechModelManager(registry=BINARY_REGISTRY)._load_model("EN")["model"]
     exported_pred = exported.predict(te["clean_text"])
     exported_check = {
         "model_file": prep_registry_path(),

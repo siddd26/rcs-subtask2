@@ -28,7 +28,8 @@ Writes (nothing existing is overwritten):
     output/english/three_class/baseline/        metrics, classification report, predictions
 
 The saved model is checked by loading it through model_manager.HateSpeechModelManager with a
-local registry (MODEL_REGISTRY is not changed) and comparing all test predictions.
+local registry and comparing all test predictions. (Since 2026-12-09 MODEL_REGISTRY's English
+entry points to this model.)
 """
 from __future__ import annotations
 

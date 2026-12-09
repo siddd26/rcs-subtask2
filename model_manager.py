@@ -16,10 +16,14 @@ MODEL_REGISTRY: dict[str, dict[str, Any]] = {
     "EN": {
         "name": "English Hate Speech Model",
         "type": "sklearn_pipeline",
-        "path": "models/english/model_ENG.joblib",
+        # Three-class English TF-IDF baseline (official Subtask B labels); see
+        # models/english/model_ENG_3class.json. The earlier binary model
+        # (models/english/model_ENG.joblib, labels {0: "Not Hate Speech",
+        # 1: "Hate Speech"}, hate_class_ids [1]) is kept in the repository.
+        "path": "models/english/model_ENG_3class.joblib",
         "preprocessor": "english",
-        "labels": {0: "Not Hate Speech", 1: "Hate Speech"},
-        "hate_class_ids": [1],
+        "labels": {0: "no", 1: "yes_explicit", 2: "yes_implicit"},
+        "hate_class_ids": [1, 2],
     },
     "NL": {
         "name": "Dutch BERTje Hate Speech Model",

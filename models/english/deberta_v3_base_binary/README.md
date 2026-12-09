@@ -75,6 +75,6 @@ manager = HateSpeechModelManager(registry=registry)
 print(manager.predict("example comment", language="EN"))
 ```
 
-The API's `MODEL_REGISTRY` still uses the TF-IDF baseline (`models/english/model_ENG.joblib`) for English; it has not been changed.
+This model is not in the API. Since 2026-12-09 the API's `MODEL_REGISTRY` uses the three-class TF-IDF baseline (`models/english/model_ENG_3class.joblib`) for English, replacing the binary TF-IDF baseline (`models/english/model_ENG.joblib`).
 
 The model is already trained, so you don't need to retrain it to use it.

@@ -1,6 +1,6 @@
 # Multilingual Hate-Speech Detection
 
-This project develops and integrates language-specific models for hate-speech detection on the StereoQueerEval data, as part of SemEval 2027 Task 8, Subtask 2. A FastAPI endpoint routes each comment to its language model. English and Dutch (BERTje) are integrated into the API. English also has fine-tuned Hugging Face models (results in `output/english/`). Italian and Farsi models are still pending.
+This project develops and integrates language-specific models for hate-speech detection on the StereoQueerEval data, as part of SemEval 2027 Task 8, Subtask 2. A FastAPI endpoint routes each comment to its language model. English (three-class TF-IDF Logistic Regression) and Dutch (BERTje) are integrated into the API; both return the official labels `no`, `yes_explicit` and `yes_implicit`. English also has fine-tuned Hugging Face models (results in `output/english/`). Italian and Farsi models are still pending.
 
 ## Languages and evaluation
 
@@ -8,16 +8,16 @@ The table reports each team's held-out **test macro-F1**. Add the model name and
 
 | Language | Code | Model name | Test macro-F1 |
 |---|---|---|---:|
-| English | EN | Logistic Regression (word + character TF-IDF) | 0.7320 |
-| English (three-class, not in the API) | EN | Logistic Regression (word + character TF-IDF), three labels: `models/english/model_ENG_3class.joblib` | 0.5854 |
+| English | EN | Logistic Regression (word + character TF-IDF), three labels: `models/english/model_ENG_3class.joblib` | 0.5854 |
+| English (earlier binary model, no longer in the API) | EN | Logistic Regression (word + character TF-IDF), two labels: `models/english/model_ENG.joblib` | 0.7320 (binary) |
 | English (Hugging Face, three-class, not in the API) | EN | Twitter RoBERTa (cardiffnlp/twitter-roberta-base-hate-latest), selected by validation; see [English Hugging Face experiments](#english-hugging-face-experiments) | 0.5979 |
 | Dutch | NL | BERTje (GroNLP/bert-base-dutch-cased) | 0.5331* |
 | Italian | IT | To be added |  |
 | Farsi (Persian) | FA | To be added |  |
 
-The English TF-IDF score (the model the API uses) is binary macro-F1; the English three-class TF-IDF and Hugging Face scores are the official three-class macro-F1 on the same 598-comment test split. The English TF-IDF model maps `no` to **Not Hate Speech** and `yes_implicit` / `yes_explicit` to **Hate Speech**. For reproducible comparisons, record the test split and evaluation method alongside new scores; do not compare scores calculated with different metrics.
+The English scores are the official three-class macro-F1 on the same 598-comment test split, except the earlier binary model's, which is binary macro-F1 (`no` → **Not Hate Speech**, `yes_implicit` / `yes_explicit` → **Hate Speech**) and is not comparable with the others. For reproducible comparisons, record the test split and evaluation method alongside new scores; do not compare scores calculated with different metrics.
 
-The Dutch score is the three-class macro-F1 from `notebooks/Dutch/results/bertje_subtask_B/bertje_test_metrics.json`. The Dutch comparison CSV reports a different value (0.5259); reconcile these results before treating scores across languages as directly comparable. Dutch class labels are `no`, `yes_explicit`, and `yes_implicit`, unlike the English model's binary labels.
+The Dutch score is the three-class macro-F1 from `notebooks/Dutch/results/bertje_subtask_B/bertje_test_metrics.json`. The Dutch comparison CSV reports a different value (0.5259); reconcile these results before treating scores across languages as directly comparable. Dutch class labels are `no`, `yes_explicit`, and `yes_implicit`, the same labels as the English model.
 
 ## Quick start
 
@@ -80,13 +80,13 @@ The response includes the predicted-class confidence and a hate score:
 {
   "language": "EN",
   "model": "English Hate Speech Model",
-  "prediction": "Not Hate Speech",
-  "confidence": 0.83,
-  "hate_score": 0.17
+  "prediction": "yes_implicit",
+  "confidence": 0.37,
+  "hate_score": 0.67
 }
 ```
 
-`confidence` is the probability of the predicted class. `hate_score` is the probability of a hate class: English class 1, or the sum of Dutch `yes_explicit` and `yes_implicit` probabilities.
+`confidence` is the probability of the predicted class. `hate_score` is the probability of any hate class, the sum of the `yes_explicit` and `yes_implicit` probabilities (English and Dutch). Because there are three labels, `prediction` can be `no` while `hate_score` is above 0.5 (for example `no` 0.47, the two hate labels 0.53 together); use `prediction` for the label.
 
 Language codes are `EN`, `NL`, `IT`, and `FA`. Automatic detection may ask for a language code if text is too short, ambiguous, or mixed. A model that is not integrated or whose files are missing returns HTTP `503`; invalid or uncertain input returns HTTP `422`. English and Dutch requests can currently be predicted through the API.
 
@@ -128,8 +128,8 @@ Manthan fine-tuned four Hugging Face models on English (Twitter RoBERTa (hate), 
 - **Selected model:** Twitter RoBERTa seed 42, chosen by validation; DeBERTa-v3 is close and has the highest seed-42 test score.
 - **Compared with the three-class baselines:** against the word baseline (0.5433), DeBERTa-v3 is significantly better (+0.073, McNemar p = 0.0009) and Twitter RoBERTa is +0.055 (McNemar p = 0.18). Against the stronger word + char baseline (0.5854), no transformer is clearly better (DeBERTa-v3 +0.031, bootstrap interval includes zero; Twitter RoBERTa +0.013).
 - **Hardest label:** `yes_implicit` (recall 0.35–0.49 for the baselines, 0.37–0.55 for the transformers).
-- **Three-class baseline model:** `models/english/model_ENG_3class.joblib` is the three-class counterpart of the API's English model (same pipeline, cleaning and procedure, three labels; script `data/english/train_baseline_three_class.py`). It loads through `model_manager` with `labels` {0: `no`, 1: `yes_explicit`, 2: `yes_implicit`} and `hate_class_ids` [1, 2] (entry in `models/english/model_ENG_3class.json`); `MODEL_REGISTRY` still uses the binary model.
-- **Model weights** for the three-class runs are not stored in the repository; the API still uses the TF-IDF baseline for English.
+- **Three-class baseline model:** `models/english/model_ENG_3class.joblib` is the three-class counterpart of the earlier binary API model `model_ENG.joblib` (same pipeline, cleaning and procedure, three labels; script `data/english/train_baseline_three_class.py`). It is the English model in `MODEL_REGISTRY`, with `labels` {0: `no`, 1: `yes_explicit`, 2: `yes_implicit`} and `hate_class_ids` [1, 2].
+- **Model weights** for the three-class Hugging Face runs are not stored in the repository; the API uses the three-class TF-IDF baseline for English.
 - **Full results and error analysis:** [`output/english/three_class/README.md`](output/english/three_class/README.md).
 - **Earlier binary runs** (two labels: `no` vs hate) are kept, with their own report, in `output/english/`.
 

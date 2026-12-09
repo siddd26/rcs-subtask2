@@ -42,8 +42,8 @@ class PredictionResponse(BaseModel):
     hate_score: Optional[float] = Field(
         ...,
         description=(
-            "Probability of any hate class. For Dutch, explicit and implicit "
-            "hate probabilities are added."
+            "Probability of any hate class: the yes_explicit and yes_implicit "
+            "probabilities added (English and Dutch)."
         ),
     )
 

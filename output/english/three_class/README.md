@@ -55,7 +55,7 @@ Seed 42 of each model against Logistic Regression (word TF-IDF): paired bootstra
 
 ## Saved three-class baseline model
 
-`models/english/model_ENG_3class.joblib` is the three-class counterpart of the group's binary API model `models/english/model_ENG.joblib`, with the same pipeline (Logistic Regression on word + character TF-IDF), cleaning, split and procedure (C chosen on validation, refit on train + validation). Only the labels differ. It was chosen as the counterpart of the existing model, not by its test score. Script: `data/english/train_baseline_three_class.py`; details in `models/english/model_ENG_3class.json`.
+`models/english/model_ENG_3class.joblib` is the English model the API uses (in `MODEL_REGISTRY` since 2026-12-09). It is the three-class counterpart of the group's earlier binary API model `models/english/model_ENG.joblib`, with the same pipeline (Logistic Regression on word + character TF-IDF), cleaning, split and procedure (C chosen on validation, refit on train + validation). Only the labels differ. It was chosen as the counterpart of the existing model, not by its test score. Script: `data/english/train_baseline_three_class.py`; details in `models/english/model_ENG_3class.json`.
 
 | | Validation | Test macro-F1 | Test accuracy | Binary-collapsed |
 |---|---:|---:|---:|---:|

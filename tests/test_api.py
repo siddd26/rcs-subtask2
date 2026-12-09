@@ -27,7 +27,7 @@ class HateSpeechApiTests(unittest.TestCase):
         )
         self.assertEqual(result["language"], "EN")
         self.assertEqual(result["model"], "English Hate Speech Model")
-        self.assertIn(result["prediction"], {"Not Hate Speech", "Hate Speech"})
+        self.assertIn(result["prediction"], {"no", "yes_explicit", "yes_implicit"})
         self.assertIsInstance(result["confidence"], float)
         self.assertIsInstance(result["hate_score"], float)
         self.assertGreaterEqual(result["hate_score"], 0.0)

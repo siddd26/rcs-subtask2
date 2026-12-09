@@ -38,7 +38,7 @@ class HateSpeechModelManagerTests(unittest.TestCase):
         )
         self.assertEqual(result["language"], "EN")
         self.assertEqual(result["model"], "English Hate Speech Model")
-        self.assertIn(result["prediction"], {"Not Hate Speech", "Hate Speech"})
+        self.assertIn(result["prediction"], {"no", "yes_explicit", "yes_implicit"})
         self.assertIsInstance(result["confidence"], float)
         self.assertIsInstance(result["hate_score"], float)
         self.assertGreaterEqual(result["hate_score"], 0.0)
@@ -47,17 +47,18 @@ class HateSpeechModelManagerTests(unittest.TestCase):
             Path(__file__).resolve().parents[1]
             / "models"
             / "english"
-            / "model_ENG.joblib"
+            / "model_ENG_3class.joblib"
         )
         english_model = joblib.load(model_path)
         cleaned_text = self.manager._clean_english(text)
         class_id = int(english_model.predict([cleaned_text])[0])
-        expected = {0: "Not Hate Speech", 1: "Hate Speech"}[class_id]
+        expected = {0: "no", 1: "yes_explicit", 2: "yes_implicit"}[class_id]
         self.assertEqual(result["prediction"], expected)
         probabilities = english_model.predict_proba([cleaned_text])[0]
-        class_one_index = list(english_model.classes_).index(1)
+        classes = list(english_model.classes_)
         self.assertAlmostEqual(
-            result["hate_score"], float(probabilities[class_one_index])
+            result["hate_score"],
+            float(probabilities[classes.index(1)] + probabilities[classes.index(2)]),
         )
 
     def test_manual_language_skips_detection(self):
