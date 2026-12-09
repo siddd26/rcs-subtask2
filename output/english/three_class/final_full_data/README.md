@@ -14,7 +14,7 @@ The four three-class transformers retrained once each on **all 2,989 labelled En
 All losses were finite, so no model needed the fp32 fallback. Each model was reloaded from its saved files and predicted every comment before zipping.
 
 - **No test score.** No labelled data was held out. The training-set macro-F1 only shows the model learned the data; it is not an estimate of performance. Expected performance is the three-class experiment results in [`../README.md`](../README.md) (for example Twitter RoBERTa 0.6083 ± 0.0091, DeBERTa-v3 0.5985 ± 0.0226 over 3 seeds).
-- **Where the weights are:** not in Git (2.7 GB). They are the saved output of the private Kaggle notebook `en-3c-06-final-full-data`, Version 1 (account manthanagarwal): `<model>_3class_full.zip` with `model.safetensors`, tokenizer files, `config.json`, `label_mapping.json`, `preprocessing_config.json` and `training_summary.json`.
+- **Where the weights are:** not in Git (2.7 GB). They are in the GitHub Release [`english-3class-full-v1`](https://github.com/siddd26/rcs-subtask2/releases/tag/english-3class-full-v1) (also the saved output of the private Kaggle notebook `en-3c-06-final-full-data`, Version 1): `<model>_3class_full.zip` with `model.safetensors`, tokenizer files, `config.json`, `label_mapping.json`, `preprocessing_config.json` and `training_summary.json`.
 - **Download check (2026-12-09).** All four zips were downloaded from Kaggle (sizes match the run) and reloaded on CPU (fp32, `transformers` 4.57.6, `torch` 2.8.0):
 
 | Model | Saved tokenizer = original on all 2,989 comments | Training-set macro-F1, CPU (Kaggle GPU) |
