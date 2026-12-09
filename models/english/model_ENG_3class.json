@@ -1,0 +1,46 @@
+{
+  "file": "models/english/model_ENG_3class.joblib",
+  "task": "StereoQueerEval Subtask B, English, three-class (official labels)",
+  "type": "sklearn_pipeline (TF-IDF word 1-2 grams + char_wb 3-5 grams, Logistic Regression, class_weight=balanced)",
+  "counterpart_of": "models/english/model_ENG.joblib (binary)",
+  "labels": {
+    "0": "no",
+    "1": "yes_explicit",
+    "2": "yes_implicit"
+  },
+  "hate_class_ids": [
+    1,
+    2
+  ],
+  "preprocessor": "english (model_manager's English cleaner, as for model_ENG.joblib)",
+  "model_manager_registry_entry": {
+    "name": "English TF-IDF baseline (three-class)",
+    "type": "sklearn_pipeline",
+    "preprocessor": "english",
+    "labels": {
+      "0": "no",
+      "1": "yes_explicit",
+      "2": "yes_implicit"
+    },
+    "hate_class_ids": [
+      1,
+      2
+    ],
+    "path": "models/english/model_ENG_3class.joblib"
+  },
+  "training": "C chosen on validation three-class macro-F1, refit on train + validation; script data/english/train_baseline_three_class.py",
+  "scikit_learn": "1.5.1",
+  "joblib": "1.4.2",
+  "scores": {
+    "selected_C": 0.1,
+    "validation_macro_f1": 0.5113,
+    "test_accuracy": 0.6087,
+    "test_macro_f1": 0.5854,
+    "test_binary_collapsed_macro_f1": 0.7241
+  },
+  "model_manager_check": {
+    "comments_checked": 598,
+    "same_label": 598,
+    "max_abs_difference_hate_score": 0.0
+  }
+}

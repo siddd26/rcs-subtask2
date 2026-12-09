@@ -4,5 +4,6 @@ env/
 *.joblib
 !models/english/english_model.joblib
 !models/english/model_ENG.joblib
+!models/english/model_ENG_3class.joblib
 __pycache__/
 .ipynb_checkpoints/

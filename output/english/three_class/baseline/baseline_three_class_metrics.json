@@ -1,0 +1,64 @@
+{
+  "model": "Logistic Regression (word + char TF-IDF), three labels",
+  "pipeline": "logreg_word_char",
+  "grid_C": [
+    0.1,
+    1,
+    10
+  ],
+  "validation_macro_f1_by_C": {
+    "0.1": 0.5113,
+    "1": 0.5112,
+    "10": 0.5033
+  },
+  "selected_C": 0.1,
+  "validation_macro_f1": 0.5113,
+  "fit_on": "train + validation (2,391 comments)",
+  "test_accuracy": 0.6087,
+  "test_macro_precision": 0.5853,
+  "test_macro_recall": 0.5863,
+  "test_macro_f1": 0.5854,
+  "test_binary_collapsed_macro_f1": 0.7241,
+  "per_class": {
+    "no": {
+      "precision": 0.7185,
+      "recall": 0.6879,
+      "f1": 0.7029,
+      "support": 282
+    },
+    "yes_explicit": {
+      "precision": 0.5951,
+      "recall": 0.5843,
+      "f1": 0.5897,
+      "support": 166
+    },
+    "yes_implicit": {
+      "precision": 0.4424,
+      "recall": 0.4867,
+      "f1": 0.4635,
+      "support": 150
+    }
+  },
+  "confusion_matrix_rows_true_cols_pred": [
+    [
+      194,
+      29,
+      59
+    ],
+    [
+      36,
+      97,
+      33
+    ],
+    [
+      40,
+      37,
+      73
+    ]
+  ],
+  "model_manager_check": {
+    "comments_checked": 598,
+    "same_label": 598,
+    "max_abs_difference_hate_score": 0.0
+  }
+}

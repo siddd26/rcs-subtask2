@@ -9,12 +9,13 @@ The table reports each team's held-out **test macro-F1**. Add the model name and
 | Language | Code | Model name | Test macro-F1 |
 |---|---|---|---:|
 | English | EN | Logistic Regression (word + character TF-IDF) | 0.7320 |
+| English (three-class, not in the API) | EN | Logistic Regression (word + character TF-IDF), three labels: `models/english/model_ENG_3class.joblib` | 0.5854 |
 | English (Hugging Face, three-class, not in the API) | EN | Twitter RoBERTa (cardiffnlp/twitter-roberta-base-hate-latest), selected by validation; see [English Hugging Face experiments](#english-hugging-face-experiments) | 0.5979 |
 | Dutch | NL | BERTje (GroNLP/bert-base-dutch-cased) | 0.5331* |
 | Italian | IT | To be added |  |
 | Farsi (Persian) | FA | To be added |  |
 
-The English TF-IDF score (the model the API uses) is binary macro-F1; the English Hugging Face score is the official three-class macro-F1 on the same 598-comment test split. The English TF-IDF model maps `no` to **Not Hate Speech** and `yes_implicit` / `yes_explicit` to **Hate Speech**. For reproducible comparisons, record the test split and evaluation method alongside new scores; do not compare scores calculated with different metrics.
+The English TF-IDF score (the model the API uses) is binary macro-F1; the English three-class TF-IDF and Hugging Face scores are the official three-class macro-F1 on the same 598-comment test split. The English TF-IDF model maps `no` to **Not Hate Speech** and `yes_implicit` / `yes_explicit` to **Hate Speech**. For reproducible comparisons, record the test split and evaluation method alongside new scores; do not compare scores calculated with different metrics.
 
 The Dutch score is the three-class macro-F1 from `notebooks/Dutch/results/bertje_subtask_B/bertje_test_metrics.json`. The Dutch comparison CSV reports a different value (0.5259); reconcile these results before treating scores across languages as directly comparable. Dutch class labels are `no`, `yes_explicit`, and `yes_implicit`, unlike the English model's binary labels.
 
@@ -121,11 +122,13 @@ Manthan fine-tuned four Hugging Face models on English (Twitter RoBERTa (hate), 
 | DeBERTa-v3-base | 0.5708 | **0.6167** | 0.5985 ± 0.0226 |
 | HateBERT | 0.5650 | 0.5766 | 0.5784 ± 0.0049 |
 | mDeBERTa-v3-base | 0.5228 | 0.5611 | 0.5671 ± 0.0377 |
-| Baseline: TF-IDF Logistic Regression, three labels (chosen by validation) | 0.5224 | 0.5433 | – |
+| Baseline: TF-IDF Logistic Regression, word, three labels (chosen by validation among the five baselines) | 0.5224 | 0.5433 | – |
+| Baseline: TF-IDF Logistic Regression, word + char, three labels (`model_ENG_3class.joblib`) | 0.5113 | 0.5854 | – |
 
 - **Selected model:** Twitter RoBERTa seed 42, chosen by validation; DeBERTa-v3 is close and has the highest seed-42 test score.
-- **Compared with the three-class baseline:** DeBERTa-v3 is significantly better (+0.073, McNemar p = 0.0009); Twitter RoBERTa is +0.055 (bootstrap interval above zero, McNemar p = 0.18); HateBERT and mDeBERTa are not significantly better.
-- **Hardest label:** `yes_implicit` (recall 0.35 for the baseline, 0.37–0.55 for the transformers).
+- **Compared with the three-class baselines:** against the word baseline (0.5433), DeBERTa-v3 is significantly better (+0.073, McNemar p = 0.0009) and Twitter RoBERTa is +0.055 (McNemar p = 0.18). Against the stronger word + char baseline (0.5854), no transformer is clearly better (DeBERTa-v3 +0.031, bootstrap interval includes zero; Twitter RoBERTa +0.013).
+- **Hardest label:** `yes_implicit` (recall 0.35–0.49 for the baselines, 0.37–0.55 for the transformers).
+- **Three-class baseline model:** `models/english/model_ENG_3class.joblib` is the three-class counterpart of the API's English model (same pipeline, cleaning and procedure, three labels; script `data/english/train_baseline_three_class.py`). It loads through `model_manager` with `labels` {0: `no`, 1: `yes_explicit`, 2: `yes_implicit`} and `hate_class_ids` [1, 2] (entry in `models/english/model_ENG_3class.json`); `MODEL_REGISTRY` still uses the binary model.
 - **Model weights** for the three-class runs are not stored in the repository; the API still uses the TF-IDF baseline for English.
 - **Full results and error analysis:** [`output/english/three_class/README.md`](output/english/three_class/README.md).
 - **Earlier binary runs** (two labels: `no` vs hate) are kept, with their own report, in `output/english/`.
@@ -148,7 +151,7 @@ notebooks/ENG/              English EDA, preprocessing, and modeling notebooks
 notebooks/english_hf_0*     English Hugging Face notebooks, binary (one per model + comparison)
 notebooks/english_hf_3class_*  English Hugging Face notebooks, three-class official labels
 notebooks/Dutch/            Dutch Task B analysis, preprocessing and experiments
-models/english/             English model_ENG.joblib and model_ENG.pkl artifacts
+models/english/             English model_ENG.joblib and model_ENG.pkl artifacts (binary), model_ENG_3class.joblib (three-class)
 models/english/deberta_v3_base_binary/  Selected English HF model (config, tokenizer, labels; weights in GitHub Release english-deberta-v3-v1)
 models/dutch/bertje_subtask_B_best/  Dutch BERTje checkpoint and tokenizer
 output/english/             English HF results, logs, predictions and report (binary)

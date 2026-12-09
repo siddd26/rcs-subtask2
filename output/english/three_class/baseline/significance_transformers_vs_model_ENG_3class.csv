@@ -1,0 +1,5 @@
+model,vs,macro_f1_difference,bootstrap_95ci_low,bootstrap_95ci_high,only_transformer_correct,only_baseline_correct,mcnemar_exact_p
+twitter_roberta,three-class baseline logreg_word_char (model_ENG_3class.joblib),0.012506118371974129,-0.033651711560763624,0.05938605322848276,104,102,0.9444761724149132
+deberta_v3,three-class baseline logreg_word_char (model_ENG_3class.joblib),0.03134035063467211,-0.015282116225202971,0.078408457849685,108,80,0.04864346699788626
+hatebert,three-class baseline logreg_word_char (model_ENG_3class.joblib),-0.00876890497977767,-0.05540503809195146,0.03619793046001484,89,94,0.7675626320478243
+mdeberta_v3,three-class baseline logreg_word_char (model_ENG_3class.joblib),-0.024272379150100498,-0.06846331354908369,0.020412133220814123,87,92,0.7650574199487117

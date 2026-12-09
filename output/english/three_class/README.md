@@ -51,14 +51,37 @@ Seed 42 of each model against Logistic Regression (word TF-IDF): paired bootstra
 - **DeBERTa-v3** is clearly better than the baseline on both tests, and stays so after a Bonferroni correction for four comparisons (0.0009 < 0.0125).
 - **Twitter RoBERTa**, the model selected by validation, has a macro-F1 interval above zero, but its McNemar test is not significant, so the evidence is weaker.
 - **HateBERT and mDeBERTa** are not significantly better than the baseline.
-- **Caveat:** the word + char TF-IDF baseline scores 0.5854 on test but was not chosen by validation. Against it, the gaps would be smaller.
+- **Caveat:** the word + char TF-IDF baseline scores 0.5854 on test but was not chosen by validation. Against it the gaps are much smaller (next section).
+
+## Saved three-class baseline model
+
+`models/english/model_ENG_3class.joblib` is the three-class counterpart of the group's binary API model `models/english/model_ENG.joblib`, with the same pipeline (Logistic Regression on word + character TF-IDF), cleaning, split and procedure (C chosen on validation, refit on train + validation). Only the labels differ. It was chosen as the counterpart of the existing model, not by its test score. Script: `data/english/train_baseline_three_class.py`; details in `models/english/model_ENG_3class.json`.
+
+| | Validation | Test macro-F1 | Test accuracy | Binary-collapsed |
+|---|---:|---:|---:|---:|
+| `model_ENG_3class.joblib` (C = 0.1) | 0.5113 | **0.5854** | 0.6087 | 0.7241 |
+
+Recall by label: `no` 0.688, `yes_explicit` 0.584, `yes_implicit` 0.487. Loaded through `model_manager.HateSpeechModelManager` (type `sklearn_pipeline`, preprocessor `english`, labels `no` / `yes_explicit` / `yes_implicit`, `hate_class_ids` [1, 2]), it gives the same label on all 598 test comments.
+
+With three labels, `model_manager`'s `hate_score` is P(`yes_explicit`) + P(`yes_implicit`), while `prediction` is the single most likely label, so `hate_score` can be above 0.5 when the prediction is `no` (for example 0.38 `no`, 0.33 and 0.29 for the two hate labels). Use `prediction` for the label.
+
+**Transformers (seed 42) against this model:**
+
+| Model | Macro-F1 difference | 95% interval | McNemar p |
+|---|---:|---|---:|
+| Twitter RoBERTa | +0.013 | −0.034 to +0.059 | 0.94 |
+| DeBERTa-v3-base | +0.031 | −0.015 to +0.078 | 0.049 |
+| HateBERT | −0.009 | −0.055 to +0.036 | 0.77 |
+| mDeBERTa-v3-base | −0.024 | −0.069 to +0.020 | 0.77 |
+
+Against this stronger baseline, **no transformer is clearly better**: DeBERTa-v3's McNemar p is just under 0.05, but its bootstrap interval includes zero and it does not survive a correction for four comparisons. File: `baseline/significance_transformers_vs_model_ENG_3class.csv`.
 
 ## Which model is best?
 
 - **By validation, the pre-set selection rule:** Twitter RoBERTa, seed 42, at 0.5781. DeBERTa-v3 is close behind at 0.5708.
 - **Averaged over seeds:** Twitter RoBERTa has the best and most stable test score, 0.6083 ± 0.0091.
 - **Highest single test score:** DeBERTa-v3 seed 42 at 0.6167. Its seeds vary more (0.573–0.617).
-- **Summary:** Twitter RoBERTa and DeBERTa-v3 are about equally good on three classes. Both are about 0.06–0.07 above the three-class baseline chosen by validation.
+- **Summary:** Twitter RoBERTa and DeBERTa-v3 are about equally good on three classes. They are 0.06–0.07 above the three-class baseline chosen by validation (0.5433), but only 0.01–0.03, not clearly significant, above the word + char TF-IDF baseline (0.5854, `model_ENG_3class.joblib`).
 
 The three-class model weights were not downloaded from Kaggle (about 500 MB each), so no three-class model is stored in `models/`. The selected binary model in `models/english/deberta_v3_base_binary/` is unchanged.
 
@@ -111,6 +134,7 @@ Error types (counts out of 598):
 | `comparison/metrics/significance_vs_best_baseline.csv` | bootstrap intervals and McNemar tests |
 | `comparison/metrics/binary_view.csv` | three-class models collapsed to binary vs the binary runs |
 | `comparison/predictions/baseline3_*_test_predictions.tsv` | three-class baseline test predictions |
+| `baseline/` | the saved three-class baseline model's metrics, classification report, test predictions and significance tests |
 | `comparison/error_analysis/` | recall by label, error types, errors by stereotype, error overlap, comments for manual review |
 | `<model>/` | per model and seed: metrics, classification reports, confusion matrices, epoch logs, training curves, validation/test predictions (with per-label probabilities), misclassified comments, configs and environment |
 
