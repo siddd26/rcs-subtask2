@@ -9,13 +9,12 @@ The table reports each team's held-out **test macro-F1**. Add the model name and
 | Language | Code | Model name | Test macro-F1 |
 |---|---|---|---:|
 | English | EN | Logistic Regression (word + character TF-IDF) | 0.7320 |
-| English (Hugging Face, not in the API) | EN | DeBERTa-v3-base (microsoft/deberta-v3-base), selected by validation; see [English Hugging Face experiments](#english-hugging-face-experiments) | 0.7367 |
-| English (Hugging Face, three-class, not in the API) | EN | Twitter RoBERTa (cardiffnlp/twitter-roberta-base-hate-latest), selected by validation; see [three-class results](#three-class-official-labels) | 0.5979 (three-class) |
+| English (Hugging Face, three-class, not in the API) | EN | Twitter RoBERTa (cardiffnlp/twitter-roberta-base-hate-latest), selected by validation; see [English Hugging Face experiments](#english-hugging-face-experiments) | 0.5979 |
 | Dutch | NL | BERTje (GroNLP/bert-base-dutch-cased) | 0.5331* |
 | Italian | IT | To be added |  |
 | Farsi (Persian) | FA | To be added |  |
 
-The first two English scores are binary macro-F1 on the same 598-comment test split; the three-class English score is the official three-class macro-F1 on the same split. English's binary model maps `no` to **Not Hate Speech** and `yes_implicit` / `yes_explicit` to **Hate Speech**. For reproducible comparisons, record the test split and evaluation method alongside new scores; do not compare scores calculated with different metrics.
+The English TF-IDF score (the model the API uses) is binary macro-F1; the English Hugging Face score is the official three-class macro-F1 on the same 598-comment test split. The English TF-IDF model maps `no` to **Not Hate Speech** and `yes_implicit` / `yes_explicit` to **Hate Speech**. For reproducible comparisons, record the test split and evaluation method alongside new scores; do not compare scores calculated with different metrics.
 
 The Dutch score is the three-class macro-F1 from `notebooks/Dutch/results/bertje_subtask_B/bertje_test_metrics.json`. The Dutch comparison CSV reports a different value (0.5259); reconcile these results before treating scores across languages as directly comparable. Dutch class labels are `no`, `yes_explicit`, and `yes_implicit`, unlike the English model's binary labels.
 
@@ -114,22 +113,7 @@ Only load `.pkl` and `.joblib` files from trusted sources because deserializing 
 
 ## English Hugging Face experiments
 
-Manthan fine-tuned four Hugging Face models on English, using the **same binary labels and the same 598-comment test split** as the English baseline: Twitter RoBERTa (hate), DeBERTa-v3-base, HateBERT and mDeBERTa-v3-base, with three seeds each. Binary macro-F1:
-
-| Model | Validation (seed 42) | Test (seed 42) | Test, mean ± sd (3 seeds) |
-|---|---:|---:|---:|
-| **DeBERTa-v3-base (selected)** | **0.7466** | 0.7367 | 0.7611 ± 0.0231 |
-| HateBERT | 0.7383 | 0.7333 | 0.7413 ± 0.0069 |
-| Twitter RoBERTa | 0.7370 | 0.7688 | 0.7611 ± 0.0202 |
-| mDeBERTa-v3-base | 0.7011 | 0.7161 | 0.7160 ± 0.0008 |
-
-- **Selected model:** DeBERTa-v3-base seed 42, chosen by validation macro-F1, not test.
-- **Compared with the baseline (0.7320):** no transformer is significantly better on this test set.
-- **Binary only:** these models predict 2 labels, not the official 3, so their scores are not comparable with three-class Subtask B scores. The API still uses the TF-IDF baseline for English.
-
-### Three-class (official labels)
-
-The same four models, split, settings and seeds, trained on the official labels `no` / `yes_explicit` / `yes_implicit` and scored with the official three-class macro-F1 (the binary work above is unchanged):
+Manthan fine-tuned four Hugging Face models on English (Twitter RoBERTa (hate), DeBERTa-v3-base, HateBERT and mDeBERTa-v3-base, three seeds each) on the official labels `no` / `yes_explicit` / `yes_implicit`, scored with the official three-class macro-F1 on the same 598-comment test split as the English baseline:
 
 | Model | Validation (seed 42) | Test (seed 42) | Test, mean ± sd (3 seeds) |
 |---|---:|---:|---:|
@@ -142,12 +126,13 @@ The same four models, split, settings and seeds, trained on the official labels 
 - **Selected model:** Twitter RoBERTa seed 42, chosen by validation; DeBERTa-v3 is close and has the highest seed-42 test score.
 - **Compared with the three-class baseline:** DeBERTa-v3 is significantly better (+0.073, McNemar p = 0.0009); Twitter RoBERTa is +0.055 (bootstrap interval above zero, McNemar p = 0.18); HateBERT and mDeBERTa are not significantly better.
 - **Hardest label:** `yes_implicit` (recall 0.35 for the baseline, 0.37–0.55 for the transformers).
-- **Model weights** for the three-class runs are not stored in the repository. Full results and error analysis: [`output/english/three_class/README.md`](output/english/three_class/README.md).
-
+- **Model weights** for the three-class runs are not stored in the repository; the API still uses the TF-IDF baseline for English.
+- **Full results and error analysis:** [`output/english/three_class/README.md`](output/english/three_class/README.md).
+- **Earlier binary runs** (two labels: `no` vs hate) are kept, with their own report, in `output/english/`.
 
 | What | Where |
 |---|---|
-| Selected model: config, tokenizer, label mapping, README (loading verified; the 738 MB weight file is in the GitHub Release [`english-deberta-v3-v1`](https://github.com/siddd26/rcs-subtask2/releases/tag/english-deberta-v3-v1)) | `models/english/deberta_v3_base_binary/` |
+| Binary DeBERTa-v3 model from the earlier binary runs: config, tokenizer, label mapping, README (loading verified; the 738 MB weight file is in the GitHub Release [`english-deberta-v3-v1`](https://github.com/siddd26/rcs-subtask2/releases/tag/english-deberta-v3-v1)) | `models/english/deberta_v3_base_binary/` |
 | Notebooks, binary (one per model + comparison) | `notebooks/english_hf_0*.ipynb` |
 | Notebooks, three-class (one per model + comparison) | `notebooks/english_hf_3class_*.ipynb` |
 | Results, logs, predictions, comparison, error analysis, full report (binary) | `output/english/` |
