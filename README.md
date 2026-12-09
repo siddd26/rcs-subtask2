@@ -125,11 +125,13 @@ Manthan fine-tuned four Hugging Face models on English, using the **same binary 
 - **Selected model:** DeBERTa-v3-base seed 42, chosen by validation macro-F1, not test.
 - **Compared with the baseline (0.7320):** no transformer is significantly better on this test set.
 - **Binary only:** these models predict 2 labels, not the official 3, so their scores are not comparable with three-class Subtask B scores. The API still uses the TF-IDF baseline for English.
+- **Three-class (official labels): in progress.** The same four models, split, settings and seeds, trained on `no` / `yes_explicit` / `yes_implicit` and scored with the official three-class macro-F1, are set up in `notebooks/english_hf_3class_*.ipynb` (outputs: `output/english/three_class/`). No three-class results yet. The binary work above is unchanged.
 
 | What | Where |
 |---|---|
 | Selected model: config, tokenizer, label mapping, README (loading verified; the 738 MB weight file is in the GitHub Release [`english-deberta-v3-v1`](https://github.com/siddd26/rcs-subtask2/releases/tag/english-deberta-v3-v1)) | `models/english/deberta_v3_base_binary/` |
-| Notebooks (one per model + comparison) | `notebooks/english_hf_*.ipynb` |
+| Notebooks, binary (one per model + comparison) | `notebooks/english_hf_0*.ipynb` |
+| Notebooks, three-class (one per model + comparison) | `notebooks/english_hf_3class_*.ipynb` |
 | Results, logs, predictions, comparison, error analysis, full report | `output/english/` |
 | Quick guide for group members | [`README_COLLABORATORS.md`](README_COLLABORATORS.md) |
 
@@ -139,12 +141,14 @@ Manthan fine-tuned four Hugging Face models on English, using the **same binary 
 StereoQueerEval_training/   Supplied language datasets
 data/english/               English Subtask 2 dataset extract and fixed split (used by the HF notebooks)
 notebooks/ENG/              English EDA, preprocessing, and modeling notebooks
-notebooks/english_hf_*      English Hugging Face notebooks (one per model + comparison)
+notebooks/english_hf_0*     English Hugging Face notebooks, binary (one per model + comparison)
+notebooks/english_hf_3class_*  English Hugging Face notebooks, three-class official labels
 notebooks/Dutch/            Dutch Task B analysis, preprocessing and experiments
 models/english/             English model_ENG.joblib and model_ENG.pkl artifacts
 models/english/deberta_v3_base_binary/  Selected English HF model (config, tokenizer, labels; weights in GitHub Release english-deberta-v3-v1)
 models/dutch/bertje_subtask_B_best/  Dutch BERTje checkpoint and tokenizer
-output/english/             English HF results, logs, predictions and report
+output/english/             English HF results, logs, predictions and report (binary)
+output/english/three_class/ English HF three-class results (pending)
 model_manager.py            Language detection and model routing
 app.py                      FastAPI prediction endpoint
 tests/                      Model-manager and API tests
