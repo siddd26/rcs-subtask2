@@ -15,5 +15,14 @@ All losses were finite, so no model needed the fp32 fallback. Each model was rel
 
 - **No test score.** No labelled data was held out. The training-set macro-F1 only shows the model learned the data; it is not an estimate of performance. Expected performance is the three-class experiment results in [`../README.md`](../README.md) (for example Twitter RoBERTa 0.6083 ± 0.0091, DeBERTa-v3 0.5985 ± 0.0226 over 3 seeds).
 - **Where the weights are:** not in Git (2.7 GB). They are the saved output of the private Kaggle notebook `en-3c-06-final-full-data`, Version 1 (account manthanagarwal): `<model>_3class_full.zip` with `model.safetensors`, tokenizer files, `config.json`, `label_mapping.json`, `preprocessing_config.json` and `training_summary.json`.
-- **Tokenizer warning:** when reloading the saved DeBERTa-v3 and mDeBERTa-v3 tokenizers, `transformers` 4.57.6 printed a warning about a "regex pattern" (`fix_mistral_regex`). It has not yet been checked whether the saved tokenizers tokenize identically to the originals; check this before using those two models.
+- **Download check (2026-12-09).** All four zips were downloaded from Kaggle (sizes match the run) and reloaded on CPU (fp32, `transformers` 4.57.6, `torch` 2.8.0):
+
+| Model | Saved tokenizer = original on all 2,989 comments | Training-set macro-F1, CPU (Kaggle GPU) |
+|---|---|---:|
+| Twitter RoBERTa | yes | 0.9066 (0.9075) |
+| DeBERTa-v3-base | yes | 0.9511 (0.9511) |
+| HateBERT | yes | 0.9153 (0.9153) |
+| mDeBERTa-v3-base | yes | 0.9015 (0.9015) |
+
+  Labels load as 0 = `no`, 1 = `yes_explicit`, 2 = `yes_implicit` for all four. The `fix_mistral_regex` warning `transformers` printed when reloading the DeBERTa-v3 and mDeBERTa-v3 tokenizers is therefore harmless here. The small Twitter RoBERTa difference comes from GPU vs CPU rounding on a few borderline comments.
 - Summary table: `final_training_summary.csv`.
