@@ -1,0 +1,5 @@
+model_key,hf_id,trained_on_comments,seed,epochs,precision,final_train_loss,train_seconds,training_set_macro_f1_not_a_test_score,zip,zip_mb
+twitter_roberta,cardiffnlp/twitter-roberta-base-hate-latest,2989,42,4,fp16,0.3713,97.4,0.9075,twitter_roberta_3class_full.zip,480.1
+deberta_v3,microsoft/deberta-v3-base,2989,42,5,fp16,0.2545,208.4,0.9511,deberta_v3_3class_full.zip,714.2
+hatebert,GroNLP/hateBERT,2989,42,4,fp16,0.3580,93.4,0.9153,hatebert_3class_full.zip,418.6
+mdeberta_v3,microsoft/mdeberta-v3-base,2989,42,5,fp16,0.3713,254.5,0.9015,mdeberta_v3_3class_full.zip,1083.3

@@ -134,6 +134,7 @@ Error types (counts out of 598):
 | `comparison/metrics/significance_vs_best_baseline.csv` | bootstrap intervals and McNemar tests |
 | `comparison/metrics/binary_view.csv` | three-class models collapsed to binary vs the binary runs |
 | `comparison/predictions/baseline3_*_test_predictions.tsv` | three-class baseline test predictions |
+| `final_full_data/` | the four models retrained on all 2,989 labelled comments for the official test set (training summary; weights on Kaggle) |
 | `baseline/` | the saved three-class baseline model's metrics, classification report, test predictions and significance tests |
 | `comparison/error_analysis/` | recall by label, error types, errors by stereotype, error overlap, comments for manual review |
 | `<model>/` | per model and seed: metrics, classification reports, confusion matrices, epoch logs, training curves, validation/test predictions (with per-label probabilities), misclassified comments, configs and environment |
