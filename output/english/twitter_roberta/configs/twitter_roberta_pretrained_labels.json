@@ -1,8 +1,0 @@
-{
-  "hf_id": "cardiffnlp/twitter-roberta-base-hate-latest",
-  "id2label": {
-    "0": "NOT-HATE",
-    "1": "HATE"
-  },
-  "reuse_pretrained_head": true
-}

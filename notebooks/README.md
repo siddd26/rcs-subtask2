@@ -6,7 +6,7 @@ Place language-specific notebooks and their supporting experiment files here:
 - `ENG/01_TaskB_EDA.ipynb` — English data checks and exploratory analysis.
 - `ENG/02_TaskB_Preprocessing.ipynb` — English cleaning, label mapping, and fixed train/validation/test splits.
 - `ENG/03_TaskB_Baseline_Modeling.ipynb` — English model selection, test evaluation, comparisons, and export of `model_ENG.joblib` / `model_ENG.pkl` to `models/english/`. Run preprocessing first.
-- `english_hf_01_twitter_roberta.ipynb` … `english_hf_04_mdeberta_v3.ipynb` — English Hugging Face fine-tuning, one notebook per model (GPU; Colab or Kaggle). Each writes to `../output/english/<model>/`.
+- `english_hf_01_twitter_roberta.ipynb` … `english_hf_04_mdeberta_v3.ipynb` — English Hugging Face fine-tuning, one notebook per model (GPU; Colab or Kaggle). Each writes to `../output/english/<model>/` (binary result files removed from the repository on 2026-12-09; in Git history).
 - `english_hf_05_comparison_error_analysis.ipynb` — compares the four models with the English baselines and writes `../output/english/comparison/` (CPU).
 - `english_hf_build_notebooks.py` — generates the five `english_hf_*` notebooks; edit it rather than the notebooks.
 - `Dutch/01_TaskB_EDA.ipynb` — Dutch Task B exploratory analysis.

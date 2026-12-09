@@ -1,6 +1,6 @@
 # English DeBERTa-v3-base hate-speech model (binary)
 
-The selected English Hugging Face model from Manthan's experiments (see `output/english/EXPERIMENT_REPORT.md`).
+The selected English Hugging Face model from Manthan's experiments (report `output/english/EXPERIMENT_REPORT.md` (the binary result files were removed from the repository on 2026-12-09; they remain in Git history before that date)).
 
 | | |
 |---|---|

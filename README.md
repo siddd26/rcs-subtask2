@@ -1,6 +1,6 @@
 # Multilingual Hate-Speech Detection
 
-This project develops and integrates language-specific models for hate-speech detection on the StereoQueerEval data, as part of SemEval 2027 Task 8, Subtask 2. A FastAPI endpoint routes each comment to its language model. English (three-class TF-IDF Logistic Regression) and Dutch (BERTje) are integrated into the API; both return the official labels `no`, `yes_explicit` and `yes_implicit`. English also has fine-tuned Hugging Face models (results in `output/english/`). Italian and Farsi models are still pending.
+This project develops and integrates language-specific models for hate-speech detection on the StereoQueerEval data, as part of SemEval 2027 Task 8, Subtask 2. A FastAPI endpoint routes each comment to its language model. English (three-class TF-IDF Logistic Regression) and Dutch (BERTje) are integrated into the API; both return the official labels `no`, `yes_explicit` and `yes_implicit`. English also has fine-tuned Hugging Face models (results in `output/english/three_class/`). Italian and Farsi models are still pending.
 
 ## Languages and evaluation
 
@@ -131,14 +131,13 @@ Manthan fine-tuned four Hugging Face models on English (Twitter RoBERTa (hate), 
 - **Three-class baseline model:** `models/english/model_ENG_3class.joblib` is the three-class counterpart of the earlier binary API model `model_ENG.joblib` (same pipeline, cleaning and procedure, three labels; script `data/english/train_baseline_three_class.py`). It is the English model in `MODEL_REGISTRY`, with `labels` {0: `no`, 1: `yes_explicit`, 2: `yes_implicit`} and `hate_class_ids` [1, 2].
 - **Model weights** for the three-class Hugging Face runs are not stored in the repository; the API uses the three-class TF-IDF baseline for English.
 - **Full results and error analysis:** [`output/english/three_class/README.md`](output/english/three_class/README.md).
-- **Earlier binary runs** (two labels: `no` vs hate) are kept, with their own report, in `output/english/`.
+- **Earlier binary runs** (two labels: `no` vs hate): their notebooks and the binary DeBERTa model are kept; their result files were removed on 2026-12-09 and remain in Git history.
 
 | What | Where |
 |---|---|
 | Binary DeBERTa-v3 model from the earlier binary runs: config, tokenizer, label mapping, README (loading verified; the 738 MB weight file is in the GitHub Release [`english-deberta-v3-v1`](https://github.com/siddd26/rcs-subtask2/releases/tag/english-deberta-v3-v1)) | `models/english/deberta_v3_base_binary/` |
 | Notebooks, binary (one per model + comparison) | `notebooks/english_hf_0*.ipynb` |
 | Notebooks, three-class (one per model + comparison) | `notebooks/english_hf_3class_*.ipynb` |
-| Results, logs, predictions, comparison, error analysis, full report (binary) | `output/english/` |
 | Three-class results, comparison, error analysis and report | `output/english/three_class/` |
 | Quick guide for group members | [`README_COLLABORATORS.md`](README_COLLABORATORS.md) |
 
@@ -154,7 +153,7 @@ notebooks/Dutch/            Dutch Task B analysis, preprocessing and experiments
 models/english/             English model_ENG.joblib and model_ENG.pkl artifacts (binary), model_ENG_3class.joblib (three-class)
 models/english/deberta_v3_base_binary/  Selected English HF model (config, tokenizer, labels; weights in GitHub Release english-deberta-v3-v1)
 models/dutch/bertje_subtask_B_best/  Dutch BERTje checkpoint and tokenizer
-output/english/             English HF results, logs, predictions and report (binary)
+output/english/metrics, predictions/  Re-check of the group's binary English baselines (verify_baseline_split.py)
 output/english/three_class/ English HF three-class results, comparison and report
 model_manager.py            Language detection and model routing
 app.py                      FastAPI prediction endpoint

@@ -3,7 +3,7 @@
 Results of Manthan's English transformer experiments on the **three official labels** of StereoQueerEval Subtask B:
 `no` = 0, `yes_explicit` = 1, `yes_implicit` = 2 (the organisers' scorer order and the Dutch BERTje order).
 Main metric: the official three-class macro-F1, `f1_score(..., labels=[0, 1, 2], average="macro", zero_division=0)`.
-Every run also reports a binary-collapsed macro-F1 (`no` vs `yes_*`) for comparison with the binary experiments in `output/english/`.
+Every run also reports a binary-collapsed macro-F1 (`no` vs `yes_*`) for comparison with the earlier binary experiments (the binary result files were removed from the repository on 2026-12-09; they remain in Git history before that date).
 
 The binary experiments, their results and the binary model are unchanged.
 
