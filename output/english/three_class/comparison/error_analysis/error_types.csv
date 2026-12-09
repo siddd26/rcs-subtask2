@@ -1,0 +1,5 @@
+,baseline3_logreg_word,twitter_roberta,deberta_v3,hatebert,mdeberta_v3
+correct,346,366,392,359,359
+explicit_implicit_confusion,68,87,67,66,71
+false_negative,100,52,81,84,97
+false_positive,84,93,58,89,71

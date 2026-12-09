@@ -255,7 +255,7 @@ Each model folder also has its own `error_analysis/<run>_test_misclassified.tsv`
 
 ## 9. Limitations
 
-- **Not the official task.** Binary macro-F1 merges implicit and explicit hate. These scores cannot be compared with official Subtask B (three-class) results, including the Dutch BERTje score of 0.5331. A three-class run would need only the label mapping changed; the original labels are kept in `english_subtask2.tsv`.
+- **Not the official task.** Binary macro-F1 merges implicit and explicit hate. These scores cannot be compared with official Subtask B (three-class) results, including the Dutch BERTje score of 0.5331. A three-class run would need only the label mapping changed; the original labels are kept in `english_subtask2.tsv`. *(Added 2026-12-09: three-class runs are now in [`three_class/README.md`](three_class/README.md).)*
 - **Small test set.** 598 comments. One seed and one split give a noisy estimate, so the notebook reports three seeds and bootstrap intervals.
 - **Unequal training data use.** Baselines are refit on train + validation (2,391 comments); the transformers train on train only (1,793) and use validation to choose the epoch. This favours the baselines slightly.
 - **Different preprocessing.** Baselines use lowercased text without punctuation; the transformers use raw text, since cased models and punctuation can carry signal. This is a deliberate model-specific choice.

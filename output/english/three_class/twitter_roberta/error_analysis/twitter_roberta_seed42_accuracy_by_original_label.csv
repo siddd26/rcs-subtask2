@@ -1,0 +1,4 @@
+hate_speech,share_correct,n
+no,0.6702127659574468,282
+yes_explicit,0.5662650602409639,166
+yes_implicit,0.5533333333333333,150

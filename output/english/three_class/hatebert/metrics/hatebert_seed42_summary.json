@@ -1,0 +1,201 @@
+{
+  "run": "hatebert_seed42",
+  "model_key": "hatebert",
+  "model": "HateBERT",
+  "hf_id": "GroNLP/hateBERT",
+  "seed": 42,
+  "primary_seed": true,
+  "status": "completed",
+  "label_setup": "three-class (official): no(0), yes_explicit(1), yes_implicit(2)",
+  "reuse_pretrained_head": false,
+  "text_column": "yt_comment",
+  "preprocessing": "none (raw yt_comment); model tokenizer only",
+  "data": {
+    "file": "data/english/english_subtask2.tsv",
+    "rows": 2989,
+    "train": 1793,
+    "validation": 598,
+    "test": 598,
+    "split": "baseline split: stratified (binary) 60/20/20, random_state=42"
+  },
+  "hyperparameters": {
+    "max_length": 256,
+    "learning_rate": 2e-05,
+    "train_batch_size": 16,
+    "eval_batch_size": 16,
+    "num_epochs": 5,
+    "weight_decay": 0.01,
+    "main_metric": "macro_f1",
+    "warmup_ratio": 0.1,
+    "lr_scheduler": "linear",
+    "early_stopping_patience": 2,
+    "base_config": "notebooks/Dutch/results/bertje_subtask_B/experiment_config.json",
+    "deviations_from_base": {
+      "max_length": "training comments within 128 tokens: 95.3% (RoBERTa) / 95.6% (DeBERTa); within 256: 99.3% / 99.4% (measured 2026-12-07; each notebook re-checks its tokenizer)",
+      "num_epochs": "upper limit; early stopping on validation macro-F1 picks the epoch",
+      "early_stopping_patience": "stop after 2 epochs without validation macro-F1 improvement",
+      "warmup_ratio": "linear warm-up for the first 10% of steps"
+    }
+  },
+  "class_weights": false,
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6",
+    "scikit_learn": "1.6.1",
+    "pandas": "2.3.3",
+    "gpu": "Tesla T4",
+    "gpu_memory_gb": 14.6,
+    "gpu_capability": [
+      7,
+      5
+    ],
+    "gpus_visible": 1,
+    "cuda": "13.0",
+    "mixed_precision": "fp16",
+    "colab": false,
+    "kaggle": true,
+    "smoke_test": false
+  },
+  "resumed_from_checkpoint": false,
+  "warnings": [
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "hf_xet.download_files() is deprecated. Use XetSession().new_file_download_group().start_download_file() instead.",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "Unclosed socket <zmq.Socket(zmq.PUSH) at 0x7e32e3488050>",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "Unclosed socket <zmq.Socket(zmq.PUSH) at 0x7e32e3488a60>",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "Unclosed socket <zmq.Socket(zmq.PUSH) at 0x7e32e3488910>",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "Unclosed socket <zmq.Socket(zmq.PUSH) at 0x7e32e3488360>",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "This process (pid=23) is multi-threaded, use of fork() may lead to deadlocks in the child.",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC)."
+  ],
+  "precision_used": "fp16",
+  "training_seconds_this_session": 87.5,
+  "epochs_trained": 5,
+  "best_epoch": 4,
+  "best_validation_macro_f1": 0.5649977476582201,
+  "best_checkpoint": "/kaggle/working/checkpoints/hatebert_seed42/checkpoint-452",
+  "stopped_early": false,
+  "validation_metrics": {
+    "accuracy": 0.5953177257525084,
+    "macro_precision": 0.564314972659706,
+    "macro_recall": 0.5658895258119585,
+    "macro_f1": 0.5649977476582201,
+    "per_class": {
+      "no": {
+        "precision": 0.717948717948718,
+        "recall": 0.697508896797153,
+        "f1": 0.7075812274368231,
+        "support": 281
+      },
+      "yes_explicit": {
+        "precision": 0.5697674418604651,
+        "recall": 0.5868263473053892,
+        "f1": 0.5781710914454278,
+        "support": 167
+      },
+      "yes_implicit": {
+        "precision": 0.40522875816993464,
+        "recall": 0.41333333333333333,
+        "f1": 0.40924092409240925,
+        "support": 150
+      }
+    },
+    "confusion_matrix_rows_true_cols_pred": [
+      [
+        196,
+        32,
+        53
+      ],
+      [
+        31,
+        98,
+        38
+      ],
+      [
+        46,
+        42,
+        62
+      ]
+    ],
+    "binary_collapsed_macro_f1": 0.7276223894193461
+  },
+  "test_metrics": {
+    "accuracy": 0.6003344481605352,
+    "macro_precision": 0.5775799071782542,
+    "macro_recall": 0.5762448375060526,
+    "macro_f1": 0.5765831842576029,
+    "per_class": {
+      "no": {
+        "precision": 0.6967509025270758,
+        "recall": 0.6843971631205674,
+        "f1": 0.6905187835420393,
+        "support": 282
+      },
+      "yes_explicit": {
+        "precision": 0.610062893081761,
+        "recall": 0.5843373493975904,
+        "f1": 0.5969230769230769,
+        "support": 166
+      },
+      "yes_implicit": {
+        "precision": 0.42592592592592593,
+        "recall": 0.46,
+        "f1": 0.4423076923076923,
+        "support": 150
+      }
+    },
+    "confusion_matrix_rows_true_cols_pred": [
+      [
+        193,
+        31,
+        58
+      ],
+      [
+        34,
+        97,
+        35
+      ],
+      [
+        50,
+        31,
+        69
+      ]
+    ],
+    "binary_collapsed_macro_f1": 0.7094666131210982
+  },
+  "saved_model_dir": "/kaggle/working/checkpoints/hatebert_seed42/best_model",
+  "model_manager_check": {
+    "comments_checked": 50,
+    "same_label": 50,
+    "max_abs_difference_hate_score": 0.00101,
+    "note": "notebook predictions may use fp16/bf16; model_manager runs fp32"
+  }
+}

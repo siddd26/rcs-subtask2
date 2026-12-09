@@ -22,4 +22,6 @@ All scores use the same 598 test comments as the English baselines (stratified 6
 
 Selected model: **DeBERTa-v3-base, seed 42**, chosen by validation macro-F1: validation 0.7466, test 0.7367. Its files are `deberta_v3/*/deberta_v3_seed42_*`. Model card and loading instructions: `models/english/deberta_v3_base_binary/README.md`.
 
+Three-class runs (the official `no` / `yes_explicit` / `yes_implicit` labels) are in [`three_class/`](three_class/README.md); they do not change anything in this folder.
+
 Paths inside some recorded configs (e.g. `saved_model_dir`) are the original Kaggle paths at training time and were left as recorded.

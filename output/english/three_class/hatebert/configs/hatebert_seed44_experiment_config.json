@@ -1,0 +1,26 @@
+{
+  "model_name": "GroNLP/hateBERT",
+  "task": "Subtask B - Hate Speech Detection (three-class, official labels)",
+  "language": "English",
+  "num_labels": 3,
+  "label_mapping": {
+    "no": 0,
+    "yes_explicit": 1,
+    "yes_implicit": 2
+  },
+  "max_length": 256,
+  "epochs": 5,
+  "train_batch_size": 16,
+  "eval_batch_size": 16,
+  "learning_rate": 2e-05,
+  "weight_decay": 0.01,
+  "random_seed": 44,
+  "fp16": true,
+  "bf16": false,
+  "main_metric": "macro_f1",
+  "warmup_ratio": 0.1,
+  "early_stopping_patience": 2,
+  "train_samples": 1793,
+  "validation_samples": 598,
+  "test_samples": 598
+}

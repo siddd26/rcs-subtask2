@@ -1,0 +1,161 @@
+{
+  "run": "mdeberta_v3_seed44",
+  "model_key": "mdeberta_v3",
+  "model": "mDeBERTa-v3-base",
+  "hf_id": "microsoft/mdeberta-v3-base",
+  "seed": 44,
+  "primary_seed": false,
+  "status": "completed",
+  "label_setup": "three-class (official): no(0), yes_explicit(1), yes_implicit(2)",
+  "reuse_pretrained_head": false,
+  "text_column": "yt_comment",
+  "preprocessing": "none (raw yt_comment); model tokenizer only",
+  "data": {
+    "file": "data/english/english_subtask2.tsv",
+    "rows": 2989,
+    "train": 1793,
+    "validation": 598,
+    "test": 598,
+    "split": "baseline split: stratified (binary) 60/20/20, random_state=42"
+  },
+  "hyperparameters": {
+    "max_length": 256,
+    "learning_rate": 2e-05,
+    "train_batch_size": 16,
+    "eval_batch_size": 16,
+    "num_epochs": 5,
+    "weight_decay": 0.01,
+    "main_metric": "macro_f1",
+    "warmup_ratio": 0.1,
+    "lr_scheduler": "linear",
+    "early_stopping_patience": 2,
+    "base_config": "notebooks/Dutch/results/bertje_subtask_B/experiment_config.json",
+    "deviations_from_base": {
+      "max_length": "training comments within 128 tokens: 95.3% (RoBERTa) / 95.6% (DeBERTa); within 256: 99.3% / 99.4% (measured 2026-12-07; each notebook re-checks its tokenizer)",
+      "num_epochs": "upper limit; early stopping on validation macro-F1 picks the epoch",
+      "early_stopping_patience": "stop after 2 epochs without validation macro-F1 improvement",
+      "warmup_ratio": "linear warm-up for the first 10% of steps"
+    }
+  },
+  "class_weights": false,
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6",
+    "scikit_learn": "1.6.1",
+    "pandas": "2.3.3",
+    "gpu": "Tesla T4",
+    "gpu_memory_gb": 14.6,
+    "gpu_capability": [
+      7,
+      5
+    ],
+    "gpus_visible": 1,
+    "cuda": "13.0",
+    "mixed_precision": "fp16",
+    "colab": false,
+    "kaggle": true,
+    "smoke_test": false
+  },
+  "resumed_from_checkpoint": false,
+  "warnings": [
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).",
+    "This process (pid=50) is multi-threaded, use of fork() may lead to deadlocks in the child.",
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC)."
+  ],
+  "precision_used": "fp16",
+  "training_seconds_this_session": 191.3,
+  "epochs_trained": 5,
+  "best_epoch": 5,
+  "best_validation_macro_f1": 0.5253919653738998,
+  "best_checkpoint": "/kaggle/working/checkpoints/mdeberta_v3_seed44/checkpoint-565",
+  "stopped_early": false,
+  "validation_metrics": {
+    "accuracy": 0.5769230769230769,
+    "macro_precision": 0.5358488027979553,
+    "macro_recall": 0.5238924286658001,
+    "macro_f1": 0.5253919653738998,
+    "per_class": {
+      "no": {
+        "precision": 0.6428571428571429,
+        "recall": 0.7686832740213523,
+        "f1": 0.700162074554295,
+        "support": 281
+      },
+      "yes_explicit": {
+        "precision": 0.5833333333333334,
+        "recall": 0.5029940119760479,
+        "f1": 0.5401929260450161,
+        "support": 167
+      },
+      "yes_implicit": {
+        "precision": 0.3813559322033898,
+        "recall": 0.3,
+        "f1": 0.3358208955223881,
+        "support": 150
+      }
+    },
+    "confusion_matrix_rows_true_cols_pred": [
+      [
+        216,
+        25,
+        40
+      ],
+      [
+        50,
+        84,
+        33
+      ],
+      [
+        70,
+        35,
+        45
+      ]
+    ],
+    "binary_collapsed_macro_f1": 0.6903228334774929
+  },
+  "test_metrics": {
+    "accuracy": 0.5886287625418061,
+    "macro_precision": 0.5446089469858569,
+    "macro_recall": 0.5316562704719587,
+    "macro_f1": 0.5327767695499778,
+    "per_class": {
+      "no": {
+        "precision": 0.656891495601173,
+        "recall": 0.7943262411347518,
+        "f1": 0.7191011235955056,
+        "support": 282
+      },
+      "yes_explicit": {
+        "precision": 0.5734265734265734,
+        "recall": 0.4939759036144578,
+        "f1": 0.5307443365695793,
+        "support": 166
+      },
+      "yes_implicit": {
+        "precision": 0.40350877192982454,
+        "recall": 0.30666666666666664,
+        "f1": 0.3484848484848485,
+        "support": 150
+      }
+    },
+    "confusion_matrix_rows_true_cols_pred": [
+      [
+        224,
+        29,
+        29
+      ],
+      [
+        45,
+        82,
+        39
+      ],
+      [
+        72,
+        32,
+        46
+      ]
+    ],
+    "binary_collapsed_macro_f1": 0.7068455007157284
+  }
+}

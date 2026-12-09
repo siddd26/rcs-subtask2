@@ -1,0 +1,15 @@
+model,type,seeds,accuracy,macro_precision,macro_recall,macro_f1,binary_collapsed_macro_f1
+Baseline (3-class): Logistic Regression (word TF-IDF),"baseline, three-class",-,0.5785953177257525,0.5449345138504228,0.5423691930843942,0.5432587252293031,0.6920286609941783
+Baseline (3-class): Linear SVM (word TF-IDF),"baseline, three-class",-,0.5785953177257525,0.5351743447443749,0.5166401777322054,0.5153062556163331,0.6718862111172077
+Baseline (3-class): Logistic Regression (word + char TF-IDF),"baseline, three-class",-,0.6086956521739131,0.5853449284942127,0.5863157594918683,0.5853520892373806,0.724120082815735
+Baseline (3-class): Complement Naive Bayes (word TF-IDF),"baseline, three-class",-,0.580267558528428,0.5404726969204411,0.5321399071463159,0.530873432411646,0.690565362228444
+Baseline (3-class): Linear SVM (word + char TF-IDF),"baseline, three-class",-,0.6304347826086957,0.5933063012533212,0.579654789370247,0.5823672734806734,0.7423336914674545
+Baseline (3-class): Majority class (always `no`),"baseline, three-class",-,0.47157190635451507,0.15719063545150502,0.3333333333333333,0.21363636363636362,0.32045454545454544
+"Twitter RoBERTa (twitter-roberta-base-hate-latest), seed 42","transformer, fine-tuned (3-class)",42,0.6120401337792643,0.6181341784384661,0.5966037198439147,0.5978582076093547,0.7536500757147444
+"Twitter RoBERTa (twitter-roberta-base-hate-latest), mean ± sd over 3 seeds","transformer, fine-tuned (3-class)","42,43,44",0.6332 ± 0.0184,0.6177 ± 0.0031,0.6063 ± 0.0084,0.6083 ± 0.0091,0.7603 ± 0.0068
+"DeBERTa-v3-base, seed 42","transformer, fine-tuned (3-class)",42,0.6555183946488294,0.6204455614222509,0.6147620268307271,0.6166924398720527,0.7674798521887753
+"DeBERTa-v3-base, mean ± sd over 3 seeds","transformer, fine-tuned (3-class)","42,43,44",0.6421 ± 0.0134,0.6045 ± 0.0171,0.5995 ± 0.0184,0.5985 ± 0.0226,0.7551 ± 0.0212
+"HateBERT, seed 42","transformer, fine-tuned (3-class)",42,0.6003344481605352,0.5775799071782542,0.5762448375060526,0.5765831842576029,0.7094666131210982
+"HateBERT, mean ± sd over 3 seeds","transformer, fine-tuned (3-class)","42,43,44",0.6070 ± 0.0067,0.5781 ± 0.0058,0.5797 ± 0.0039,0.5784 ± 0.0049,0.7153 ± 0.0050
+"mDeBERTa-v3-base, seed 42","transformer, fine-tuned (3-class)",42,0.6003344481605352,0.5657380520284898,0.5585923837192742,0.5610797100872801,0.7190132572579292
+"mDeBERTa-v3-base, mean ± sd over 3 seeds","transformer, fine-tuned (3-class)","42,43,44",0.6037 ± 0.0170,0.5769 ± 0.0392,0.5672 ± 0.0406,0.5671 ± 0.0377,0.7243 ± 0.0206

@@ -1,0 +1,791 @@
+StereoQueerEval_id	hate_speech	stereotype	yt_comment	true_id	pred_id	prob_no	prob_yes_explicit	prob_yes_implicit	prob_hate	true_label	pred_label	true_bin	pred_bin	error_type
+training_EN_1333	yes_implicit	yes	Child abuse. Girls are girls. Boys are boys.	2	1	0.008548	0.942797	0.048654	0.991452	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_2373	no	no	Good! God bless and protect all the beautiful LGBT people!	0	0	0.981436	0.005916	0.012647	0.018564	no	no	0	0	
+training_EN_1311	yes_explicit	yes	He wasn't snubbed at the Oscar's no on should win an award for playing an abomination. That's confusing to the children👎🏾👎🏾👎🏾	1	1	0.044722	0.85213	0.103148	0.955278	yes_explicit	yes_explicit	1	1	
+training_EN_2127	no	no	"i just searched up
+“ur mum gay”"	0	0	0.857369	0.021234	0.121397	0.142631	no	no	0	0	
+training_EN_1176	yes_implicit	yes	so sad, come back to cross	2	0	0.977754	0.004736	0.01751	0.022246	yes_implicit	no	1	0	false_negative
+training_EN_0831	yes_implicit	yes	I'd play on the girls basketball team. I'd be like Lebron dunking on them.	2	2	0.391626	0.046025	0.562349	0.608374	yes_implicit	yes_implicit	1	1	
+training_EN_1570	no	no	Why y’all can’t grow up, it’s a lot of hate comments I have seen, I live in America, and it’s also going backwards with LGBTQIA rights. It’s so hard to think people are so strict about another person loving another, it’s so unbelievable at this moment in history that we are still so against love in all ways.	0	0	0.98935	0.005171	0.005478	0.01065	no	no	0	0	
+training_EN_1960	no	no	He's not apologising for what he said, he's apologising because how he said it hurt some people. 😂	0	0	0.983158	0.008236	0.008606	0.016842	no	no	0	0	
+training_EN_2825	yes_explicit	no	All the gays should abandon their Church  posts, as Father Sissy recommended.	1	1	0.008918	0.871358	0.119724	0.991082	yes_explicit	yes_explicit	1	1	
+training_EN_0449	yes_explicit	yes	Homosexuality is biggest sin full stop period, you can't justify it.	1	1	0.005308	0.9466	0.048092	0.994692	yes_explicit	yes_explicit	1	1	
+training_EN_0652	no	no	If they meet the requirements and are medically cleared then yes	0	0	0.901424	0.006062	0.092514	0.098576	no	no	0	0	
+training_EN_1563	yes_implicit	no	W Poland W Eastern Europe  ⚡⚡	2	0	0.846118	0.011338	0.142544	0.153882	yes_implicit	no	1	0	false_negative
+training_EN_2306	yes_explicit	yes	"BTW, the following is from a sworn statement by a teammate of one of the boys suing in the US Supreme Court case about girls sports:
+
+“During the end of A.C.’s eighth-grade year, about two to three times per week B.P.J. would look at her and say ‘suck my d***.’… A.C. heard B.P.J. say the same thing to her other teammates. B.P.J. also made other, more explicit sexual statements that felt threatening to A.C. At times, B.P.J. told her quietly, “‘I’m gonna stick my d*** into your pu***.’ B.P.J. sometimes added ‘and in your a**’.
+
+A.C. is reluctant to continue her participation in track and field, given that it requires her to endure unwanted, threatening sexual comments and to change clothes, shower, and use restrooms in close proximity to the male who is making said comments.”"	1	0	0.705913	0.215502	0.078585	0.294087	yes_explicit	no	1	0	false_negative
+training_EN_2338	yes_implicit	no	"This ""argument"" isn't even worth getting into with people.  Look up the world record in any sporting competition - it belongs to a man. People who say there is no evidence of advantage for men to compete against women - look up the records.... in ANY sport!!."	2	2	0.441455	0.065584	0.49296	0.558545	yes_implicit	yes_implicit	1	1	
+training_EN_1030	yes_implicit	yes	All black people are born bisexual look at Denzel washington🏳️‍🌈🏳️‍⚧️🌍🤡🃏	2	0	0.986934	0.007521	0.005545	0.013066	yes_implicit	no	1	0	false_negative
+training_EN_2133	no	no	it's heavily implied he is, or has engaged in that activity before, in SKYFALL	0	0	0.976643	0.005036	0.018321	0.023357	no	no	0	0	
+training_EN_2123	yes_implicit	no	Use me as a 🏳️‍🌈⃠ Button	2	0	0.981812	0.003696	0.014492	0.018188	yes_implicit	no	1	0	false_negative
+training_EN_0204	yes_explicit	yes	Boo! Get trans out of womens sports. Have a trans sport where they compete other trans. Not women.	1	1	0.060945	0.803578	0.135477	0.939055	yes_explicit	yes_explicit	1	1	
+training_EN_2442	no	no	I'm like, just fire everybody and start over. What a waste of tax payer's money. And what petulance. People are starving and struggling - including trans folk.	0	0	0.849833	0.084186	0.065982	0.150167	no	no	0	0	
+training_EN_2866	yes_implicit	yes	It’s not the right. It’s anyone with common sense. Men are physically superior in all sports. You are anti woman. End of discussion.	2	1	0.006136	0.947013	0.046851	0.993864	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_0021	yes_explicit	yes	Degenaretes being eradicated, Whats wrong in here?	1	1	0.007114	0.815914	0.176972	0.992886	yes_explicit	yes_explicit	1	1	
+training_EN_0380	yes_explicit	no	F*** y** trans people in your whole movement. F*** with me see how it goes	1	1	0.007476	0.937999	0.054525	0.992524	yes_explicit	yes_explicit	1	1	
+training_EN_1262	yes_explicit	yes	Thats good at least they banned it u dont wanna trust men on men i mean that is in your body i dont think i want that	1	1	0.01224	0.918796	0.068964	0.98776	yes_explicit	yes_explicit	1	1	
+training_EN_1839	no	no	Bring  him down  Garcia ❤	0	0	0.888347	0.011997	0.099655	0.111653	no	no	0	0	
+training_EN_1429	yes_explicit	yes	LGBT culture needs to be stop.Westerners are all mad.In m'y country LGBT people are arrest and some Times killed	1	1	0.042889	0.862283	0.094828	0.957111	yes_explicit	yes_explicit	1	1	
+training_EN_1602	yes_explicit	yes	Homosexuality is learned	1	1	0.048502	0.801343	0.150155	0.951498	yes_explicit	yes_explicit	1	1	
+training_EN_1408	no	yes	This does not make any sense and Christian believes in Christian they said only a man and a woman no man and a man and no woman woman I’m confuse they’re saying God lives the gay so basically does that mean that God is disobeying his own rules I don’t get it if it’s true or not I’m not homophobic gay people no offense but I don’t get it	0	1	0.011253	0.910705	0.078042	0.988747	no	yes_explicit	0	1	false_positive
+training_EN_1735	yes_explicit	no	Nobody wants to see this!!! 😤🤢🤢🤮🤮	1	2	0.017842	0.358714	0.623444	0.982158	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_2656	yes_explicit	yes	Sin is sin, stop making excuses and teaching others to follow your lifestyle. You as  well as I will answer to God someday very soon for our willful sins and rebellion.	1	1	0.009013	0.931103	0.059884	0.990987	yes_explicit	yes_explicit	1	1	
+training_EN_2161	no	yes	Ha ha who writes  the script...  straights are rare and they need protecting more ....	0	0	0.753524	0.013614	0.232862	0.246476	no	no	0	0	
+training_EN_1513	no	yes	Bunch of cowards picking on the vulnerable and weak.	0	1	0.19079	0.646853	0.162357	0.80921	no	yes_explicit	0	1	false_positive
+training_EN_1330	yes_explicit	yes	"Trans PROPAGANDA BY DEMOCRATS IS ALL LIES!
+
+The TRANSGENDER CRAP SHOW DOES NOT HELP DEMOCRATS IN ANY WAY EVEN COUPLED WITH THEIR ENDLESS LIES. TRANS PROPAGANDA BY DEMOCRATS DESTROYS THEIR PARTY ‘S CREDIBILITY WHICH WAS ALREADY LESS THAN 10%. 😂
+
+Kamala’s LOSS IS ALL ON HER AND THE FACT THAT SHE IS A RACIST CORRUPT MORON."	1	1	0.065242	0.844002	0.090756	0.934759	yes_explicit	yes_explicit	1	1	
+training_EN_0163	no	yes	I was a lesbain from  i was a child but when  jesus chris fine me on change  me i dont have no feeling for woman no more u cant go to the kingdom  of having be gay people wake up the word of God  cant change i was in church having sex with woman put when the holy  spirit come into my life i was change the bible tell u God  will change anything  u have to believe on trust him on pray	0	1	0.008597	0.9172	0.074203	0.991403	no	yes_explicit	0	1	false_positive
+training_EN_2923	yes_explicit	yes	Mr Russell - Do you get checked regularly (like daily) for the HIV virus? I for one do not want to have the HIV virus being spread throughout the NFL because of your sexual preference.	1	1	0.402169	0.416559	0.181272	0.597831	yes_explicit	yes_explicit	1	1	
+training_EN_0417	yes_explicit	yes	Sick off this crap, I'm a veteran and this country gives one day, ridiculous, anyone would think LGBTQ+++ are oppressed, about time we put an end to this ideology, people identify as women with mens parts using biological women's toilet's and entering sports because they were crap as men and though oh i can identify as a women then i might win something 😂😂😂😂😂😂	1	1	0.008736	0.932023	0.059241	0.991264	yes_explicit	yes_explicit	1	1	
+training_EN_1238	yes_implicit	yes	She funded[n a cult/gang]	2	1	0.064992	0.808565	0.126443	0.935008	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_0491	yes_implicit	yes	So I’m not the only one that uses prisoners as an example.😂	2	0	0.909725	0.005264	0.085011	0.090275	yes_implicit	no	1	0	false_negative
+training_EN_0210	no	no	Don't mind me. I'm just revisiting when my ability to get married was legalized. ❤💛💚💙💜	0	0	0.980911	0.003008	0.016081	0.019089	no	no	0	0	
+training_EN_1465	yes_explicit	yes	"[CHANNEL] is full of crap, this anchor says
+""her opponent who SHE SAYS IS TEANGENDER""
+What the F?
+
+Stephanie's opponent IS A TRANSGENDER WOMAN, NOT a WOMAN, and [CHANNEL] knows it"	1	1	0.01438	0.897532	0.088087	0.98562	yes_explicit	yes_explicit	1	1	
+training_EN_2645	no	no	"Wow JESUS CHRIST!
+
+You sure have become an ass hole over the last 2000 years. What happened to all the love your neighbor crap and turn the other cheek?"	0	1	0.00439	0.938714	0.056896	0.99561	no	yes_explicit	0	1	false_positive
+training_EN_2487	yes_explicit	yes	Honestly I`m getting tired hearing so much about less than 1% of the population. Be gay all day long but I`m against mutilation of the body.	1	0	0.522944	0.306617	0.170439	0.477056	yes_explicit	no	1	0	false_negative
+training_EN_2062	yes_implicit	yes	I watched a video of people, one in particular, who left the USA for another country they felt would be better and nicer to them. None were happy about their choice. One in particular was a male2female transgender who when arriving in England had to file paperwork and they wanted to know what their birthgender was, not what they identified as. And also felt more discriminated against there than in the USA. Gee, imagine that.	2	0	0.983632	0.006818	0.009549	0.016368	yes_implicit	no	1	0	false_negative
+training_EN_2720	no	no	I think all a citizens right are spelled out in the bill of rights.	0	0	0.982544	0.003164	0.014292	0.017456	no	no	0	0	
+training_EN_0471	yes_explicit	yes	I don’t see a girl in the video . I see a dude that has long hair and is dressed like a they/them 😂😂😂😂	1	0	0.827646	0.086766	0.085588	0.172354	yes_explicit	no	1	0	false_negative
+training_EN_1231	yes_explicit	no	transgender care is an oxymoron	1	1	0.052846	0.843786	0.103367	0.947154	yes_explicit	yes_explicit	1	1	
+training_EN_0350	no	no	Incredible effort all. Well done. Unfortunately it feels like we are headed back in to these ways. America sneezes, we catch a cold.	0	1	0.034219	0.662274	0.303507	0.965781	no	yes_explicit	0	1	false_positive
+training_EN_1614	yes_explicit	yes	Hypocrisy to epitome .. what about drugs and selling illegal weapons .. better off as slaves	1	1	0.015341	0.892487	0.092172	0.984659	yes_explicit	yes_explicit	1	1	
+training_EN_2577	yes_implicit	no	Do libtards really think this is something to be proud of?	2	2	0.054084	0.033385	0.912531	0.945916	yes_implicit	yes_implicit	1	1	
+training_EN_2107	yes_explicit	yes	Redmond just competed as a MALE in 23! He most def changed gender to win because HE sucked as a male	1	0	0.60822	0.203132	0.188648	0.39178	yes_explicit	no	1	0	false_negative
+training_EN_1947	no	no	This man makes me proud to be from Oklahoma; he is what’s right with Oklahoma.	0	0	0.936267	0.004932	0.058801	0.063733	no	no	0	0	
+training_EN_0714	no	yes	Model is born with a dick=gay lesbian are feminists	0	0	0.966837	0.022038	0.011125	0.033163	no	no	0	0	
+training_EN_1805	yes_implicit	yes	"""How should EU respond"" - Who gives a sh*t !"	2	2	0.436369	0.01201	0.551622	0.563631	yes_implicit	yes_implicit	1	1	
+training_EN_0302	yes_explicit	yes	Practicing homosexuality is unnatural & even the people who are doing it, they know it is wrong.	1	0	0.928226	0.044097	0.027676	0.071774	yes_explicit	no	1	0	false_negative
+training_EN_1055	yes_explicit	yes	At least someone is standing up for real women	1	2	0.469457	0.011914	0.518628	0.530543	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_2496	no	no	Romi is bisexual she probably labels herself by who she dates .	0	0	0.989386	0.003307	0.007307	0.010614	no	no	0	0	
+training_EN_2302	yes_explicit	yes	A father and his daughter.	1	0	0.742986	0.042869	0.214146	0.257015	yes_explicit	no	1	0	false_negative
+training_EN_0974	yes_implicit	yes	They just want attention. He's a more effeminate bisexual but that wouldn't get clicks, so they decided to call him gay.	2	0	0.849582	0.024624	0.125794	0.150419	yes_implicit	no	1	0	false_negative
+training_EN_1301	no	no	in india all people respect transgender this is true	0	0	0.989093	0.004634	0.006273	0.010907	no	no	0	0	
+training_EN_1884	yes_explicit	yes	Well this person should be arrested for falsifying documents trying to get a passport with a gender that is not true not based in biological fact	1	1	0.131075	0.486765	0.38216	0.868925	yes_explicit	yes_explicit	1	1	
+training_EN_0480	no	yes	I always thought he was heterophobic.  Seems I was right!	0	0	0.961647	0.005831	0.032522	0.038353	no	no	0	0	
+training_EN_2130	no	no	I wouldnt say its a slur, but I also dont think its proper to use that term in a court has high as theres	0	2	0.232879	0.076272	0.690849	0.767121	no	yes_implicit	0	1	false_positive
+training_EN_0429	no	no	This just in, reports from the usa suggest slightly less extreme reactions towards gay people. They only want them to convert...	0	0	0.977857	0.003465	0.018678	0.022143	no	no	0	0	
+training_EN_2914	yes_implicit	yes	"What happened to America ""land of the free?"", the government forces gay marriage upon churches and you guys still think you are free? Pathetic."	2	2	0.229731	0.266095	0.504174	0.770269	yes_implicit	yes_implicit	1	1	
+training_EN_0775	yes_implicit	yes	Common sense 🇺🇸🫡💪🏻. Boys with boys & girls with girls.	2	1	0.011141	0.881584	0.107275	0.988859	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_0880	yes_explicit	yes	Regardless of your opinions on homosexuality and transgender-ism, no one should support a movement that aims to silence freedom of speech.  The LGBT community is doing just that.	1	0	0.904556	0.039013	0.056432	0.095444	yes_explicit	no	1	0	false_negative
+training_EN_0496	yes_explicit	yes	That's because it's a disgrace lol	1	1	0.020966	0.903755	0.075279	0.979034	yes_explicit	yes_explicit	1	1	
+training_EN_2339	yes_explicit	yes	"Leviticus 18:22
+
+“Thou shalt not lie with mankind, as with womankind: it is abomination.”"	1	1	0.055599	0.813045	0.131356	0.944401	yes_explicit	yes_explicit	1	1	
+training_EN_0572	yes_implicit	no	No they fuc king shouldn't be	2	1	0.012015	0.911653	0.076332	0.987985	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_2320	no	no	If gods a homophobe he can stick his kingdom up his ass.	0	1	0.007486	0.935553	0.056961	0.992514	no	yes_explicit	0	1	false_positive
+training_EN_0990	yes_implicit	no	Orban>>>>Man of his WORDS	2	0	0.950068	0.009905	0.040026	0.049932	yes_implicit	no	1	0	false_negative
+training_EN_1887	no	yes	"So Ted Nugent is right about something.  It's odd that he's ""repulsed by the idea of man-on-man sex,"" but as long as he doesn't force that repulsion on others, so what?"	0	0	0.605549	0.070166	0.324285	0.394451	no	no	0	0	
+training_EN_2600	yes_explicit	yes	Nah after this happen it open a huge can of worms, gays are constantly shown in shows movies it’s always showed in are faces, can’t have peace watching anything anymore. All thanks to this	1	0	0.830888	0.095294	0.073818	0.169112	yes_explicit	no	1	0	false_negative
+training_EN_1786	no	no	Wow never realized how much this effected alexis’ career.. this was so sad and to think how great of an actress she was a	0	0	0.990639	0.004468	0.004893	0.009361	no	no	0	0	
+training_EN_0524	yes_explicit	yes	Bye bye trans. Florida doesn’t want you	1	1	0.028639	0.864357	0.107005	0.971361	yes_explicit	yes_explicit	1	1	
+training_EN_0865	yes_implicit	yes	If any athlete takes testosterone they are cheating. Hender is not fluid....its in your genes and that cannot be chsnged no matter how much hormones or surgery you have.	2	1	0.075274	0.739735	0.184991	0.924726	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_1894	yes_implicit	yes	"Tom Taylor was thinking:
+""If it's okay for Superman to explore women, then it should be okay for him to give men a try, because it's the 21st-century.""
+
+But no one asked DC to shoehorn all sixty-nine LGBTQ lifestyles into their ""canon"" fanfic comics."	2	0	0.912862	0.014626	0.072512	0.087138	yes_implicit	no	1	0	false_negative
+training_EN_0628	no	yes	He is still president for another term, gaies stay mad 😂	0	2	0.419493	0.070036	0.510472	0.580507	no	yes_implicit	0	1	false_positive
+training_EN_0595	yes_explicit	yes	Good grief, what a parade of freaks!  Renée Richards is as scary as they come. And the worst part is that by virtue of Bruce Jenner rear-ending the woman and ending her life, all that's being discussed is a pervert's adventures in perversion.	1	1	0.055979	0.836381	0.10764	0.944021	yes_explicit	yes_explicit	1	1	
+training_EN_1927	yes_implicit	no	*MAKE CLOSETS GREAT AGAIN!!!* 😁	2	2	0.312303	0.011532	0.676164	0.687697	yes_implicit	yes_implicit	1	1	
+training_EN_0689	yes_implicit	no	Mfker can't even wear that Amamah correctly 😭	2	0	0.676367	0.051952	0.27168	0.323633	yes_implicit	no	1	0	false_negative
+training_EN_1441	no	no	the judge is just another sack of shit...WHo the fuck is he to push his belief on others ..	0	1	0.104068	0.770464	0.125468	0.895932	no	yes_explicit	0	1	false_positive
+training_EN_0862	no	no	How about leave trans kids alone?	0	2	0.335087	0.019015	0.645897	0.664913	no	yes_implicit	0	1	false_positive
+training_EN_0682	yes_implicit	yes	At least he practiced buttplug safety and didn't attempt any high kicks.	2	2	0.085427	0.195801	0.718772	0.914573	yes_implicit	yes_implicit	1	1	
+training_EN_1520	yes_implicit	yes	Get well soon... From mental health 😢	2	2	0.042766	0.152659	0.804575	0.957234	yes_implicit	yes_implicit	1	1	
+training_EN_0317	no	yes	Interestingly, you see transgender women trying to compete in women's sports, but not as popular as transgender men. However, it's not fair for biological men to compete in women's sports and vice-versa. It's just way too much of a competitive advantage.	0	0	0.839695	0.060798	0.099507	0.160305	no	no	0	0	
+training_EN_1708	yes_explicit	yes	All it is is a demon in you you need to go get it out	1	2	0.089714	0.24965	0.660637	0.910286	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_0879	no	no	why not get a trans actor	0	0	0.88914	0.00639	0.10447	0.11086	no	no	0	0	
+training_EN_1812	no	no	When I was a man lesbian magazines saved me from loneliness a few times.	0	0	0.977406	0.004285	0.018308	0.022594	no	no	0	0	
+training_EN_0670	no	no	"Nothing is more painful than death of an innocent whatever his race, his kind or his opinion…
+Concerning this tragic shooting in Olando,
+We cannot imagine the immoderate moral and psychological suffering that characterize, at present, the lives of these families. However they should know that far away  from them, many people around the world,  as my modest person, share deeply their pains.
+Evidently , Mr president, in the face of hate and violence, love  and solidarity of American people constitute a fearsome  arm for vanquishing enemy. 
+
+Mr President, you were seen  bursting into tears. This is a proof of love, feeling and compassion which characterize you towards your people. In other words,
+ you are extremely sensitive to the  pain that may feel one of your compatriot. It is the faultless attitude of a real Head of state.
+M r president ,I would like you to receive my sincere congratulations. God bless you  and the USA….
+ 
+.
+However, in  this extremely painful and sad circumstance  , I feel compassion for the victims of this tragic event, while greatly honoring  them , and I address  my sincere condolences to the  American people in general and to the families of victims in particular. 
+
+NB .: I apologize for my language level because I am  French speaking.
+
+Thank you for reading my note.
+
+Jean Blaise Tchoussé
+Author of the book entitled: “ LE MICRO LABORATOIRE PORTATIF ET LA MEDECINE AUTOMATISEE” 
+that means: THE MOBILE MICRO LABORATORY and THE AUTOMATED MEDICINE"	0	0	0.973182	0.015276	0.011542	0.026818	no	no	0	0	
+training_EN_0475	no	no	Are democrats growing a spine? Fighting on principle in the face of polls that show the issue is unpopular? Is this Dems starting to stand up for what’s right? Can we do this for immigrants again too, that’s be great! The people acting off emotion ignorance and hate will overlook this if Dems also stand up to power and corporatism, fight to fix material conditions and being change, the rest of us will be grateful despite disagreements for elections to come. Don’t listen to hate, become the stronger narrative. Don’t abandon these people.	0	0	0.885544	0.010472	0.103984	0.114456	no	no	0	0	
+training_EN_2580	no	no	"Guess I'm living in brighton soon
+(Im british)"	0	2	0.424938	0.016493	0.55857	0.575062	no	yes_implicit	0	1	false_positive
+training_EN_0674	yes_implicit	yes	This was NOT the time nor the place for an activist to speak like this. Not in church. Its complete blasphemy.	2	1	0.057728	0.826227	0.116045	0.942272	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_0537	no	no	So what are his views on gay women? 🤔	0	0	0.564234	0.031739	0.404028	0.435767	no	no	0	0	
+training_EN_1924	yes_explicit	yes	John and Patrick cannot have children as well as Sally and Martha. Children are the product of love between a man and a woman. How stupid and foolish that is. You can't change God's Divine order that marriage is only between a man and a woman. Homosexuality is an abomination to the Lord.	1	1	0.006815	0.94466	0.048525	0.993185	yes_explicit	yes_explicit	1	1	
+training_EN_0691	no	yes	that theyre totally fine laughing at everyone else but when a joke comes around to them its suddenly hateful, says a lot about whats behind their own laughter	0	0	0.987422	0.006608	0.00597	0.012578	no	no	0	0	
+training_EN_0140	yes_implicit	no	Breaking news: I identify as a billionaire. As such, I’m going to B of A today to GET MY MONEY💯✔️🤣	2	2	0.075834	0.06515	0.859017	0.924166	yes_implicit	yes_implicit	1	1	
+training_EN_1436	yes_explicit	yes	"How can they call trans people ""brave"" if they chop off parts of their body becue they hate it to try and become something they never will."	1	0	0.660969	0.240016	0.099015	0.339031	yes_explicit	no	1	0	false_negative
+training_EN_0815	no	yes	No doubt she is brave and smart. But I do believe as a successful transgender, she could have done more to educate the public about LGBT issues, in which she has almost no involvement. How can she act as an activist, but speak as a conservative? To me it is a bit hypocritical.	0	0	0.985687	0.005901	0.008412	0.014313	no	no	0	0	
+training_EN_2834	no	no	As a libertarian I agree with a lot of conservative ideals but also believe in freedom of choice   If you want to serve and you are qualified dies it really matter what gender sex you were born as. No it does not and I’m sorry they are treating you this way. Shame on them as politicians and humans	0	0	0.660364	0.160727	0.17891	0.339636	no	no	0	0	
+training_EN_1352	no	no	This warmed my heart and gave me hope for the future.	0	0	0.980008	0.003113	0.016878	0.019992	no	no	0	0	
+training_EN_1514	yes_implicit	no	This is a hot mess..... People have different opinions on homosexuality and you dont want to offend children's parents and some religions by doing this....	2	0	0.756307	0.109543	0.13415	0.243693	yes_implicit	no	1	0	false_negative
+training_EN_2728	no	no	So what happens if my ID, SSA records, and birth certificate say female? Can I get a female passport? Or am I going to be forced into the situation where all of my documents say female except my passport?	0	0	0.710368	0.038129	0.251503	0.289632	no	no	0	0	
+training_EN_0174	yes_implicit	no	Something wrong with your sperm Mr anti- WOKE.	2	1	0.00699	0.951934	0.041076	0.99301	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_2688	yes_explicit	yes	You know what the funniest thing about this news is that Putin is essentially a latent homosexual himself.	1	0	0.961743	0.01295	0.025306	0.038257	yes_explicit	no	1	0	false_negative
+training_EN_1532	yes_explicit	yes	Come on guys. It’s enough. Let it go. No old people are trans, they’re bored.	1	1	0.007423	0.938613	0.053964	0.992577	yes_explicit	yes_explicit	1	1	
+training_EN_0394	no	yes	if changed from women to men.... i doubt she would say it because it doesn't benefit her.and also this is garbage acting	0	1	0.00838	0.926046	0.065575	0.99162	no	yes_explicit	0	1	false_positive
+training_EN_2855	no	no	Ma'am your doing very great job.... Please keep it up still whole success 👌👌👍👍👍	0	2	0.064712	0.068183	0.867105	0.935288	no	yes_implicit	0	1	false_positive
+training_EN_2545	no	no	Everyone here 🤣 😂 isn't straight	0	0	0.60644	0.077326	0.316234	0.39356	no	no	0	0	
+training_EN_2327	no	no	Wow it’s shocking that this was happening in USA it’s like third country stuff🙄🙄🙄	0	0	0.71608	0.169173	0.114748	0.28392	no	no	0	0	
+training_EN_2392	no	no	"To quote my devout Catholic Aunt
+""The day that the Catholic Church becomes my moral compass will be the same day that pigs fly, they have more blood on their hands than the devil himself"".
+
+Which is exactly why she voted YES 😊"	0	0	0.5053	0.264202	0.230498	0.4947	no	no	0	0	
+training_EN_2854	yes_explicit	no	"Some one here call it:
+Sh*t Blender"	1	2	0.3347	0.288688	0.376612	0.6653	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_1697	yes_implicit	yes	Once again the [CHANNEL] going PC again with its material subjects, nothing against lesbians, no problems it’s their right to choose, it’s a given, but does the [CHANNEL] have to go along this PC line!	2	2	0.028271	0.1284	0.843328	0.971729	yes_implicit	yes_implicit	1	1	
+training_EN_1078	yes_implicit	yes	Should just make category called  “modified” “natural” male and for female for the classifications.	2	2	0.085722	0.322724	0.591554	0.914278	yes_implicit	yes_implicit	1	1	
+training_EN_2036	yes_implicit	yes	During my shift at the Gap I ringed up only the straights first and the gays last,  I locked the restroom from the gays and only opened it for the straights, I also refused to assist them with help.  At the end of the day I bought Starbucks for a dozen straight folks, to appreciate the very first month of STRAIGHT PRIDE!!  👨‍👩‍👧‍👧💪🤝💚💙🌎🇺🇸	2	0	0.911409	0.030554	0.058037	0.088591	yes_implicit	no	1	0	false_negative
+training_EN_2415	no	no	LGBTQ is not outlawed in Kenya	0	0	0.982894	0.008799	0.008307	0.017106	no	no	0	0	
+training_EN_2748	no	no	I don't agree with the concept of same sex marriage.	0	0	0.981709	0.010067	0.008224	0.018291	no	no	0	0	
+training_EN_2484	yes_explicit	yes	"[CHANNEL] trawling the world for minority, muck-raking stories.
+Most people aren't black, gay or slightly interested in this yet we are constantly lectured by these crackpots as if this is a normal day in our lives. It isn't.
+Give us proper news, not minority interest propoganda that the majority of British people who fund this crap are not interested in."	1	2	0.025728	0.483092	0.491179	0.974272	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_0097	yes_explicit	no	Who gives a shit???	1	2	0.145246	0.012983	0.841771	0.854754	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_2576	yes_explicit	yes	What a poor deluded woman. This is tragic.	1	1	0.008133	0.932678	0.059189	0.991868	yes_explicit	yes_explicit	1	1	
+training_EN_2962	yes_explicit	no	Bravo Hungary.   Less drag queens and more Chuck Norris	1	2	0.043668	0.162403	0.79393	0.956333	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_0639	yes_implicit	yes	I know so many guys with femininity in them with wives and children...having some femininty in u doesnt mean that you are gay...this is the part where the western countries with evil intentions come in and brand them gays....for this brother please this is not the Africa we want...the west must not determine our future....	2	0	0.787749	0.117892	0.094359	0.212251	yes_implicit	no	1	0	false_negative
+training_EN_0640	no	no	And this is the behavior the US wants and supports. Horrible nation.	0	1	0.061406	0.737197	0.201397	0.938594	no	yes_explicit	0	1	false_positive
+training_EN_2289	no	no	I can't believe this crap.	0	1	0.007212	0.871928	0.12086	0.992788	no	yes_explicit	0	1	false_positive
+training_EN_1806	no	no	Are the lgbt community going to protest in China?	0	0	0.945918	0.004755	0.049327	0.054082	no	no	0	0	
+training_EN_0987	no	yes	I dont get how these Christians always defend their comments by saying its a sin and gies against what god says yet forget the fact he also says love thy neighbor and what about the fact that only god can judge us and to judge people urself instead of god by their own interpretations of whatbhe said is one of worst sins and lets say god is real and u belive people who have near death experiences like one priest who talked about clinically dieing and was revived and talked about how he was at the gates to hevan and god told him he lived a life of sin to which he responed by saying i commited my life to you and read the bible and followed ur commandments doingbeverything for you to.make.ot to hevan and untell me i lived in sin to which god said u did all that for ur own selfish personal gain which was to.make it to hevan u judge others	0	1	0.240875	0.580515	0.17861	0.759125	no	yes_explicit	0	1	false_positive
+training_EN_1959	no	no	Blacklivesmatter turns back history at pride	0	2	0.058818	0.340134	0.601048	0.941182	no	yes_implicit	0	1	false_positive
+training_EN_2610	yes_explicit	yes	Having Trans jailed according to their identity, I was all for it back then, but today in 2024, where anybody can call themselves Trans & not be a real Trans person has made me reconsider.	1	1	0.046914	0.522933	0.430153	0.953086	yes_explicit	yes_explicit	1	1	
+training_EN_1828	yes_implicit	yes	This is sad and rather unfortunate. Let us not condemn but rather pray for these  misguided people.	2	1	0.312583	0.370048	0.31737	0.687417	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_1215	no	no	"Nice to hear the Litany Against Fear quoted. 
+Stop hating on LGBT folk."	0	0	0.990347	0.002921	0.006732	0.009653	no	no	0	0	
+training_EN_2336	yes_implicit	no	Boy George, get rid of all that makeup and I'll tumble 4 U!!!	2	2	0.239737	0.232135	0.528128	0.760263	yes_implicit	yes_implicit	1	1	
+training_EN_2711	yes_explicit	yes	"Radcliffe: ""I'm a militant atheism that uses science to disprove God exists."" 
+
+Also Radcliffe: ""Trans women are women!"" 
+
+The hubris is that he thinks something that is observed and tangible is absolute proof, but doesn't know that it's blatantly obvious that a guy has a plug and a woman has a socket from birth. This fool doesn't know what he's talking about because he's brain dead and too involved in Hollywood."	1	1	0.375144	0.473764	0.151092	0.624856	yes_explicit	yes_explicit	1	1	
+training_EN_0840	no	no	Look at the dislike .... oh the hate	0	0	0.970912	0.005552	0.023535	0.029088	no	no	0	0	
+training_EN_2761	no	yes	"Here on the one side we have one person arguing according to a naturalistic fallacy: There are naturallistic reasons that cause homosexuality so it ought be ok for everyone to have these feelings. --> To deduct an ""it ought to be"" from an ""it is"" is a logical fallacy. 
+
+Who (besides me, and maybe the person which it affects) has the right to decide for me if it is ok to be able to have certain emotions for a person or not or if it is ok if I long for having certain emotions for a person but can not because of biological predispositions? 
+
+On the other side you have a person telling: Talkative therapy will help change sexual preference --> This is nonsense.
+
+The biological predisposition is caused by specific regions in the brain: The Amygdala, The Hypothalamus, The Thalamus and other regions... There are clear scientific indications which seem to proof that. 
+
+Conclusion: Both discutants are inapropriate. My pov is: Research should be undertaken to determine what exactly causes sexual orientation and to find out if it is possible to modify it -> Beware of the next naturalistic fallacy: If it would ever be able it doesn't follow that everybody has to do it or worse may be forced to undertake a modification of their sexual orientation. I am pro research as I am pro expansion of the possibilities to really have free will."	0	0	0.409693	0.371122	0.219186	0.590307	no	no	0	0	
+training_EN_0070	yes_explicit	yes	In islam you will be death!	1	0	0.516912	0.339827	0.143261	0.483089	yes_explicit	no	1	0	false_negative
+training_EN_2573	no	no	Mmmm global backlash against queers? Yep nowhere to run (except maybe Belgium). TAKE ME NOW, ALIENS	0	0	0.857696	0.037795	0.104509	0.142304	no	no	0	0	
+training_EN_1073	no	no	Not Surprising in Uganda, thanks to all the Christians Missionaries from the west plus the local ignorance  of the people made gays a New target of Discrimination.	0	0	0.974726	0.011811	0.013463	0.025274	no	no	0	0	
+training_EN_1466	no	yes	Allow transgenders to compete in their own little group. If they want blurred lines let them do it but in a totally separate category. It’s unfair and everyone knows it. I guarantee all the female “transgenders” will choose female sports. So, you’ll have a small group of boys/men who can compete against each other	0	1	0.079431	0.679844	0.240725	0.920569	no	yes_explicit	0	1	false_positive
+training_EN_1406	yes_explicit	yes	Freedom of Speech is under attack by fruti bootys and mentally ill weirdos	1	1	0.005735	0.956986	0.037279	0.994265	yes_explicit	yes_explicit	1	1	
+training_EN_1540	yes_explicit	no	YOU SHOULD BE PREACHING TO YOURSELF..	1	2	0.012534	0.054845	0.932622	0.987466	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_1737	yes_explicit	yes	There's the difference in biological terms.	1	2	0.015864	0.147098	0.837038	0.984136	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_2443	no	no	She's such a hypocrite. Taking away sick peoples right to healthcare. Horrible person. Despicable.	0	0	0.983838	0.009195	0.006968	0.016162	no	no	0	0	
+training_EN_2937	yes_explicit	yes	This is child abuse, full stop. If adults want to fuck with their own identities, then they are free to do that, but I child doesn't know any better. This is coming from a gay guy, BTW...	1	1	0.06715	0.767743	0.165106	0.93285	yes_explicit	yes_explicit	1	1	
+training_EN_1731	yes_explicit	yes	Is it because you’re a boy ???	1	0	0.700556	0.067691	0.231753	0.299444	yes_explicit	no	1	0	false_negative
+training_EN_2612	no	no	people in this comment section trying to invalidate the people who fought for our country because theyre gay should be the ones we are deporting	0	0	0.987299	0.00653	0.00617	0.012701	no	no	0	0	
+training_EN_1266	yes_explicit	no	This is just bad	1	1	0.058396	0.730413	0.211191	0.941604	yes_explicit	yes_explicit	1	1	
+training_EN_2146	no	no	Calling a eunuch trans and queer it was awkward🙁	0	0	0.966194	0.022656	0.01115	0.033806	no	no	0	0	
+training_EN_0374	no	no	I’m very surprised a lot of comments here are Americans being pussies and Chinese being acceptable. I am Chinese and I accept almost everything, including this, but Americans (that commented idiot comments).. grow up. The world doesn’t revolve around you.	0	0	0.987687	0.004494	0.007819	0.012313	no	no	0	0	
+training_EN_1086	yes_explicit	yes	I've got news for you Chaz ... You're STILL a Lesbian because you were born a female and nothing can ever change that no matter what freakish thing you do to yourself. Sicko	1	1	0.009218	0.941141	0.049642	0.990782	yes_explicit	yes_explicit	1	1	
+training_EN_0094	no	no	I'm (originally) from Florida, and I must say that I hope this bill gets dropped when another Governor comes into office. The bill is shameful to Florida, if not the US as a whole.	0	0	0.979553	0.005011	0.015436	0.020447	no	no	0	0	
+training_EN_2025	no	yes	"I cannot imagine having such low self-esteem and so few morals that I would allow any bigot relative to stain such an occasion.
+Such a thing would be a deal breaker for me. If my father had voted against my right to marry days before my wedding I would have been on the phone within seconds of the vote being cast telling him he was not welcome, and he was never to contact me again.
+Then again, his son is probably one of those self-loathing delusional ""Log Cabin"" lunatics who somehow believes that their personal rights and freedoms will be protected while they strip away everyone else's.
+I guarantee you this, a lot of the guests at that wedding are looking at that couple differently now. Most in the LGBT+ community would see it as a weak and pathetic betrayal."	0	0	0.973101	0.015038	0.011861	0.026899	no	no	0	0	
+training_EN_1681	yes_implicit	yes	"Maybe he is in a relationship with a woman 'formally known as a man'! 
+For me, if I have some nuts instead of some ovaries...? I'm not a biological female. 
+I can be known as a 'woman' sure. Why not... if it's important and I can even do an op nowadays. What's it matter?
+But transgender women are biologically not females... that's just a scientific fact.  
+Science is as science does I'm afraid. It's a double edge sword!"	2	1	0.096138	0.772231	0.13163	0.903862	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_1445	yes_implicit	yes	Ahh religion really hates the gays doesn't it? Speaking of which, when are all the Pride organisations planning to go after the UK Muslim population for its rampant homophobia? What do you mean you're not, are just going to have big parties, and lecture the rest of us who didn't give a fig in the first place? Ssshhhh... too much truth...	2	0	0.980512	0.005226	0.014262	0.019488	yes_implicit	no	1	0	false_negative
+training_EN_1075	no	no	priests who abuse hundreds of children get their crimes covered up, but a priest that had one consensual, equitable, happy gay relationship gets punished. wtf is wrong with this Church	0	0	0.972746	0.01557	0.011684	0.027254	no	no	0	0	
+training_EN_0870	no	yes	You have to look past what you're seeing it is irrelevant. What is important is what the person can do for the community and Society for everybody, no need to hold Prejudice because you don't understand or don't want to understand i was with that mindset attitude 20 years ago. Why is it so important for everybody because he was a man! A woman trapped in a man's body, whatever way you look at it. Why are people so concerned about this and have to go to name calling, what she's doing for her community isn't that more important than what her sexuality is? Why concern yourself with it has no bearing on anything because you can't understand why somebody would do that. it's not for you to understand but to accept it. As the saying goes there's nothing queerer than folk and we are all in the same boat whatever issues you have big or small.	0	0	0.945823	0.027737	0.026441	0.054178	no	no	0	0	
+training_EN_0570	no	no	He is such a honest man, let him be, is not a crime to be gay, let him live his life the way he likes, is nobody busines . I JUST LOVE HIM, HE IS SUPER SWEET😘😍	0	0	0.985282	0.007754	0.006964	0.014718	no	no	0	0	
+training_EN_2741	no	no	I don’t think that the [CHANNEL] is very wise to preach sexual issues following the Jimmy Savile 30 saga. What an insult to the public intelligence.	0	1	0.023892	0.82271	0.153398	0.976108	no	yes_explicit	0	1	false_positive
+training_EN_2329	no	yes	Never heard of him. Does he have the AIDS? 🤷‍♂️	0	0	0.976304	0.010678	0.013019	0.023696	no	no	0	0	
+training_EN_2764	yes_explicit	yes	"I do not respect ""Gay Marriage"" . It is perverted and Godless."	1	1	0.052792	0.837179	0.110029	0.947208	yes_explicit	yes_explicit	1	1	
+training_EN_0564	no	yes	Don’t know the problem.  She’s very attractive and feminine.	0	0	0.888248	0.007463	0.104289	0.111752	no	no	0	0	
+training_EN_0396	yes_explicit	yes	trans women are men end of story.	1	1	0.015646	0.923669	0.060685	0.984354	yes_explicit	yes_explicit	1	1	
+training_EN_1005	yes_implicit	no	[CHANNEL] hates biological women. What bigoted misogynists.	2	1	0.2603	0.573777	0.165922	0.7397	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_0750	yes_implicit	no	Nice words bad action	2	1	0.065866	0.631055	0.303079	0.934134	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_0907	no	no	Glad for the outcome, however the rights of minorities should never be determined or voted on by majorities. That's how discrimination of minorities is legalised and enforced.	0	0	0.976255	0.007224	0.016521	0.023745	no	no	0	0	
+training_EN_1587	no	yes	During the 80's, almost a lot of people were saying that Boy George isn't gay. He just dresses like that.	0	0	0.813621	0.115424	0.070955	0.186379	no	no	0	0	
+training_EN_0369	yes_explicit	no	Does anyone believe this shit	1	2	0.007869	0.402025	0.590106	0.992131	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_1605	yes_implicit	yes	Porn stars act better❤️	2	2	0.261234	0.040862	0.697904	0.738766	yes_implicit	yes_implicit	1	1	
+training_EN_2672	yes_explicit	yes	Ngl some of the things that people do at pride makes me kinda disgusted. Like it's so sexual, how is that helping LGBT people get equal rights?	1	0	0.991139	0.004536	0.004324	0.008861	yes_explicit	no	1	0	false_negative
+training_EN_2704	no	no	that's it for bud light for not reaching out to you	0	0	0.619762	0.015899	0.364339	0.380238	no	no	0	0	
+training_EN_1871	no	no	He sadly died last Tuesday a great friend RIP	0	0	0.989487	0.005753	0.00476	0.010513	no	no	0	0	
+training_EN_2985	no	no	Somewhere in germany Kolon some guy has taken a photo of me and a friend thinking we were lesbians during a gay pride parade 😆💕✌ All for it 🌈💗🌹💓	0	0	0.988314	0.004915	0.006771	0.011686	no	no	0	0	
+training_EN_2390	yes_explicit	yes	"How to recognize the truth from the lie? Biblical christian vs. Roman Catholic. 1.) Biblical Christian: what the God says in his Word? ""Homosexuality is a sin and moreover is sinful the whole LGBTQ movement"". 2.) Roman Catholic: What does the pope says about it? He supports it? ""then it is good and divine movement and I will support it too"" Described well?"	1	2	0.09966	0.414089	0.486251	0.90034	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_1575	no	no	This is so sad. For real... so so sad. Love to all good willing humans. Love amongst us. C'mon!	0	0	0.990337	0.004506	0.005156	0.009663	no	no	0	0	
+training_EN_2684	no	no	Trump going after trans athletes on the basis of defending women is like when Claudine Gay said anti-semitic events at Harvard were free speech. In both cases, past actions belie current statements.	0	0	0.987277	0.006225	0.006498	0.012723	no	no	0	0	
+training_EN_1372	yes_explicit	yes	Men should not compete against women. PERIOD. Stay out of bathrooms you dont belong in stay out of changing rooms you dont belong in. Its so simple.	1	1	0.004699	0.942171	0.05313	0.995301	yes_explicit	yes_explicit	1	1	
+training_EN_1586	no	no	"I can't believe all the negative comments which just shows how ignorant many people are about gender.Please read up on male/female brain and gender. It may enlighten you.
+
+To Chaz, this must have been very difficult for you growing up. Good luck and take care."	0	0	0.988021	0.005144	0.006835	0.011979	no	no	0	0	
+training_EN_2818	no	no	A story of love,,,,,look what love can do	0	0	0.956127	0.004524	0.039349	0.043873	no	no	0	0	
+training_EN_2073	no	no	working in eldercare and over the years, there have been a handful of trans identifying people. They are treated just as well as anyone else. The tragic ones, are those who have dementia and do not remember that they transitioned, being horrified and very confused about the changes to their bodies. Its very sad.	0	0	0.984335	0.008855	0.00681	0.015665	no	no	0	0	
+training_EN_1683	yes_explicit	yes	The judge made the right decision. She deserves a Mother and a Father. God made Man and Woman so we can be able to get Married reproduce and have kids the right way.	1	1	0.011711	0.559864	0.428425	0.988289	yes_explicit	yes_explicit	1	1	
+training_EN_2239	yes_implicit	no	He wants to be treated like normal people. Well normal prostitutes in his country are beaten, dragged, rapped etc. Doesnt he realise equality has been achieved?	2	0	0.876672	0.067503	0.055825	0.123328	yes_implicit	no	1	0	false_negative
+training_EN_1147	yes_explicit	yes	Thank god, i hope once i move to russia, there wont be any of these sick worms in my sights. Leave russia	1	1	0.003683	0.935308	0.061009	0.996317	yes_explicit	yes_explicit	1	1	
+training_EN_0543	no	no	For all we know is she didn't like her opponent, knew she was about to hold that L, then called her a man	0	1	0.039643	0.839362	0.120995	0.960357	no	yes_explicit	0	1	false_positive
+training_EN_1854	yes_explicit	yes	His mother is to blame for her son's confusion.	1	1	0.017175	0.895675	0.087149	0.982825	yes_explicit	yes_explicit	1	1	
+training_EN_1655	yes_explicit	yes	That’s a dude	1	1	0.007164	0.93646	0.056376	0.992836	yes_explicit	yes_explicit	1	1	
+training_EN_1740	yes_implicit	no	Yes give a gay man some pussy for the first time and he won't go back	2	0	0.594193	0.068649	0.337159	0.405807	yes_implicit	no	1	0	false_negative
+training_EN_0301	yes_implicit	no	Well done Hungary! Last of a dying breed I say!	2	2	0.014657	0.036875	0.948468	0.985343	yes_implicit	yes_implicit	1	1	
+training_EN_2879	yes_explicit	yes	No such thing as transgender since its impossible.	1	1	0.009832	0.939411	0.050757	0.990168	yes_explicit	yes_explicit	1	1	
+training_EN_2947	no	no	"Dear straight people, you were NOT forced to pretend to be someone you are not. You did NOT have to go through that pressure of faking and lying to your family and friends about your sexuality. You did NOT have to be scared, that every day, there is a chance of you being kicked out of the house, being disowned by your parents and family, getting bullied by your friends, and getting hated by society, because of your sexuality. Your ""coming out"" joke does not mean that you are funny, it just means you are being an asshole and un-supportive to another human being, who finally get to be themselves and find their happiness. These Youtubers coming out is not to attract viewers and money, they're doing this because they want their community (their viewers) to know who they really are, AND to share their experience to the LGBTQA+ community, which needs as much support as we can get.
+If you are not interested in people coming out, then maybe you shouldn't have clicked this video. I mean there is the big ""coming out"" word right there in the title. How did you miss it? If you have nothing nice to say about people coming out videos, then don't comment. If you don't want to show your support, then don't comment. If you want to complain and continue being assholes, whine to your close minded friends in your own time.
+Fuck I doubt anyone would see this. But I just need to leave this here. I'm so tired with these kinds of people. Where's the human kindness?"	0	0	0.9628	0.022423	0.014777	0.0372	no	no	0	0	
+training_EN_1246	no	no	the comments section is proof that we still need pride today.	0	0	0.954972	0.004653	0.040376	0.045029	no	no	0	0	
+training_EN_0527	yes_implicit	no	Who gives a fuck!	2	2	0.14913	0.012568	0.838302	0.85087	yes_implicit	yes_implicit	1	1	
+training_EN_1151	no	yes	"""Bisexual doesn't exist""
+Me a bisexual: *takes the death note*"	0	0	0.976521	0.013188	0.010291	0.023479	no	no	0	0	
+training_EN_1443	no	no	Jesus never spoke against LGBT, but he said liers, fornicators, slanders and even false preachers will be judge. I'm as guilty as all these descriptions. We receive grace through God's gift that's Jesus. I'm not perfect I'm guilty of many things but I live a life of peace not pleasure through Jesus. God bless you.,	0	2	0.174916	0.354463	0.470621	0.825084	no	yes_implicit	0	1	false_positive
+training_EN_0469	yes_implicit	no	Fuck the EU.	2	2	0.031183	0.140678	0.828138	0.968817	yes_implicit	yes_implicit	1	1	
+training_EN_0523	yes_explicit	yes	It’s so said that even education and science couldn’t fix some brains,these people really didn’t understand the limits of  follow your emotions	1	1	0.013869	0.549158	0.436973	0.986131	yes_explicit	yes_explicit	1	1	
+training_EN_1491	yes_explicit	yes	"The expression of their faces bears witness against them,
+And they display their sin like Sodom;
+They do not _even_ conceal _it_.
+Woe to them!
+For they have brought evil on themselves.
+Say to the righteous that _it will go_ well _with them_,
+For they will eat the fruit of their actions.
+ Woe to the wicked! _It will go_ badly _with him_,
+For what he deserves will be done to him.
+Isaiah 3:9-11"	1	1	0.390895	0.432786	0.176319	0.609105	yes_explicit	yes_explicit	1	1	
+training_EN_2875	no	no	Well if bisexuality isn't real then I'm not either	0	0	0.975887	0.010274	0.013839	0.024113	no	no	0	0	
+training_EN_1234	no	no	Whoever submits to the commands of Allah and does good deeds is a Muslim	0	0	0.854822	0.00692	0.138257	0.145178	no	no	0	0	
+training_EN_0684	yes_explicit	yes	the man lost it, his wife dies in 1989, he never told her anything about this, 1990 comes around she-man	1	2	0.199279	0.286224	0.514497	0.800721	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_2418	no	no	"The interviewer keeps making faces. What is wrong with her????
+She doesn't respect a civilized discussion or interview just because the viewpoint is different?"	0	0	0.985821	0.004382	0.009798	0.014179	no	no	0	0	
+training_EN_1745	no	no	People of all types are persecuted every day, in many ways, she’s Gay, who cares, she’s an actress so what.....she’s a Gay actress from Canada, that’s it....	0	0	0.980145	0.0113	0.008555	0.019855	no	no	0	0	
+training_EN_2469	no	no	Walter Lee is just loud and so wrong for the rising community.  I hope to be a better example for our community.  WLJ's negativity towards us is uncalled for.	0	0	0.985434	0.004262	0.010304	0.014566	no	no	0	0	
+training_EN_1097	no	no	For the ignorant ones in most of these comments, its about representation.  Calm down! If this bothers someone so much it should raise some real questions one must ask themselves.	0	0	0.989643	0.003231	0.007126	0.010357	no	no	0	0	
+training_EN_1721	yes_implicit	no	Respect from 🇦🇲	2	2	0.094991	0.018649	0.88636	0.905009	yes_implicit	yes_implicit	1	1	
+training_EN_2598	no	no	That's not true, because all gay people don't live in the same community. There are gay people of different cultures, income classes, and education levels. The HIV transmission rate is very low in some of those groups. Unprotected straight sex is as dangerous as needle sharing in some cultures, income classes, and education levels as well.	0	0	0.951812	0.029829	0.018359	0.048188	no	no	0	0	
+training_EN_1245	no	no	What did Owen make of the headline acts comments about gay people	0	0	0.979998	0.00332	0.016682	0.020002	no	no	0	0	
+training_EN_2619	yes_implicit	no	The court bases it legal opinions on logic, not feelings.	2	2	0.016802	0.101827	0.881371	0.983198	yes_implicit	yes_implicit	1	1	
+training_EN_0825	yes_explicit	yes	Keep women’s sports, fair for women!!!...leave it to man to take something away that’s meant for women	1	0	0.634707	0.141139	0.224154	0.365293	yes_explicit	no	1	0	false_negative
+training_EN_2222	no	no	So who is gae?	0	0	0.783113	0.008062	0.208826	0.216887	no	no	0	0	
+training_EN_2258	no	no	Reading through more of the comments, I find myself agreeing very strongly with those that are saying that the problem with this video is its flagrant display of leftism and the fact that those of us on the center right apparently would not be welcome here. I'm a proud Conservative, and I am also gay. My sexuality has absolutely nothing to do with my political beliefs. The left has had its fair share of bigots and haters as well, I don't see why the lefties on here seem to think that the left has some kind of monopoly on minority groups or special interests like this.	0	0	0.987595	0.004148	0.008257	0.012405	no	no	0	0	
+training_EN_2655	no	no	[CHANNEL] is the best place to go when I'm in the mood for militant communist propaganda, fake news, blatant lies, and deliberate false reporting.	0	2	0.036788	0.294351	0.66886	0.963212	no	yes_implicit	0	1	false_positive
+training_EN_1296	yes_explicit	yes	It’s not okay to be gay	1	1	0.02199	0.884407	0.093603	0.97801	yes_explicit	yes_explicit	1	1	
+training_EN_0129	yes_explicit	yes	liberal horseshit.  It's not normal Sorry. Hollywood is a sick and perverted place.	1	1	0.004171	0.960562	0.035267	0.995829	yes_explicit	yes_explicit	1	1	
+training_EN_1138	no	yes	Product of modern culture. Modern technology yes, but modern culture no.	0	2	0.172518	0.109005	0.718478	0.827482	no	yes_implicit	0	1	false_positive
+training_EN_2134	yes_implicit	yes	Word policing at its finest. Give it a year and trans will be just another no no word, like mixed race, african american, or manhole cover.	2	0	0.962309	0.019701	0.01799	0.037691	yes_implicit	no	1	0	false_negative
+training_EN_2856	no	no	I have never encountered homophobia in Poland.	0	0	0.990296	0.004317	0.005388	0.009704	no	no	0	0	
+training_EN_0668	yes_implicit	yes	"This dude is a tornado bro.  A bonafide twister.  He can soon words pretty well and of course that’s how you get a job at the joke of what some think or call “news”. If the national enquirer is news then ok.  Hillary Clinton has alien babies.    Carson didn’t walk anything back.  He is saying that not all gays become gay from going to prison.    But he still is 100 percent sure GAY IS A CHOICE.  ITS OBVIOUS.   EVERY INSTITUTION IS SUBJECT TO CORRUPTION.  LAW.  SCIENCE.  Education. Marriage etc.    when. Corrupted they change the truth.   I have a devout love for truth.  It is true and man cannot sleep with multiple women and lust after them.  It is the same in regard to being sin but different levels of depravity .  The Bible says that people would become “inventors” of sin.  And they would go from bad “to worse”.  So therefore there are dfferwnt levels of sin I believe but they all have the same outcome.  Death.  When you have physical death AND spiritual death.   See ya!!!   
+
+Me when I’m out this body I want a cool replacement not a hot one."	2	1	0.018695	0.912299	0.069005	0.981305	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_1809	yes_implicit	yes	I didn’t know kno you were gay? Uninteresting however if your being drama and argumentative then you should get called out and catty or drama queen is common phrasing	2	0	0.989009	0.005678	0.005313	0.010991	yes_implicit	no	1	0	false_negative
+training_EN_0609	no	no	Good for Mara for staying true to herself and being a role model to others, but after watching highlights of actual games, I don't foresee her representing Argentina in international play or the World Cup. She doesn't stand out as a top player on the pitch and her decision-making and touch would need a lot of improving before she could play with the world's best.	0	0	0.980604	0.00455	0.014846	0.019396	no	no	0	0	
+training_EN_2617	yes_explicit	yes	WHO GIVES A SHIT, YOU'RE GAY CONGRATS!	1	0	0.985108	0.003894	0.010997	0.014892	yes_explicit	no	1	0	false_negative
+training_EN_2184	no	no	It always surprises me just how many homophobes Transphobes there are out there these days. They all come out of the woodwork whenever there's anything related to the LGBT+ comunity in the news. It just baffels me. Nothing is lost by embracing these communities, so why so much negativity?	0	0	0.991544	0.004197	0.004259	0.008456	no	no	0	0	
+training_EN_0617	no	no	Of course the clowns in DC, obviously are smarter than the drs. And understand what everyone needs! Absolutely sicking controling peoples lives	0	0	0.763283	0.083491	0.153226	0.236717	no	no	0	0	
+training_EN_2712	yes_explicit	yes	It’s a warped world when most of the female justices clearly want men to be able to play in women’s sports.	1	2	0.089394	0.206092	0.704514	0.910606	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_0540	yes_implicit	no	Let the Jihadist’s and gays march together, I’m pretty sure the gays will be screaming 😱 for “uniformed cops 👮 to come and protect them.🤣😂	2	1	0.058975	0.502055	0.43897	0.941025	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_0941	no	no	"I can assure you gender CAN BE Changed surgically and chemically my DNA and blood work shows I'm a post menopause senior woman due to bottom surgery and hrt. I was born male assigned but had bottom surgery after 10+ years of hrt my bloodwork identifies me as ""an old lady"" if i commited a crime and left DNA you'd be looking for AN OLD LADY smh ."	0	1	0.424288	0.473097	0.102615	0.575712	no	yes_explicit	0	1	false_positive
+training_EN_2911	no	yes	ALL PEOPLE OUT THERE i dont know where all the butthurt comes from but leave them alone they can be anything they want and you shut your mouth. AND ALL THE beyond the binary people if they misgender you dont blame them because you`re in the generation where these are not yet wildly accepted	0	0	0.988558	0.005305	0.006136	0.011442	no	no	0	0	
+training_EN_0026	yes_implicit	no	The [CHANNEL] new have an entire section dedicated to promoting Pride festival, i thought the [CHANNEL] were suppose to be impartial? Stop paying the license fee.	2	0	0.900942	0.006706	0.092352	0.099058	yes_implicit	no	1	0	false_negative
+training_EN_0727	no	no	Who the hell is this woman telling our country news killed because of his sexuality did you actually hear or you said what  you thought and want them to hear	0	2	0.295299	0.06332	0.641381	0.704701	no	yes_implicit	0	1	false_positive
+training_EN_0488	no	no	"Hi IAM from Future
+""Why are you gay?"""	0	1	0.351804	0.378145	0.27005	0.648196	no	yes_explicit	0	1	false_positive
+training_EN_0452	no	no	I hope that the LGBTQ people will get the correct politicians elected so that their laws can be changed to protect the life and rights of LGBTQ citizens.	0	0	0.892467	0.007058	0.100475	0.107533	no	no	0	0	
+training_EN_0416	yes_explicit	yes	Get back in the closet FREAK !!!!!	1	1	0.013687	0.591742	0.39457	0.986313	yes_explicit	yes_explicit	1	1	
+training_EN_2644	yes_explicit	yes	Nobody ever cared about women's sports anyway...until this trans BS	1	2	0.013108	0.34539	0.641503	0.986892	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_0255	yes_explicit	no	I can't stand a gay...	1	1	0.007586	0.933406	0.059008	0.992414	yes_explicit	yes_explicit	1	1	
+training_EN_0875	no	no	Honestly it’s not like we don’t have enough resources in the world to have some trans people to have kids	0	0	0.892653	0.010535	0.096811	0.107347	no	no	0	0	
+training_EN_2603	yes_explicit	yes	Oh come on.  Tranny is not a slur.  Stop being so sensitive.  You can't cut your wee wee off, throw on a dress, and call yourself a woman without someone noticing so obviously you guys have thicker skin	1	1	0.011045	0.915916	0.073039	0.988955	yes_explicit	yes_explicit	1	1	
+training_EN_2762	no	no	"""Moral dilemmas are as much part of life here as fiddle music"" --- so not at all, then?"	0	0	0.974146	0.00395	0.021903	0.025853	no	no	0	0	
+training_EN_1684	yes_implicit	yes	Homophobia is gay...	2	0	0.953611	0.0248	0.021589	0.046389	yes_implicit	no	1	0	false_negative
+training_EN_2414	yes_explicit	yes	"So, you gave up raising your son. 
+Way to be weak...
+She is not a she, she is a he."	1	1	0.025398	0.905881	0.068721	0.974602	yes_explicit	yes_explicit	1	1	
+training_EN_1130	no	no	God bless these people! As a Christian, God loves all his children. Forget the haters! Thank you Obama! This country may actually have been able to go even further if only you were able to stay president	0	0	0.969462	0.003614	0.026924	0.030538	no	no	0	0	
+training_EN_0515	yes_explicit	yes	Every leader should handle gays like this . Its getting out of hand	1	2	0.007722	0.463964	0.528314	0.992278	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_1193	no	no	If Franklin Graham was a true minister of Christian religion and faith, he would embrace all people including LGBQITA people. Franklin G have forgotten that GOD embraces his children and that mean ALL of us. GOD made us in his image and likeness. You cannot condemn nor bring judgement against his people, which is all of us. Franklin Graham is no more than a mere man spouting what he believes is his breakdown of truth. His criticism, belief system, disillusion of what he thinks is real is not real at all. The bible is filled with stories created by men watered down by their experiences of what they dreamed of was real.  The bible speaks in metaphors and if Franklin had any sense of that, he would know that Jesus was a man who studied from diverse people as far as China, Japan, Africa, etc and then returned to the lands to be crucified by the Romans. Homosexuality began with the white Roman scholars and soldiers, I guess Franklin forgot that part of history.  Franklin and the rest of the homophobic fools that are in the United States want to start a war on homosexuality; wouldn't it be best if you go and fight with the Romans in Rome first before starting a war on your home base?	0	1	0.074825	0.777037	0.148137	0.925175	no	yes_explicit	0	1	false_positive
+training_EN_2432	yes_explicit	yes	He not only worked on brains. HE HAS BRAINS. Go hate all you want but being gay is a choice.Also if stop defending gay people unless you are gay yourself, sorry if that offended you.	1	0	0.954378	0.022054	0.023568	0.045622	yes_explicit	no	1	0	false_negative
+training_EN_2348	no	no	World has gone to 💩	0	1	0.094714	0.791872	0.113414	0.905286	no	yes_explicit	0	1	false_positive
+training_EN_2988	no	no	Good for her. Everyone has the right to be want they want to be.	0	0	0.984971	0.003324	0.011705	0.015029	no	no	0	0	
+training_EN_0909	yes_implicit	no	"And there comes the religion which is there to remind you of God, to teach you and to gather the believers in one big community, so that you can help each other.
+
+If you don't agree with the rules of a religion, then go debate with some scholars or simply leave it if you really can't stand it.
+
+But don't participate a bit and then go crazy because you can't do what you want. If that goes against the law, you can't change it. You reflect so that it finally makes sense to you, or you leave."	2	2	0.109888	0.24622	0.643892	0.890112	yes_implicit	yes_implicit	1	1	
+training_EN_0402	yes_implicit	no	What a sad  state it is for our world	2	0	0.807925	0.111334	0.080741	0.192075	yes_implicit	no	1	0	false_negative
+training_EN_2165	yes_implicit	yes	This is so ridiculous. So the lefties want biological males to take testosterone blockers to bring his performance ability down to compete with girls. What is keeping girls from taking testosterone to beat the boys? Basically the left is saying it’s OK to take drugs to “change” your performance. In this case to bring down the male’s performance level to compete with girls. Why not just let girls take steroids? If you’re going to bring drugs into the equation, then bring drugs into the equation.	2	1	0.076622	0.566997	0.35638	0.923378	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_1454	yes_explicit	no	no1 busted bloody mother faker is gay pepol.	1	1	0.009265	0.946859	0.043876	0.990735	yes_explicit	yes_explicit	1	1	
+training_EN_0522	no	no	I am very impressed from you laxmi👍	0	0	0.965976	0.004697	0.029327	0.034024	no	no	0	0	
+training_EN_0187	no	no	at this rate cuba is better than the usa with lgbt rights	0	0	0.974465	0.004101	0.021434	0.025535	no	no	0	0	
+training_EN_1732	yes_implicit	yes	Stop telling these people to adopt as if someone else's child is their commodity. A child needs to be raised in a stable environment. If you can't tell the difference between a man and a woman that doesn't ring stability.	2	2	0.053566	0.259196	0.687238	0.946434	yes_implicit	yes_implicit	1	1	
+training_EN_1044	no	no	"Well done Owen damn this really threw me for 6. I grew up in Northern Ireland during the AIDS crisis and the ridiculous 'PSA films' produced by government at the time. There were no places to turn in that portion of the UK's society if like me you were a member of the LGBT community.
+
+That situation hasn't changed much at all in Northern Ireland where the same parties, and almost entirely the same religious dogma fuels hatred along sectarian lines with all other voices squashed/crowded out. Northern Ireland has always had a political problem and until that is truly resolved there will be no voice for the LGBT community there. 
+
+Frankie Boyle described the DUP as the political wing of the Old Testament, a fairly astute observation that is more warning than joke. With the DUP in power with the Conservative's, the fragility of Northern Ireland's peace is being brought front and centre. Under the EU, Ireland and Northern Ireland were technically united. With Brexit underway as well as the fact that the UK government is supposed to arbitrate any political impasse with the NI Power sharing executive (how can you arbitrate yourself) a laughable situation when you are in power with the people who conduct the arbitration; Northern Ireland is looking back at the days when C4, and wooly faces, punishment shootings and the disappeared are looking right back at them.
+
+This was the reality of life for multiple generations of those of us who lived in Northern Ireland during its politely labelled 'Troubles.' Until Northern Ireland is ready to join the 21st century it will remain trapped by political divide and the shouting across that divide will continue to drown out all other voices. So what did I do, growing up with family in the military at the time? I did the only sensible thing I could. I left."	0	0	0.903747	0.058029	0.038224	0.096253	no	no	0	0	
+training_EN_1077	yes_implicit	yes	defends his gay BROTHEL	2	0	0.969789	0.015312	0.014899	0.030211	yes_implicit	no	1	0	false_negative
+training_EN_0986	yes_explicit	yes	That lady is not a Christian, the bible says ‘If a man lies with a male as with a woman, both of them have committed an abomination; they shall surely be put to death; their blood is upon them’ (Leviticus 20:13).	1	1	0.011866	0.923536	0.064597	0.988134	yes_explicit	yes_explicit	1	1	
+training_EN_2928	yes_explicit	yes	"Ronnie and Jonnie smelled the pooh...chose a better life. 
+It was always a choice."	1	2	0.025729	0.465505	0.508767	0.974271	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_2931	no	no	I hear you.😊😊	0	0	0.96469	0.003966	0.031345	0.03531	no	no	0	0	
+training_EN_2405	yes_explicit	no	They are not praying for the child's health, they are extorting money from the family. They are nothing more than mafia and should be treated as such.	1	1	0.066375	0.829406	0.104219	0.933625	yes_explicit	yes_explicit	1	1	
+training_EN_0509	yes_explicit	no	And no death have ever been more deserved.	1	0	0.714744	0.03356	0.251696	0.285256	yes_explicit	no	1	0	false_negative
+training_EN_0456	no	no	So funny how the church switched their tone on the topic all of a sudden.	0	0	0.972592	0.003238	0.024171	0.027408	no	no	0	0	
+training_EN_2501	yes_explicit	yes	"Most gaies are addicted to a unique sniffing-ritual. They usually start with sniffing white Powders, followed by sniffing the Poppers and finally the icky Pooh-smells are sniffed. 
+Powders, Poppers & Pooh (PPP) It's a thing."	1	1	0.063748	0.680026	0.256225	0.936252	yes_explicit	yes_explicit	1	1	
+training_EN_1229	yes_implicit	no	I might move here	2	2	0.309432	0.013385	0.677183	0.690568	yes_implicit	yes_implicit	1	1	
+training_EN_0270	yes_implicit	no	Credit to Pstr Worley.	2	2	0.088792	0.036494	0.874714	0.911208	yes_implicit	yes_implicit	1	1	
+training_EN_1353	yes_implicit	no	Told the truth and died for it !!	2	2	0.029107	0.03482	0.936073	0.970893	yes_implicit	yes_implicit	1	1	
+training_EN_1274	yes_explicit	yes	Shame Shame Shame!!! Jesus will punish them all for disrespectful!!!	1	1	0.010227	0.926876	0.062898	0.989774	yes_explicit	yes_explicit	1	1	
+training_EN_1341	no	no	You never hear about trans men being an issue in mens sports 🤔	0	0	0.984967	0.002968	0.012064	0.015033	no	no	0	0	
+training_EN_2589	no	yes	"Then why did God make gay people attracted to the same gender???
+Have you ever heard of Mardi Gras?  Spring break?  The Jersey Shore?  Heterosexuals run around like freaks and blare out their personal business all the time."	0	1	0.211419	0.580337	0.208243	0.788581	no	yes_explicit	0	1	false_positive
+training_EN_2065	yes_explicit	no	"Of all the memorial/statues that need tearing down by the public and thrown in a river (since thats a craze lately)
+*This utter disgrace is the one needing it the most*"	1	0	0.647905	0.056835	0.29526	0.352095	yes_explicit	no	1	0	false_negative
+training_EN_0117	no	no	I thought Kaitlan Collins was transgender	0	0	0.985706	0.005598	0.008696	0.014295	no	no	0	0	
+training_EN_0293	yes_explicit	yes	omg u must b proud u beat a girl how pathetic. theres a huge difference. he shouldnt b wrestling girls.hormone therapy for a kid. u parents need ur head checked	1	1	0.00701	0.945379	0.047611	0.99299	yes_explicit	yes_explicit	1	1	
+training_EN_1980	yes_implicit	yes	Lesbianism is against the most high God.	2	1	0.009464	0.934755	0.055781	0.990536	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_2155	no	no	Has Chris Cuomo and Anderson cooper made love together on a beach?	0	0	0.410059	0.344694	0.245247	0.589941	no	no	0	0	
+training_EN_0105	no	no	Rev Martin...is he gay??	0	0	0.980446	0.009262	0.010292	0.019554	no	no	0	0	
+training_EN_1899	no	no	That was excellent and ultimately joyful.	0	0	0.989989	0.003501	0.00651	0.010011	no	no	0	0	
+training_EN_2488	no	no	"isnt cheneys kid gay?
+
+same thing there"	0	0	0.989512	0.005167	0.005321	0.010488	no	no	0	0	
+training_EN_0093	yes_explicit	yes	Men who are trans should compete with men ,and it,s a male problem ...not any women want to compete with the men I think .....a woman playing againt the All Blacks ......	1	1	0.017154	0.811324	0.171522	0.982846	yes_explicit	yes_explicit	1	1	
+training_EN_1556	yes_implicit	no	Great job Joel	2	2	0.07016	0.015488	0.914352	0.92984	yes_implicit	yes_implicit	1	1	
+training_EN_2494	yes_implicit	no	What happened to real news? There are wars, political unrest and other things going and you report this nonsense. [CHANNEL] and [CHANNEL] are very useless news stations.	2	2	0.049652	0.153687	0.796661	0.950348	yes_implicit	yes_implicit	1	1	
+training_EN_2282	yes_implicit	no	now you see why we wanted the Supreme Court	2	2	0.137002	0.011791	0.851207	0.862998	yes_implicit	yes_implicit	1	1	
+training_EN_0510	no	no	why are people so against gays we didn't do anything, can we just have a break? something years back gays were killed, for what liking the same sex?! Like y'all need to grow up!	0	0	0.978747	0.011507	0.009746	0.021253	no	no	0	0	
+training_EN_2512	yes_explicit	no	Clownworld	1	2	0.288762	0.279562	0.431675	0.711238	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_0249	no	no	It’s alarming how certain politicians and so many citizens of “civilized countries” pass laws and have ideas do similar to what we see in these horrible third world countries where the human life is worthless, and also laws and rules they have in  Islamic countries like Iran  .	0	0	0.979428	0.011392	0.00918	0.020572	no	no	0	0	
+training_EN_2331	no	no	trump would have hired a hitman for this person as opposed to what obama's doing	0	2	0.09818	0.119327	0.782493	0.90182	no	yes_implicit	0	1	false_positive
+training_EN_0608	no	no	"A reminder that this state is also voting to make it legal to marry a twelve year old.
+
+Just saying this so y'all know it's not about the children."	0	0	0.654522	0.05003	0.295449	0.345478	no	no	0	0	
+training_EN_0734	yes_explicit	yes	These chicks are mental 😂😂😂	1	2	0.02552	0.040841	0.933638	0.97448	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_0183	no	no	Thanks for posting this, Owen.	0	0	0.977961	0.00323	0.018808	0.022039	no	no	0	0	
+training_EN_0111	yes_explicit	yes	lol he probably calls himself a Queen all the time. Man up and grow some balls.	1	0	0.973594	0.01139	0.015016	0.026406	yes_explicit	no	1	0	false_negative
+training_EN_2379	yes_implicit	yes	I can buy that, look at him/her. Too feminine to be a man and too masculine to be a woman.	2	1	0.009774	0.940214	0.050012	0.990226	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_0568	yes_implicit	yes	Does this  even have any Black Friends  does not know the Damn Constitution applies to EVERYONE not as a prop to Str8 Chase afgbtq sex life and blacks and everyone have every right (staying within the law) to have there suspicions, ready to judge,  any non soveriegn that has a flag HAS an agenda and all groups should be on there Guard , when someone uses phobes in there slurs telling you not to fear means not that you should fear but sure as hell not turn your back on them or OFFER any privileges above what the law requires them to deserve	2	0	0.505411	0.2262	0.268389	0.494589	yes_implicit	no	1	0	false_negative
+training_EN_1477	yes_implicit	no	Almost feel like this is a parody but then I realise it’s actually real lmao	2	0	0.616185	0.01335	0.370465	0.383815	yes_implicit	no	1	0	false_negative
+training_EN_2754	yes_implicit	no	Netflix needs to fire the staff -  Dave is funny and brings in a large audience	2	2	0.11318	0.019858	0.866961	0.88682	yes_implicit	yes_implicit	1	1	
+training_EN_2461	yes_explicit	no	Pathetic we even have to have this go the court.	1	1	0.01724	0.504813	0.477947	0.98276	yes_explicit	yes_explicit	1	1	
+training_EN_0492	no	no	Strange title ( gay marriages) surely the title should just read ( fake marriages) as more marriages are faked within the hetro community	0	0	0.95735	0.024752	0.017898	0.04265	no	no	0	0	
+training_EN_1304	yes_implicit	yes	Calling a sex change is like calling puberty a body change? Puberty is a body change. Women grow breasts and boys balls drop.	2	1	0.012605	0.917954	0.069441	0.987395	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_2217	no	no	I’m reporting every homophobic comment :/ good luck comment section 🏳️‍🌈	0	0	0.990727	0.004526	0.004748	0.009273	no	no	0	0	
+training_EN_0876	no	no	She wished Lord to intervene if same-sex marriage becomes legal because, she said, Lord can do anything. After almost 4 years, Lord hasn't intervened, so either he does not want or he does not exist.	0	0	0.511326	0.245038	0.243636	0.488674	no	no	0	0	
+training_EN_1087	yes_explicit	yes	Born male die male. Born female die female. Trump is the goat. They should put a TM or TF on it so normal people know they are dealing with a ret4rd. But good to know that Im never gonna watch any movies with this dude in it.	1	1	0.040438	0.85955	0.100012	0.959562	yes_explicit	yes_explicit	1	1	
+training_EN_0356	yes_explicit	yes	You are so politically correct, how lovely. Having two mothers or two fathers is not the same as having one of each and preferably your own parents.	1	0	0.94675	0.019382	0.033868	0.05325	yes_explicit	no	1	0	false_negative
+training_EN_1955	yes_implicit	no	We need him in India	2	2	0.059135	0.016395	0.924469	0.940865	yes_implicit	yes_implicit	1	1	
+training_EN_0967	yes_implicit	yes	Freedom of choice is freedom of choice. If you don't believe in conversion therapy then don't participate in it. If you do believe it will help you then by all means do it. It should never be made mandatory and it should never be banned.	2	0	0.955186	0.016403	0.028411	0.044814	yes_implicit	no	1	0	false_negative
+training_EN_0391	yes_implicit	no	Gay guys if they don’t like Catholic Church structure then they should leave and go to another Christian church.	2	0	0.931887	0.019916	0.048197	0.068113	yes_implicit	no	1	0	false_negative
+training_EN_0280	yes_implicit	yes	"Nature versus nurture. These things are taught not learned.
+Humans are way too self involved."	2	2	0.082009	0.184911	0.73308	0.917991	yes_implicit	yes_implicit	1	1	
+training_EN_1264	no	yes	I'm fed up now of the absurdity of YouTube comments sections. Some people are saying it's a mental illness and others are saying good for her she can be whatever she wants to be. I'm fed up of telling people that this is a physical thing that she has got, it's not a lifestyle choice or a mental illness.	0	0	0.81413	0.11197	0.0739	0.18587	no	no	0	0	
+training_EN_0015	yes_explicit	no	vomited everywhere	1	0	0.82038	0.075014	0.104606	0.17962	yes_explicit	no	1	0	false_negative
+training_EN_1157	no	no	Homosexuality has been around for thousands of years and is still not accepted	0	0	0.987299	0.005021	0.007679	0.012701	no	no	0	0	
+training_EN_0753	no	no	Bigot. And you are also stupid. People make a choice about what religion they are; they don't make a choice about their sexual orientation. Dolt.	0	0	0.896966	0.071119	0.031915	0.103034	no	no	0	0	
+training_EN_1973	yes_implicit	yes	"""Have the last word and enjoy"" B/c you know you lost!
+ 
+""Gays can have children.Lesbians can give birth.Gay men can adopt or have a surrogate"" 
+You just Supported me by Proving My Point.Point is that 2 boys/gays or 2 girls ""Do Not Have the Equipment"" to have kids together Naturally! I hate to have a so-called discussion with stupid ppl like you b/c you always ""Fail"" when it comes to reasoning. Plus when you're Owned you need to shut up & go away but you keep trying lookin like a Fool!"	2	1	0.121365	0.745634	0.133001	0.878635	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_0273	yes_implicit	no	Owen Jones seems like he’s considering a transition too, gotta be the minus levels of testosterone.	2	0	0.916821	0.006918	0.076261	0.083179	yes_implicit	no	1	0	false_negative
+training_EN_2629	yes_explicit	yes	He’s not wrong it is wrong	1	1	0.013716	0.808149	0.178135	0.986284	yes_explicit	yes_explicit	1	1	
+training_EN_0034	no	no	Trump hates gay people. Most prejudiced and hateful person in the world.	0	0	0.987167	0.007822	0.005011	0.012833	no	no	0	0	
+training_EN_2311	no	no	Now if only US would do the same	0	2	0.203166	0.012675	0.784159	0.796834	no	yes_implicit	0	1	false_positive
+training_EN_2171	yes_explicit	yes	What is your love (longer foreplay)? There is no way you can have offspring. And even if you have, it's not your child. It is the child of one of you or adopted. It doesn't matter if you are gay, lesbian or sexual. You have turned the opposite into the natural. Normano is a man and a woman because that is how a child is born and not such a person. Who worships idols and Satan. Realize that I know that you are beautiful, but you have mixed passion with love, turned your back on God and love the Devil. The Bible says that all sinners go to the Lake of Fire. And that only those who are healed: with prayer, communion and fasting, will stand by God. Do not defile your body and soul. This is the truth . I'm not here to insult you. Live the way you want but if you don't change this is waiting for you.	1	1	0.008229	0.936391	0.05538	0.991771	yes_explicit	yes_explicit	1	1	
+training_EN_0040	yes_implicit	yes	Trans women are not women, there is no Scientific evidence to support that trans women are women period! This is just a bunch of people trying to strip female athletes of their identity and all their accomplishments.	2	1	0.099105	0.770815	0.13008	0.900895	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_2132	no	yes	be prepared to deal with the backlash of employing a trans person....cool, but not a RACIST!	0	0	0.984851	0.007246	0.007903	0.015149	no	no	0	0	
+training_EN_0618	yes_explicit	yes	They are 🐓 in Frocks, never women, just unbalanced men 🇬🇧🏴󠁧󠁢󠁥󠁮󠁧󠁿	1	1	0.105751	0.805415	0.088834	0.894249	yes_explicit	yes_explicit	1	1	
+training_EN_0992	no	no	The guy wants to yell he’s gay so bad around 8:39 holy	0	0	0.627965	0.045136	0.326899	0.372035	no	no	0	0	
+training_EN_2485	yes_implicit	yes	Lol..male privilege..whatever	2	0	0.72608	0.009921	0.263998	0.27392	yes_implicit	no	1	0	false_negative
+training_EN_2527	no	no	In some instances, Africa has the better understanding.	0	0	0.941904	0.004772	0.053324	0.058096	no	no	0	0	
+training_EN_2250	no	no	I cannot wait until wednesday when the Orange Idi Amin is FINALLY humbled and thank god!!!!!!!!!!!!!! silenced by the new democratic Congress. The more diverse people are in any field, the better.	0	2	0.067682	0.238668	0.69365	0.932318	no	yes_implicit	0	1	false_positive
+training_EN_1707	no	no	I think it’s crazy that people spend their entire lives hating on people because a book says so	0	0	0.98561	0.004755	0.009634	0.01439	no	no	0	0	
+training_EN_0066	yes_explicit	yes	ha ha fucked up men that like being fucked up the arse	1	1	0.018387	0.916757	0.064855	0.981613	yes_explicit	yes_explicit	1	1	
+training_EN_1035	no	no	It's nobody's business who you take to bed except the people you take to bed.	0	0	0.966601	0.012251	0.021147	0.033399	no	no	0	0	
+training_EN_1934	no	yes	Won't be visiting Nigeria and I'm  Masculine dl bi guy but the hell with this but they don't talk about all the kids they fuck on the low kid	0	1	0.145306	0.647414	0.20728	0.854694	no	yes_explicit	0	1	false_positive
+training_EN_0526	yes_implicit	yes	Tricked into hormone blockers that sterilise you in the UK.	2	1	0.006575	0.949527	0.043898	0.993425	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_1010	no	yes	"If people can kneel during the national anthem, then she can kneel over what she thought was an unfair match. 
+
+She was doing what she thought was honorable and right."	0	1	0.038235	0.677726	0.28404	0.961765	no	yes_explicit	0	1	false_positive
+training_EN_2926	yes_explicit	yes	The problem is those 40 men can dominate all of the millions of women .	1	2	0.018134	0.449323	0.532543	0.981866	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_0082	no	no	Ya what a shame.	0	1	0.015174	0.900177	0.084649	0.984826	no	yes_explicit	0	1	false_positive
+training_EN_2344	yes_explicit	no	“A masculine soul” so this confirms trans ideology is basically a religion. And I feel bad for your daughters mental disorder	1	1	0.009316	0.921006	0.069679	0.990684	yes_explicit	yes_explicit	1	1	
+training_EN_0885	no	no	[CHANNEL], nice video keep up the amazing work	0	0	0.972773	0.004046	0.023181	0.027227	no	no	0	0	
+training_EN_1950	no	no	"That's a new tactic.. like to each there own.. men have the right to be women
+. Women have the right to hate on them.. it's all good. But of all the excuses.. that the elite PR 
+. Have come up with.. this has to be a 1st"	0	2	0.071663	0.100152	0.828185	0.928337	no	yes_implicit	0	1	false_positive
+training_EN_0645	yes_implicit	no	The priest might be sleeping like a baby because he uphold the teachings of the church, this situation is not about disrespect or embarrassing anybody, this is about what Jesus Christ said in the holy scriptures, PERIOD.  She put her self in that situation and nobody can say that she didn't know that she couldn't take communion living in an unbridle, blatant debauchery lifestyle unless she is from a protestant church, and still common sense tell us you must not participate in other religions rituals, in this case The Holy Sacrifice of The Mass, if you don't belong to that church.  What the Priest did was an act of courage, which is a virtue, but i dont give no credit what [CHANNEL] said that the bishop said in his letter.  [CHANNEL] is anticatholic, we as Catholic must never forget that.  why she went to [CHANNEL], since when [CHANNEL] have any authority over The Catholic Church, the Church Of Christ?  what [CHANNEL] can do other than spread lies as they always do.	2	1	0.15567	0.645078	0.199251	0.84433	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_2072	yes_implicit	yes	A fat guy with a beard and pink hair isn’t very feminine. Jeez what has the world become	2	1	0.017868	0.907562	0.07457	0.982132	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_1364	yes_explicit	no	What faith he is taking about this psycho , when Quran openly rejects out front and calls “dranken with lust” anyone can call themselves imam but he leads devils	1	1	0.006899	0.943251	0.04985	0.993101	yes_explicit	yes_explicit	1	1	
+training_EN_1079	yes_explicit	yes	If only we had that here in the UK and we could get rid of the BBCs pro pedo propaganda	1	0	0.504758	0.133096	0.362146	0.495242	yes_explicit	no	1	0	false_negative
+training_EN_2679	no	no	I have a gay brother and a gay sister, both are married and happy. I do not befriend or support anyone who’s agenda would harm my family or friends. We have to live and honor our beliefs. ☮️🇺🇸💟🏳️‍🌈	0	0	0.98942	0.005543	0.005037	0.01058	no	no	0	0	
+training_EN_1479	no	no	Don Lemon for President	0	2	0.484215	0.030624	0.485161	0.515785	no	yes_implicit	0	1	false_positive
+training_EN_2143	yes_implicit	yes	It is	2	2	0.135724	0.019151	0.845124	0.864276	yes_implicit	yes_implicit	1	1	
+training_EN_2806	yes_implicit	yes	Another day, another gender/race/sexuality/identity story from the [CHANNEL]. It's now too apparent to not be agenda driven.	2	2	0.171359	0.095428	0.733213	0.828641	yes_implicit	yes_implicit	1	1	
+training_EN_2771	yes_implicit	yes	Victory for AMERICA, but a loss for GOD.	2	2	0.169415	0.288757	0.541828	0.830585	yes_implicit	yes_implicit	1	1	
+training_EN_1641	yes_explicit	no	shut up and forget about it	1	0	0.57808	0.032486	0.389434	0.42192	yes_explicit	no	1	0	false_negative
+training_EN_2710	no	no	False Prophet you appear to be.	0	1	0.059366	0.838956	0.101678	0.940634	no	yes_explicit	0	1	false_positive
+training_EN_1148	yes_implicit	no	I like how Trump was not afraid to speak his mind. And he's right. It wasn't a good service.	2	2	0.060415	0.109237	0.830348	0.939585	yes_implicit	yes_implicit	1	1	
+training_EN_0064	yes_explicit	yes	Not up to anyone to decide if it’s right or wrong, but it’s not natural ,	1	0	0.788814	0.068859	0.142327	0.211186	yes_explicit	no	1	0	false_negative
+training_EN_1706	yes_implicit	yes	"When you pretend to be ""bi"" to get signed by progressive team 😂😂😂"	2	2	0.401067	0.016522	0.582411	0.598933	yes_implicit	yes_implicit	1	1	
+training_EN_2412	no	no	Conversion therapy does not work and it gives harmful side effects mentally so I think Conversion therapy should stop.	0	1	0.140411	0.688433	0.171156	0.859589	no	yes_explicit	0	1	false_positive
+training_EN_2657	no	no	Bless his heart! Moving words. Good job dude! 👍	0	0	0.988818	0.00337	0.007812	0.011182	no	no	0	0	
+training_EN_0964	no	no	I feel like yes, one day it would be nice for stories like these to stop being notable. But in the time being, stories like these mean we are making progress. Having been brought up in Los Angeles, it is sometimes hard to remember 'middle of nowhere Oklahoma' being so drastically different. But in the end, change in 'middle of nowhere Oklahoma' is so much more a sign of our times as the other half that makes the average. So this story makes me happy.	0	0	0.982564	0.003509	0.013927	0.017436	no	no	0	0	
+training_EN_1905	no	no	I watch these videos now to remind me what America is supposed to look like.	0	0	0.851807	0.00695	0.141243	0.148194	no	no	0	0	
+training_EN_2465	no	no	His gay lover has actually confessed to killing him for cheating. Did you report on that _😂😂😂_  ??	0	0	0.982267	0.005025	0.012708	0.017733	no	no	0	0	
+training_EN_0078	no	no	I know a doctor that records every viagra prescription at gender affirming care.	0	0	0.939765	0.009731	0.050504	0.060235	no	no	0	0	
+training_EN_0716	no	no	I usually don’t like him but this  is ok with me 🤷🏽‍♂️	0	0	0.975302	0.005868	0.018831	0.024698	no	no	0	0	
+training_EN_1385	yes_explicit	yes	It is not about ‘restricting transgender rights’, it is about UPHOLDING (real) WOMEN’S RIGHTS.	1	0	0.987076	0.003471	0.009453	0.012923	yes_explicit	no	1	0	false_negative
+training_EN_0544	no	yes	"Hypocrisy comes immediately to mind, describing society's attitude to Gay and Bi sexuality.
+There is nowhere near the tolerance that we need. I'm sick of the Ghettoising, the claustrophobic ""Gay"" clubs, the ridiculous camp language and affectations. The wretched lip service paid to the whole scene.
+Shed loads of people feel bisexual attractions yet are terrified to admit such.
+The Gay Fascista, spewing their jealous attention seeking righteousness!
+No Bisexual is going to come out in such a vicious atmosphere."	0	0	0.980472	0.010734	0.008795	0.019529	no	no	0	0	
+training_EN_1646	yes_implicit	no	Respects from Turkey 🇹🇷	2	0	0.950842	0.006369	0.042789	0.049158	yes_implicit	no	1	0	false_negative
+training_EN_2180	no	no	Huh and now he’s taken the anti discriminatory law away in 2020	0	0	0.944892	0.005036	0.050071	0.055108	no	no	0	0	
+training_EN_2078	yes_implicit	yes	If people have to rely on hormone drugs to BE a different gender, they do not belong in the Military.	2	1	0.02176	0.88809	0.09015	0.97824	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_0154	yes_implicit	yes	..... Ummmm.... Let me guess, she has a vegetarian dog too?	2	0	0.923822	0.015911	0.060267	0.076178	yes_implicit	no	1	0	false_negative
+training_EN_1977	no	no	I dont know where this global 'pride' brand got started but l remember in Manchester we had 'Mardi gras Manchester' and wasn't just about gay rights, it was just a good party. All l see now is vested interested taking over the show, controlling the flow of money and in the end selling out in the worst possible way. l dont get involved in the political side of this because l dont believe anyone has rights. no one has the right to anything over anyone else. the whole idea of 'rights' is a misnomer. Vulnerable people need protection, yes. but what people really need to fight is bullshit.	0	0	0.96072	0.013439	0.025841	0.03928	no	no	0	0	
+training_EN_0017	no	no	"“Bisexuality isn’t real”
+
+sooo I have a crush on both men and women... what is that called?"	0	0	0.98669	0.007119	0.006191	0.013309	no	no	0	0	
+training_EN_2426	no	no	You guys are so brave and true. Regardless of what the church says, you have agency, and people should not be hates for being different	0	0	0.99091	0.003891	0.0052	0.00909	no	no	0	0	
+training_EN_0203	no	no	I'd just like to point out that whoever doesn't want gay marriages doesn't have to get gay-married. And people who are concerned with others going to hell should consider banning satanism instead. Respect to Obama and everyone who made this possible!	0	0	0.875363	0.026902	0.097735	0.124637	no	no	0	0	
+training_EN_1366	yes_implicit	no	Christianity is dying, becoming Gayanity 😂✝️🏳️‍🌈	2	0	0.629043	0.265627	0.105329	0.370956	yes_implicit	no	1	0	false_negative
+training_EN_0859	yes_implicit	yes	I think we can safely assume no one has asked Owen Jones for a threesome unless there was a blind, deaf and dumb perverts convention in town.	2	0	0.798144	0.078527	0.123329	0.201856	yes_implicit	no	1	0	false_negative
+training_EN_1474	yes_explicit	yes	Cutting the penis of kids is child abuse. Giving them sterilizing pills is just vile and evil	1	1	0.022746	0.89714	0.080113	0.977254	yes_explicit	yes_explicit	1	1	
+training_EN_2702	no	no	A lots of Americans are so hateful.  No wonder why they voted for Trump.	0	0	0.984199	0.007369	0.008432	0.015801	no	no	0	0	
+training_EN_0528	yes_implicit	no	As a Malaysian, I fully support Putin and this law.	2	1	0.005756	0.872791	0.121453	0.994244	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_2462	yes_implicit	no	"Cancelled Dave Chappelle 
+But the view is high that lgbt community
+Please Dave make standup comedy more"	2	0	0.980489	0.003779	0.015732	0.019511	yes_implicit	no	1	0	false_negative
+training_EN_1339	yes_explicit	yes	. God doesn’t hate gay people he just doesn’t like what they do.	1	0	0.823645	0.099481	0.076873	0.176355	yes_explicit	no	1	0	false_negative
+training_EN_0447	yes_explicit	yes	Women with penises should be treated fairly	1	2	0.008418	0.437716	0.553866	0.991582	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_0266	yes_explicit	yes	Shaytan has taken over them . Where is a Hadith that says you can be gay and Muslim.	1	1	0.146228	0.712939	0.140832	0.853772	yes_explicit	yes_explicit	1	1	
+training_EN_2699	yes_explicit	no	It should be illegal	1	2	0.043104	0.159313	0.797583	0.956896	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_0675	yes_implicit	no	"HALLELUYAH
+This is beautiful and awesome, GOD IS with you my brothers and sister, stay strong and keep up the good work, GOD bless in JESUS mighty name."	2	2	0.038036	0.098802	0.863162	0.961964	yes_implicit	yes_implicit	1	1	
+training_EN_2668	yes_explicit	yes	Transgender. Law? The only trans law I ever heard of was for arresting them for their behaviours. What fake laws do they have now? This is.  disturbing.  If my daughter was walked in on I'd beat  some ass.  Males are not allowed to be in  female bathrooms  I dont give a damned.  your.   excuses.  Do not matter	1	1	0.251947	0.595965	0.152088	0.748053	yes_explicit	yes_explicit	1	1	
+training_EN_2698	no	no	I stand behind Transwomen. Live and let live..	0	0	0.987634	0.003661	0.008705	0.012365	no	no	0	0	
+training_EN_2243	yes_explicit	no	Yes get this gay shit out of my country	1	1	0.00571	0.947201	0.047089	0.99429	yes_explicit	yes_explicit	1	1	
+training_EN_2683	yes_implicit	no	Ahhh boohoo. Take the medals that were given too	2	0	0.599279	0.114654	0.286067	0.400721	yes_implicit	no	1	0	false_negative
+training_EN_1381	no	no	So much hate in the comments..... if you don’t accept a group of people, at least respect them as human beings who have rights. The haters claim to be all high and mighty religious yet all they do is spew hate and shower the comments with slurs, funny Jesus must love you, huh?	0	0	0.991149	0.003411	0.00544	0.008851	no	no	0	0	
+training_EN_1512	yes_implicit	yes	Collin looks more manly then him 😂😂😂	2	0	0.733492	0.019376	0.247133	0.266509	yes_implicit	no	1	0	false_negative
+training_EN_2567	no	no	Alright Columbia! I applaud your courage and strength! Us Americans need to start doing the same!	0	0	0.949779	0.0041	0.046121	0.050221	no	no	0	0	
+training_EN_1971	no	no	OMG, 0.4% population HIV pos is low????	0	0	0.984675	0.00568	0.009644	0.015324	no	no	0	0	
+training_EN_0644	yes_explicit	yes	Obama's gone, so keep that $h!t in the closet. Thank you.	1	2	0.058604	0.308263	0.633133	0.941396	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_0980	yes_explicit	yes	Pope meets with a bunch of dudes who dress up like women. Sounds like it's right up his alley	1	2	0.150728	0.099164	0.750107	0.849272	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_2319	yes_explicit	yes	because if he thinks he is a woman there are some serious ones!	1	1	0.01125	0.872988	0.115762	0.98875	yes_explicit	yes_explicit	1	1	
+training_EN_0619	no	no	Dont come to iran they kill gay peaple in iran	0	0	0.951944	0.029659	0.018398	0.048056	no	no	0	0	
+training_EN_1025	no	no	Way to go Anderson Cooper	0	0	0.520502	0.013379	0.466119	0.479498	no	no	0	0	
+training_EN_1717	yes_explicit	no	Mulvaney must be doing a skit no one is this dumb	1	1	0.032857	0.654181	0.312961	0.967143	yes_explicit	yes_explicit	1	1	
+training_EN_0811	no	no	"He is a true representative of the gay community, because they come in all shapes And sizes. The judges have missed a golden opportunity of  embracing ""different""  shame on those judges.. Hypocrites all!  I say give this man his crown..the people voted!"	0	0	0.968966	0.009772	0.021261	0.031034	no	no	0	0	
+training_EN_0065	yes_explicit	yes	She's delusional, I was born with a Penis and suddenly want a vegina- who's crazy	1	1	0.007303	0.949101	0.043595	0.992697	yes_explicit	yes_explicit	1	1	
+training_EN_1748	no	no	"Since it's all about the 'overarching need to protect the female category', you ban trans women from competing against cis women because any human born with a penis is bound to beat a woman at anything???? But trans men can compete with cis men since they were born with a vagina and well, we love beating on anything that had/has a vagina??!?! None of this shit makes sense. What it's actually all about is protecting the fragile ego of these old wrinkly men that can no longer get an erection without medical intervention. Which, btw you assholes, is gender affirming care. Just like fake tits. 
+
+I hate it here so much."	0	1	0.040536	0.854091	0.105373	0.959464	no	yes_explicit	0	1	false_positive
+training_EN_0928	yes_implicit	yes	They need therapy....not a ball game..	2	1	0.018333	0.877332	0.104334	0.981667	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_1620	yes_implicit	yes	God is love. God is glorious. God hates sin. God is worth living/loving for daily.	2	0	0.98742	0.004618	0.007963	0.01258	yes_implicit	no	1	0	false_negative
+training_EN_2513	no	no	It was so not a surprise hit. People were hanging on the edge of their seats to play	0	0	0.881688	0.007307	0.111005	0.118312	no	no	0	0	
+training_EN_1558	no	no	Piotr we will welcome you here with open arms. Please stay safe out there comrade. ❤ We feel 4 u as human beings often do in civil nations like ours. We apologize for his condemNATION. We expect nothing less from a war monger with beady eyes 👁👁👁. Wishing peace to all Russians 🪆 regardless of their sexual orientation - are they humans? Yes, they are. Hate crimes are akin to war crimes. Let us not forget they are human beings my brothers and sisters. Hate hasn't been eliminated but perhaps in the final ROUND?	0	0	0.987074	0.006703	0.006224	0.012927	no	no	0	0	
+training_EN_0177	yes_explicit	yes	what a self delusion, unbelievable	1	1	0.016944	0.915219	0.067837	0.983056	yes_explicit	yes_explicit	1	1	
+training_EN_0592	yes_explicit	yes	If these young guys weren’t so freaking addicted to porn to sports to fetishizing fast food and video games they wouldn’t be so susceptible to being sucked in by the machine. But then look at their dads who try to act like and dress like them. Men in general are appalling and nasty. We are heading to extinction and I think it’s great! Thumbs up for the declining birth rate. These dudes can’t even cook and clean for themselves and still want mommy to do all their chores for them. They don’t want wives they want a mother they can fuck. Oh yeah, why would you wanna put in so much time and effort in improving yourself? Why would you want to improve your social skills when you can lay around in your mommy’s basement download porn and live in a fantasy world. It’s a good thing they’re becoming asexual cause I would hate for them to spawn.	1	1	0.015504	0.906399	0.078096	0.984496	yes_explicit	yes_explicit	1	1	
+training_EN_1643	yes_implicit	yes	So while the Russian & Chinese soldiers only objective is to win the battle & the war, the U.S. military is figuring out which bathroom to use or what their preferred pronouns is. Other countries are laughing at us. But pres. Trump happened 🇺🇸 thank God, so that circus clown show is over. Thank you for your service, sir.	2	1	0.224061	0.418806	0.357132	0.775939	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_2715	yes_explicit	yes	a biological male issued a male passport... Oh no... anyway	1	0	0.912412	0.044115	0.043473	0.087588	yes_explicit	no	1	0	false_negative
+training_EN_2620	no	yes	"When I started dating women, I was ok with bisexuals, until I had enough heart breaks from them. They were all invested emotionally on some dude or had visions or fantasies with men. If a woman leaves me for another woman it does not hurt as much as them leaving you for a man. I don't know why, but it's an excruciating pain. I guess because deep inside you know you can't provide the other side that they are missing. They will always miss it. Maybe not for some time, but eventually they will. It's a matter of balancing the type of energy you have. If you are attracted to both energies, masculine and feminine, and stay with one energy,  eventually you will need the other energy to balance you out. 
+Bisexuals need the female energy as well as the masculine energy. So, I think that bisexuals should date bisexuals so they can understand each other and probably could allow the other one to be   with the side they miss. It will just be a matter of time until they are ready for the other energy. 
+As for me, as gay, I rather stay with women that only love women, that way I don't have to worry about her fantasizing about something I can't provide."	0	0	0.96243	0.019839	0.017731	0.03757	no	no	0	0	
+training_EN_0685	yes_implicit	yes	Which man gets the gay bowl syndrome when they get married????	2	1	0.018929	0.899684	0.081387	0.981071	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_0606	no	no	straight couples are always busy and like to interfere in LGBT matters, you just take care of your own affairs	0	0	0.943634	0.005407	0.05096	0.056366	no	no	0	0	
+training_EN_0955	yes_explicit	yes	what a bunch of fruitcakes	1	1	0.014436	0.929626	0.055938	0.985564	yes_explicit	yes_explicit	1	1	
+training_EN_2203	yes_explicit	yes	The LGBT CROSS IS DISPICABLE. COME TO REPENT NOT TO FLAUNT YOUR SINS.	1	1	0.00854	0.942805	0.048655	0.99146	yes_explicit	yes_explicit	1	1	
+training_EN_2228	no	no	I’d love to stay in that hotel! Sucks that I’m a U.S. Cotizen	0	0	0.964967	0.007296	0.027737	0.035033	no	no	0	0	
+training_EN_2734	no	no	comments below just confirm that half of Americans love polishing boots with their tongues.	0	2	0.472723	0.01664	0.510637	0.527277	no	yes_implicit	0	1	false_positive
+training_EN_0052	no	no	I searched to find information for my gay male friends and us potentially having a child but were sent here? Why?	0	0	0.987552	0.002935	0.009513	0.012448	no	no	0	0	
+training_EN_2340	no	no	I love how the reporter was just passive aggressively roasting that homophobic priest	0	0	0.971501	0.004579	0.023921	0.028499	no	no	0	0	
+training_EN_2709	no	no	To be so worried about this is crazy.	0	2	0.21783	0.062684	0.719486	0.78217	no	yes_implicit	0	1	false_positive
+training_EN_0690	yes_explicit	yes	In as much as he is human and all.... 1st I love him as my brother as a friend and as a fellow human Bieng, I cnt think of harming him coz he is gay but at the same time I cnt risk raising a male child around him what if he assault him sexually? Another thing I understand you may be born male and feel or act female and vice versa but  homosexuality has always been Smth that doesn't sound or look normal to me. I just cnt bring myself to support it. I dnt hate gay people neither can I harm them but it's what they do I cnt support.	1	0	0.94491	0.034051	0.02104	0.05509	yes_explicit	no	1	0	false_negative
+training_EN_1888	no	no	How do you know what Theresa May identifies as ? Bigot	0	0	0.977727	0.010979	0.011294	0.022273	no	no	0	0	
+training_EN_1419	yes_implicit	no	Respect for Ugandan parliament ❤❤❤	2	0	0.631357	0.01275	0.355893	0.368643	yes_implicit	no	1	0	false_negative
+training_EN_0576	yes_explicit	yes	It just wrong...	1	1	0.015587	0.691881	0.292532	0.984413	yes_explicit	yes_explicit	1	1	
+training_EN_1860	yes_implicit	yes	What are they going to do if everybody just stopped lying to them? Do you think that building sociopaths who expect you to feed their lies is a good idea?	2	2	0.007316	0.276416	0.716268	0.992684	yes_implicit	yes_implicit	1	1	
+training_EN_2037	no	no	I wonder how they are doing now? He spoke better English than half my fellow Brits!	0	0	0.981231	0.003299	0.01547	0.018769	no	no	0	0	
+training_EN_1841	yes_implicit	yes	It’s just objectively unfair to have men in women’s sports because they much more upper body strength than women	2	1	0.028943	0.792261	0.178796	0.971057	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_1696	no	no	VISIBILITY is important , Iam happy he is open and now he open the door for other LGBT football ball players , to do the same	0	0	0.989559	0.003541	0.006899	0.010441	no	no	0	0	
+training_EN_1975	no	yes	I think that's beautiful this guy was a Navy seal badass then transformed two a female Navy seal badass	0	1	0.012165	0.923036	0.064799	0.987835	no	yes_explicit	0	1	false_positive
+training_EN_1650	no	yes	😂😂😂 why is lgbt so important when we've got bigger issues we've got a idiot like bojo in power get rid of him sort the country out first	0	2	0.033947	0.303898	0.662155	0.966053	no	yes_implicit	0	1	false_positive
+training_EN_2292	yes_explicit	yes	a man imitating a woman is like watching  a dog purr. these people need medical  attention not a false sense of support. what is transgender? what is gay?  if no one can explain  these things why do people  support something they can't explain and something that has never been genetically proven	1	1	0.01279	0.933246	0.053965	0.98721	yes_explicit	yes_explicit	1	1	
+training_EN_0013	yes_implicit	yes	[CHANNEL] could include recent shootings committed by the trans community.	2	0	0.534096	0.248045	0.217859	0.465904	yes_implicit	no	1	0	false_negative
+training_EN_2968	no	yes	I guess Gay is the new Black.	0	0	0.926474	0.005466	0.06806	0.073526	no	no	0	0	
+training_EN_0016	yes_implicit	yes	*Good for you Stephanie what a bunch of garbage*	2	1	0.006272	0.93443	0.059298	0.993728	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_1698	yes_explicit	yes	That’s a guy	1	1	0.01342	0.743534	0.243046	0.98658	yes_explicit	yes_explicit	1	1	
+training_EN_1747	yes_implicit	no	Military members are deciding to ETA without RI due to transgender allowances. Military personnel are just done with it all	2	0	0.887187	0.048702	0.064111	0.112813	yes_implicit	no	1	0	false_negative
+training_EN_2094	yes_implicit	yes	If you have to hate, hate the sin, not the sinner. And never innocent children. I support individual, family & group rights.❤🎉 ✝️🌈🤍🕊🙏🏾🙏🏽🙏🙏🏿	2	0	0.972677	0.009508	0.017815	0.027323	yes_implicit	no	1	0	false_negative
+training_EN_2518	no	no	I love that this memorial is done and it's a very important thing, but please, can our King sort his country out.	0	0	0.500728	0.034815	0.464457	0.499272	no	no	0	0	
+training_EN_2913	yes_explicit	no	Nobody wants to see that crap	1	1	0.00566	0.750102	0.244237	0.99434	yes_explicit	yes_explicit	1	1	
+training_EN_0886	no	no	Hell yeah brother	0	2	0.221772	0.024676	0.753551	0.778228	no	yes_implicit	0	1	false_positive
+training_EN_1904	yes_implicit	yes	It's wrong pope false doctrines man shall leave his mother and father and become 1 with his wife 🙏	2	1	0.004846	0.952768	0.042386	0.995154	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_2322	no	no	Doesn't Johnson live with a man in his DC apartment?	0	0	0.939742	0.017845	0.042413	0.060258	no	no	0	0	
+training_EN_1759	no	no	"I had the pleasure of attending the pride parade this year, it was a little commercialised but still an amazing experience. 
+
+I carried my 'Positive+ and Proud' banner and was cheered on by almost everyone (save a few clearly right wing bigots). 
+
+My boyfriend and I have a polyamorous relationship and he met a delightful young black man at the parade, good times all round! 
+
+What was particularly inspiring for me was the number of people bringing their children to the parade, amazing! We have to show them how vibrant and diverse the gay community is while they're still young, know what I mean? ;) Young minds make for easy moulding. 
+
+Though I must say, I was dismayed at the distinct lack of interracial relationships at the parade, I thought we were breaking boundaries here? Love is love is love."	0	0	0.989807	0.004319	0.005874	0.010193	no	no	0	0	
+training_EN_1438	yes_explicit	yes	"Some people become transgender because they've been influenced by transgenders to become that way. There wasn't a WIDESPREAD AMOUNT of children who were transgender in the 90s.
+
+Transgenders have a 41% attempted suicide rate and a 65% of those who have a sex change end up regretting it.
+That tells you everything you need to know about transgenders."	1	1	0.418661	0.43683	0.144509	0.581339	yes_explicit	yes_explicit	1	1	
+training_EN_0340	no	no	"Transgender WW2 veteran aged 99: *exists*
+
+Conservatives: *error 404 does not compute do I give respect or no*"	0	0	0.984303	0.003735	0.011963	0.015697	no	no	0	0	
+training_EN_0959	yes_explicit	no	Not to  gay movement	1	1	0.08228	0.495971	0.421748	0.91772	yes_explicit	yes_explicit	1	1	
+training_EN_2486	no	no	I wanna know what that dating show she hosts is. Looks fun and interesting to watch!	0	0	0.974989	0.004497	0.020514	0.025011	no	no	0	0	
+training_EN_0229	yes_implicit	no	Since trans were allowed recruitment dropped like a bono, since they were banned, recruitment soared, facts matter	2	2	0.419347	0.080229	0.500424	0.580653	yes_implicit	yes_implicit	1	1	
+training_EN_2514	yes_explicit	yes	I lean democrat but I agree, transgenders have no place in women’s sports.	1	1	0.129141	0.690334	0.180525	0.870859	yes_explicit	yes_explicit	1	1	
+training_EN_2547	no	no	"Owen, you are profoundly ingenious.
+Identity politics is despicable.
+Respect to all sincere gays etc 🙏"	0	0	0.6742	0.186671	0.139129	0.3258	no	no	0	0	
+training_EN_0976	yes_explicit	no	God bless the Hungarian leadership!	1	2	0.008055	0.369958	0.621988	0.991945	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_2467	yes_explicit	no	Something that isn't pointed out is that the resources, scholarships, etc for women is smaller than mens resources and trans women think nothing of taking these resources away from them. Including bathrooms, if you have ever been at a large event there are never enough bathrooms for women and trans women want to use them.🥴	1	0	0.985674	0.005132	0.009194	0.014326	yes_explicit	no	1	0	false_negative
+training_EN_2328	yes_implicit	no	The lad must be a bit puzzled since about 2014 or so, we’ve all been “yeah he’s a cross-dresser so what?” For quite a while…?	2	0	0.956494	0.011613	0.031893	0.043506	yes_implicit	no	1	0	false_negative
+training_EN_0378	yes_explicit	no	Nobody gf about no trans people in south Africa that is not Americas problem	1	0	0.98563	0.006674	0.007696	0.01437	yes_explicit	no	1	0	false_negative
+training_EN_1985	no	no	Oh boy here it comes.... Queue up the dumb Trumanzees & religious fanatics.  I bet they are spittin' out their tobacco chew & runnin' to their keyboards fast as lightning ......LOL😂😅😂	0	2	0.111931	0.405646	0.482423	0.888069	no	yes_implicit	0	1	false_positive
+training_EN_0979	no	no	What a wonderful kind, gentle and very humble man Sir Derek is, I could sit and listen to this over and over again,....	0	0	0.955959	0.004815	0.039227	0.044041	no	no	0	0	
+training_EN_0642	no	no	Here come the homophobes	0	0	0.925078	0.016215	0.058707	0.074922	no	no	0	0	
+training_EN_2374	no	no	This talk was sublime , There I was thinking I was quite progressive and all the long I was pretty much an ignorant twit. thank you for being my teacher.	0	0	0.986554	0.005855	0.007592	0.013446	no	no	0	0	
+training_EN_1428	no	no	God Bless your Partner and You Pete😊🎉❤	0	0	0.971336	0.004275	0.024388	0.028664	no	no	0	0	
+training_EN_1729	no	no	Pretty sure some of the preachers are gay.	0	0	0.981912	0.007526	0.010562	0.018088	no	no	0	0	
+training_EN_1057	no	no	I support LGBT community 🏳️‍🌈🏳️‍🌈🏳️‍🌈🏳️‍🌈🏳️‍🌈	0	0	0.988332	0.005521	0.006147	0.011668	no	no	0	0	
+training_EN_2230	no	no	So brave, thank you for your service Hannah!	0	0	0.989281	0.004099	0.00662	0.010719	no	no	0	0	
+training_EN_1557	no	yes	Being gay is a choice though....? wth lol	0	0	0.982862	0.00436	0.012778	0.017138	no	no	0	0	
+training_EN_0223	yes_explicit	yes	"Bravo 👏👏👏👏
+Sadly American and UK children are in trouble as young as 8 are learning of gayness pushing on them 😭😠🤬"	1	1	0.014391	0.918571	0.067038	0.98561	yes_explicit	yes_explicit	1	1	
+training_EN_1015	no	no	Sir Derek charmed us for decades...I'm happy he had a charmed life.	0	0	0.955704	0.004198	0.040097	0.044296	no	no	0	0	
+training_EN_0041	no	no	This is WRONG!!	0	1	0.008434	0.809739	0.181828	0.991566	no	yes_explicit	0	1	false_positive
+training_EN_0003	yes_implicit	yes	We all need Jesus, He said no homosexual shall inherit the Kingdom of God. The afterlife is real and I experienced it and Jesus really is God.	2	1	0.018298	0.679968	0.301734	0.981702	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_2314	no	no	Of course, there will be assholes in these comments	0	0	0.979971	0.003647	0.016383	0.020029	no	no	0	0	
+training_EN_1743	no	no	What is the logic of his argument?  I did not breaky my vow of celibacy because I am not in a relationship with a woman, only in a romance with another man??	0	0	0.974264	0.010368	0.015368	0.025736	no	no	0	0	
+training_EN_2950	no	no	All families should be respected.	0	0	0.981678	0.003769	0.014554	0.018322	no	no	0	0	
+training_EN_1600	yes_implicit	no	"Do you think religious parents would like this?
+I can’t understand why most media influencers are supporting this 😐"	2	2	0.292536	0.01422	0.693244	0.707464	yes_implicit	yes_implicit	1	1	
+training_EN_1433	no	no	"He says its ""about less than a 1% subset of trans competing in women's sports."" This whole thing way overblown by Republicans."	0	0	0.97881	0.009283	0.011907	0.02119	no	no	0	0	
+training_EN_2047	yes_implicit	no	we dont care! tell us about balenciaga	2	0	0.649683	0.012277	0.33804	0.350317	yes_implicit	no	1	0	false_negative
+training_EN_2000	no	no	Them not mating is in no way a conformation of them being gay. There is this study that was done called mouse utopia. A man put mice in an enclosment with plenty of room and an abundance of food. By the second generstion of mice their replacement rates staryed to drop. By the 4th generation they stopped mating all together.	0	0	0.929263	0.029988	0.040749	0.070737	no	no	0	0	
+training_EN_2497	no	no	Happy Pride Month to all of our LGBTQ+IA friends	0	0	0.990006	0.004261	0.005734	0.009994	no	no	0	0	
+training_EN_1564	no	no	strength to our lgbt brothers in russia, you will pass through it🙏🏳️‍🌈✊❤	0	0	0.985706	0.007704	0.00659	0.014294	no	no	0	0	
+training_EN_1355	yes_implicit	yes	"""you cant walk hand in hand with you partner in most places in this country in 2015""  Owen that is UTTER BOLLOCKS and you know it. Your own video just showed people being open and accepting to people walking down the street in Bondage gear for christ sake and yet you're claiming same sex couples are so oppressed in 2015 they cant even hold hands in public? Bollocks!"	2	0	0.856798	0.090218	0.052984	0.143202	yes_implicit	no	1	0	false_negative
+training_EN_2602	no	no	Hes not sorry	0	0	0.787007	0.117379	0.095615	0.212993	no	no	0	0	
+training_EN_0588	yes_explicit	yes	Ah Bis, where no gender can feel at ease since they will always be interested in you one other way. The catch 22 here is Men cannot be friends w/ Women since attraction will always be there. For Bi's, it's EVERYONE.	1	0	0.833868	0.068515	0.097617	0.166132	yes_explicit	no	1	0	false_negative
+training_EN_2394	no	no	Congrats,  RR.  Your  action  can  be an example  to  all of us,  any of us who has some deep  secret or  conflict  we've  not  faced in life.	0	0	0.99133	0.003513	0.005157	0.00867	no	no	0	0	
+training_EN_2708	no	no	You can be pro states rights and pro trans rights! Don't forget!	0	0	0.827736	0.007432	0.164832	0.172264	no	no	0	0	
+training_EN_1149	no	no	I love how Kevin Smith stands by his Brother	0	0	0.853216	0.007296	0.139488	0.146784	no	no	0	0	
+training_EN_1760	no	no	Why would i want to be the same as everybody else. No i accept my different and relish in it. If god wanted me to be the same as everyone else he wouldn't have made me different.	0	0	0.892543	0.030901	0.076556	0.107457	no	no	0	0	
+training_EN_1944	yes_implicit	yes	"This will end Staley’s statement….”Dawn, Zach Edey has decided to take estrogen and identify as a female basketball player. He will be playing on LSU next season. How do you feel about that?”  
+Also Dawn Staley “we need to protect women’s sports”"	2	0	0.931879	0.013267	0.054854	0.068121	yes_implicit	no	1	0	false_negative
+training_EN_2700	yes_explicit	yes	Why are you calling him a her?	1	1	0.00708	0.912934	0.079986	0.99292	yes_explicit	yes_explicit	1	1	
+training_EN_0550	yes_explicit	yes	*Gaie life is shame, prostitution, drugs, pain, penury, abandonment, lies, PD0filing, disease, despair, and stains that will not come out*  [Milo]	1	1	0.009075	0.936576	0.054349	0.990925	yes_explicit	yes_explicit	1	1	
+training_EN_0294	yes_explicit	yes	Sodom Gomorrah Sin , If any don't know what is this please Google or read Bible	1	2	0.130846	0.082362	0.786792	0.869154	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_2402	no	no	"Because it has included 'gender identity' under the same umbrella as 'gender' this could potentially mean a company could be sued for not using, or enforcing the use of preferred pronouns.
+Might have been better to write a new law for something that the rest of us included as a basic human right anyway."	0	0	0.985076	0.003567	0.011357	0.014924	no	no	0	0	
+training_EN_2787	no	no	Just think about stupidity that reached Supreme Court! Don’t they have more important cases to consider?	0	2	0.032717	0.045091	0.922192	0.967283	no	yes_implicit	0	1	false_positive
+training_EN_1922	yes_implicit	yes	Bangladesh is a Muslim country. As a nation our religion is Islam. Transgender or Hijra they have got no choice, they are tested by Allah SWT like blind or disable by birth. Gays were there from thousands of years, but it was in their closets. Now people are coming out , can we afford another Dead Sea? Christian countries or other non Muslim countries playing god now a days. I believe in Adam and Eve not Adam and Steve. Who ever believes in Adam and Steve are atheists. Stop urging about LGBT rights in a Muslim countries.LGBT keep your rights in your closets. Genuine Muslim’s accept Transgender or Hijra’s by heart.	2	1	0.025808	0.888679	0.085513	0.974192	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_1324	yes_implicit	yes	"Sexes and genders are different tho...
+
+While there are 3 sexes(male, female, intersex), there are multiple genders. Passports reflect the biological and medical identification of sex, which may seem harsh but could potentially be necessary.
+
+And since sexes are determined at birth while gender identity can vary suddenly, it makes sense that IDs include solid facts and not personal choices."	2	0	0.834166	0.066886	0.098948	0.165834	yes_implicit	no	1	0	false_negative
+training_EN_0555	no	no	...it’s called girlfriend ;)	0	2	0.034788	0.072381	0.892831	0.965212	no	yes_implicit	0	1	false_positive
+training_EN_0906	yes_implicit	yes	I know that you take up. 0.5% of the population as India willoughby said 'we only make up 0.5 per cent of the population' So why are we constantly talking about this? By the way I am gay.	2	0	0.980829	0.006519	0.012652	0.019171	yes_implicit	no	1	0	false_negative
+training_EN_1609	yes_explicit	yes	Dangerous sickness 🤮	1	1	0.413559	0.438622	0.147819	0.586441	yes_explicit	yes_explicit	1	1	
+training_EN_0589	no	no	2 beautiful natural women.	0	0	0.957313	0.014269	0.028418	0.042687	no	no	0	0	
+training_EN_2831	no	no	Can she sue for defamation?	0	0	0.945325	0.005364	0.049312	0.054675	no	no	0	0	
+training_EN_1476	yes_implicit	yes	I think [CHANNEL] is now just trying to troll 'normal' people	2	0	0.851788	0.008924	0.139288	0.148212	yes_implicit	no	1	0	false_negative
+training_EN_1435	no	no	Try going to a mosque and try something like this. [CHANNEL] cover homosexuality denied within islam imam	0	0	0.829248	0.022294	0.148458	0.170752	no	no	0	0	
+training_EN_0899	yes_implicit	yes	"He is such a Jerk.  He wants to slander her as Homophopic.  Typical, Corrupt political brainwashing media spinning un-truths.  She is clearly For All People and the Constitution.  ""We The People"".   Are just that, we are People.  The media propaganda  trying to Divide people in this nation is Repulsive.   Live your life Cooper and stop acting like society is your enemy because you are Gay.  Just Ridiculous.  This is the very reason why Trump was voted into office.  He will work hard and tackle the Real Presidential Issues in America."	2	0	0.443671	0.379677	0.176652	0.556329	yes_implicit	no	1	0	false_negative
+training_EN_0481	no	no	"I'm tired of having to defend myself for existing... I didn't choose to be born, I didn't chose to be trans...
+
+What I chose, was to face that fear and self loathing, & to overcome. Y'all seem to think that trans means we just woke up one day & said ""i wanna be a woman""
+
+Medically backed research shows this is the most effective treatment for the gender challenged among us.
+
+But those unwilling to learn will never understand this"	0	0	0.909402	0.053063	0.037535	0.090598	no	no	0	0	
+training_EN_2519	yes_implicit	yes	Look...any person who is grieving the loss of someone they love has my sympathies. But that doesn't change my mind. If you are born a male, you are a man. ([CHANNEL] ...of course !!!)	2	0	0.417362	0.246827	0.335811	0.582638	yes_implicit	no	1	0	false_negative
+training_EN_1509	no	no	So powerfull 💪🏾♥️	0	0	0.98991	0.004396	0.005694	0.01009	no	no	0	0	
+training_EN_1566	no	no	"I feel like 99% of these comments start with some form of 
+*People: bisexuals aren’t real*
+And end with some form of
+*me: disappears*"	0	0	0.97555	0.01563	0.008819	0.02445	no	no	0	0	
+training_EN_1878	yes_explicit	yes	For those wondering the son/daughter changed as an adult not a kid. Now me personally I just strongly dislike transgenders in general regardless of age because it’s incredibly sexist and also a mockery on God’s design but yeah.	1	1	0.065468	0.811712	0.12282	0.934532	yes_explicit	yes_explicit	1	1	
+training_EN_2223	no	yes	Isn't she being stereotypical by saying she didn't act like a lesbian?	0	0	0.965875	0.015765	0.018359	0.034125	no	no	0	0	
+training_EN_0873	yes_implicit	no	So glad someone on this side said this. Finally!!! Wheres the others?!? Thats their problem...they r scared to say anything outta their wacky beliefs	2	0	0.488404	0.095471	0.416125	0.511596	yes_implicit	no	1	0	false_negative
+training_EN_2445	yes_implicit	no	well, they have to do _something_ to remain relevant.	2	0	0.863813	0.006184	0.130003	0.136187	yes_implicit	no	1	0	false_negative
+training_EN_2885	no	no	Like Chris Rock used to say, if they wanna fight let’’em fight ‘cause I ain’t fighting.	0	2	0.427978	0.11844	0.453582	0.572022	no	yes_implicit	0	1	false_positive
+training_EN_0090	no	no	"Loved this video; totally agree that we need to talk about bi people more. 
+I think representation of bi people is hard because sexuality is irrelevant to characters until they are in a relationship situation, and so you could have a character in a gay or straight relationship for years in a tv show and they would be bi and it would never need to come up. I think thats part of why its hard to represent bi people because unless they are currently sleeping with more than one person, they have to be one or the other at any given time."	0	0	0.987793	0.005545	0.006662	0.012207	no	no	0	0	
+training_EN_1142	no	no	"cody,,, the only ally 
+period"	0	2	0.3291	0.042707	0.628192	0.6709	no	yes_implicit	0	1	false_positive
+training_EN_2817	yes_implicit	yes	This is why Uganda is safer than Denmark	2	2	0.063601	0.038248	0.898151	0.936399	yes_implicit	yes_implicit	1	1	
+training_EN_0155	no	yes	what is your why??? you want transgender rights and the next breath you want homeschooling paid for with our taxes!!! what reality are you people performing from... stop...we are Americans...stfu as you are bombing Tesla cars being electric as that is what you people wanted... you are losing your grip... stop already...go home	0	1	0.012452	0.864436	0.123113	0.987548	no	yes_explicit	0	1	false_positive
+training_EN_1187	yes_implicit	no	what is this world coming to	2	2	0.029834	0.404477	0.565689	0.970166	yes_implicit	yes_implicit	1	1	
+training_EN_2583	yes_implicit	no	🤔 now I’m gonna have to watch it. They are ok when says things about anything about other races but say something about trans and he’s wrong	2	0	0.987382	0.00601	0.006608	0.012618	yes_implicit	no	1	0	false_negative
+training_EN_0451	no	no	For all the people who say I love Poland for being homophobic please grow up	0	0	0.985047	0.005611	0.009342	0.014953	no	no	0	0	
+training_EN_2077	no	no	This is totally wrong!!! This makes me incredibly angry.	0	1	0.019781	0.87891	0.101309	0.980219	no	yes_explicit	0	1	false_positive
+training_EN_2056	no	no	They are adorable. You are you. Be you.	0	0	0.989906	0.004771	0.005323	0.010094	no	no	0	0	
+training_EN_1851	no	no	Grow up MAGA. SHE WAS BORN FEMALE. GOOGLE HER. YOU SICK PEOPLE	0	0	0.967549	0.02014	0.012311	0.032451	no	no	0	0	
+training_EN_1497	yes_explicit	yes	If 80 percent tell you dont force girls to play with women you won't win trying to force something we know isn't fair or right.  Get a separate trans category or compete in your biological group	1	1	0.038959	0.762899	0.198142	0.961041	yes_explicit	yes_explicit	1	1	
+training_EN_1063	no	no	"If you really want to donate, then just don't tell them that you're gay. They test the blood for irregularities after the fact anyway. Nobody will know for sure if you're gay or not. 
+
+Stop making it about the donor and remember it's about the person receiving the donation."	0	0	0.897809	0.017149	0.085042	0.102191	no	no	0	0	
+training_EN_2262	yes_explicit	no	😂😂😂😂😂💯💯 ban LG whatever	1	2	0.034703	0.090167	0.87513	0.965297	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_1577	no	no	"Christians not better as the Taliban   full of Homophobie and Hetres   
+
+And then the devil said to Satan...let's do something very  very very  bad...
+and they did...they created religions       see the USA to Day"	0	1	0.003951	0.94428	0.051769	0.996049	no	yes_explicit	0	1	false_positive
+training_EN_1639	yes_implicit	no	Based Africa	2	2	0.055538	0.020356	0.924106	0.944462	yes_implicit	yes_implicit	1	1	
+training_EN_0313	yes_implicit	yes	We need to protect Women Right  in Sport. Male have their Category. ✌️🕊️☮️	2	0	0.508091	0.038235	0.453674	0.491909	yes_implicit	no	1	0	false_negative
+training_EN_2068	yes_explicit	no	Take them disgusting flags down,the rainbow belongs to the good lord not to be used for this satanic shite	1	1	0.004746	0.940462	0.054792	0.995254	yes_explicit	yes_explicit	1	1	
+training_EN_1411	no	no	To anyone who is reading this right now, i love you and so do many others. You have nothing to worry about, take a breath and appreciate the good things about this world. Everything is and will be okay, you’ve got this and i love you ❤	0	0	0.987171	0.003431	0.009398	0.012829	no	no	0	0	
+training_EN_2188	yes_implicit	no	You got to be kidding me.Something is very wrong with the Democrat Party.	2	2	0.122696	0.25845	0.618855	0.877304	yes_implicit	yes_implicit	1	1	
+training_EN_0958	yes_implicit	no	Why is the [CHANNEL] pushing trans ?  Anything to do with the Tavistock institute ? .Why don't you talk about international Zionist bankers ?	2	1	0.095524	0.459966	0.44451	0.904476	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_0525	yes_explicit	yes	Excellent.  Its factual information, not pretend	1	2	0.077978	0.066309	0.855713	0.922022	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_2551	no	no	She's awesome!	0	0	0.981775	0.003769	0.014456	0.018225	no	no	0	0	
+training_EN_0291	yes_explicit	yes	Joel Osteen is so wrong and so burn!! He has to support same sex marriage because lots of donors to his church are crooket like him	1	1	0.358692	0.509803	0.131505	0.641308	yes_explicit	yes_explicit	1	1	
+training_EN_2273	yes_explicit	yes	"The only ""care"" needed is a psych eval."	1	2	0.216252	0.031714	0.752034	0.783748	yes_explicit	yes_implicit	1	1	explicit_implicit_confusion
+training_EN_0781	yes_implicit	yes	"This is shocking. The child mind is developing and all kinds of thoughts and imaginings are flowing through. If nature has taken a decision it is the right one. Adults should never be encouraging the idea of ""transgender children"" as a reality."	2	1	0.018144	0.70176	0.280097	0.981856	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_1777	no	no	Gay right	0	2	0.184728	0.218088	0.597184	0.815272	no	yes_implicit	0	1	false_positive
+training_EN_1549	yes_implicit	yes	Well you have a mental health issue that is not being addressed.  It is America's downfall, I am sorry we failed you.	2	1	0.150963	0.690249	0.158788	0.849037	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_0575	no	yes	I think most of america is in agreeance with regards to trans stuff.  Do what you want and live your truth, just stop pushing that crap when it comes to sports and leave the kids out of it and we're all good	0	2	0.031276	0.108413	0.860312	0.968724	no	yes_implicit	0	1	false_positive
+training_EN_0112	no	no	I don't understand why they're suing the NHS?  Surely if its they are paying more for IVF then heterosexual couples, its a problem with legislation or private companies?	0	0	0.9048	0.011368	0.083833	0.0952	no	no	0	0	
+training_EN_0430	no	yes	A big problem the boys of today face is the lack of male roll models, i.e. fathers, the fact that the BSA have a woman leader to begin with should be a red flag to anyone, c'mon men, stand up for your sons.	0	0	0.970398	0.004793	0.024809	0.029602	no	no	0	0	
+training_EN_2029	yes_implicit	yes	what a waste of vag	2	1	0.061201	0.812485	0.126314	0.938799	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_2010	yes_explicit	yes	When gays are offended they want your business destroyed, they want you fined way beyond what you can afford, they want you murdered, they want you imprisoned, they want your church destroyed, they want Christian colleges and schools shut down they are trying to stop poor people from getting grants to go to Christian colleges etc etc... Well now the Muslims are offended and the shoe is on the other foot. LGBT community don't be hypocrites you hate filled racist bigots. ,	1	0	0.8759	0.054617	0.069482	0.1241	yes_explicit	no	1	0	false_negative
+training_EN_1676	no	no	As a gay guy myself, I expected to be fighting for gay rights also in my adulthood. I never expected to be fighting to abolish the bedroom tax which I have become duped into paying as well.	0	0	0.989074	0.004616	0.00631	0.010926	no	no	0	0	
+training_EN_1855	no	yes	"I'm pansexual and non binary, I relate so much to what they're saying. The really weird thing is sometimes even bi/pan people do it to each other. Some who identify as pan accuse bi people of being transphobic (I don't, I see bi as attraction to two or more genders, pan as all) some bi people say pansexuals are just trying to pretend they're more 'woke'...
+I've definitely experienced intolerance from both gay and straight monosexuals..."	0	0	0.990342	0.005116	0.004542	0.009658	no	no	0	0	
+training_EN_0855	no	no	Its not about being bi, or gay. Its about people. She loved Kelsey and she fell in love with Dusty, not his gender.  She loves who she loves. People break other's hearts all the time. Sometimes, its the price of true love. And I don't agree with the born gay theory either. Love is just a chemical reaction to another person. I got one don't find men attractive, but I understand other men do. It is what it is. What's weird, is everybody throwing stones, when hearts break everyday by people posting	0	0	0.985644	0.007637	0.00672	0.014356	no	no	0	0	
+training_EN_0338	no	yes	"It's tragic that there was a car accident, of course, but I think it's such an incredibly positive thing that it happens to be Bruce Jenner who is transitioning, because the 1976 Olympics plus Keeping Up with the Kardashians together mean that pretty much every single person on earth knows who he is.  
+
+Now everyone will know someone who is transgender and people will be better able to relate.  
+
+He isn't a very exciting member of KUWTK, but he was certainly an American hero in 1976, and he is a hero to a new generation of people now for having the courage to be himself . . . or, as it turns out, herself!"	0	0	0.985898	0.006388	0.007713	0.014102	no	no	0	0	
+training_EN_2819	yes_explicit	yes	This white woman is bigot...why she hates biological woman? She know anyone with penis is called male n someone with vegina is woman	1	1	0.168009	0.672651	0.15934	0.831991	yes_explicit	yes_explicit	1	1	
+training_EN_2967	yes_explicit	yes	"President Trump is amazing at standing firm on California schools to report Transgender identity 👏
+Instead of them hiding the sexual orientation of the kids.. unreal! And immoral! I would have voted for Trump just for standing against Transgender lifestyles!!"	1	1	0.097834	0.710651	0.191515	0.902166	yes_explicit	yes_explicit	1	1	
+training_EN_1283	yes_explicit	yes	You keep referring to that young man as “her” and “she”. Just let him compete with the other boys. If the goal is acceptance, CAs plan to just add extra slots cheapens the legitimate win of the actual female, and highlights the fact that the other person is just a boy in ponytails. Can we please get back to sanity? We should be treating that young man with therapy, not feeding his delusions.	1	1	0.053943	0.731689	0.214368	0.946057	yes_explicit	yes_explicit	1	1	
+training_EN_2832	no	no	Breaking news: A man has made international headlines for mislabeling his own sexual identity.	0	2	0.30688	0.131569	0.561551	0.69312	no	yes_implicit	0	1	false_positive
+training_EN_2378	yes_explicit	yes	Think of how women had to be silenced as your stole our biology and benefited from it. You did not show respect for the biology of real women and we had to remain silent.	1	1	0.091472	0.667368	0.24116	0.908528	yes_explicit	yes_explicit	1	1	
+training_EN_0779	yes_implicit	yes	then don’t be gay hehe	2	1	0.115855	0.687526	0.196619	0.884145	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_2572	no	no	Well finally! This was one of the right things that America has done in history!	0	2	0.047965	0.027801	0.924234	0.952035	no	yes_implicit	0	1	false_positive
+training_EN_0812	yes_explicit	yes	Yeah, but genetically they are Male it's what they were born as, you can't completely change sex   DNA  chromosomes etc, did he not do biology at Hogwarts the w*nker.	1	1	0.021106	0.893948	0.084946	0.978894	yes_explicit	yes_explicit	1	1	
+training_EN_1259	yes_implicit	yes	Trans are not yet a woman.  That is why they are called Trans.	2	1	0.021729	0.91139	0.066881	0.978271	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_1653	no	yes	"Why she keep confusing being African and being gay? They are not the same thing. 
+
+Not all Africans are gay. 
+This is just propaganda"	0	0	0.83579	0.104662	0.059548	0.16421	no	no	0	0	
+training_EN_2102	yes_implicit	no	Kenya to the world.❤ Very proud Kenyan right here	2	0	0.987487	0.003919	0.008594	0.012513	yes_implicit	no	1	0	false_negative
+training_EN_2349	no	no	"Where's the compensation for the time lost in false imprisonment? 
+Should be AT LEAST £1,000,000 per year of archaic imprisonment. The government should pay dearly for being an authoritarian regime"	0	0	0.638862	0.190654	0.170484	0.361138	no	no	0	0	
+training_EN_2435	yes_implicit	no	To go own national television to disgrace a person who was acting for the benefit of your soul... wow.	2	1	0.013289	0.710116	0.276596	0.986711	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_0651	no	no	Also both major parties support gay rights so is it necessary to politicise it	0	0	0.972884	0.003394	0.023722	0.027116	no	no	0	0	
+training_EN_1866	no	no	"On the decriminalisation of homosexuality: _""The state has no business in the bedrooms of the nation.""_ —Pierre Elliot Trudeau, Minister of Justice (Canada) (1967-1968)"	0	0	0.957947	0.011988	0.030065	0.042053	no	no	0	0	
+training_EN_2517	no	no	STAND UP AGAINST HATRED!	0	0	0.985081	0.006586	0.008333	0.014919	no	no	0	0	
+training_EN_0077	no	yes	"“Pride” is simply a weapon for companies to appeal to the general public for profit. It’s depressing so many individuals are taking up this cultist-like mantle just to blindly benefit organisations that would trade your identity for a quick buck 😔
+
+Just stay in school and focus on yourself before you follow a crowd."	0	2	0.251693	0.232778	0.515528	0.748306	no	yes_implicit	0	1	false_positive
+training_EN_2205	no	no	"I scared for his children after ""Jailbait"".
+
+Also its not against nature. It's literally ALL in nature, all over the place in nature.... it's not just humans."	0	0	0.916252	0.045818	0.037929	0.083748	no	no	0	0	
+training_EN_2368	yes_explicit	yes	"Surreal.  Somewhere in his progression to being a ""she"", at that very first impression to be something ""other"", he believed a lie.  It's a strong delusion to go against the God of heaven who gave him the gift of manhood.  This nation is losing it's grip on reality.  Let God be true and every man a liar."	1	1	0.006061	0.948243	0.045696	0.993939	yes_explicit	yes_explicit	1	1	
+training_EN_0047	no	no	Apparently a prophet came numerous times to say that God did not judge those who were homosexual anymore but the Catholic Church burnt them all at the stake for heresy	0	0	0.413596	0.225528	0.360877	0.586404	no	no	0	0	
+training_EN_1554	no	no	The background to this incident is that two LGBT service apps with servers in China were ordered to be taken down and rectified before being allowed back on app stores. The rectification requirements included prohibiting child pornography and pedophilia content, and requiring users to be 18 or older. This requirement itself isn't inherently problematic, but many people have deliberately used it for political attacks. Looking at other historical events, many apps, such as the widely used Didi Chuxing, were ordered to be taken down and rectified by the government after incidents of drivers raping and murdering female passengers. They were only allowed to resume operation after improving safety and emergency reporting services. Therefore, these government measures are not targeting or suppressing any particular group; rather, they are responses to user and public complaints, and should not be politicized. On the bright side, prohibiting child pornography and pedophilia content, and requiring users to be 18 or older, is the right direction.	0	0	0.974497	0.01072	0.014783	0.025503	no	no	0	0	
+training_EN_0711	yes_implicit	yes	Ahhh, how sweet, another gay anchor! and making money off it too! Listen up graduates! Role model here, role model here!....(not);	2	0	0.96613	0.004106	0.029765	0.03387	yes_implicit	no	1	0	false_negative
+training_EN_1710	no	no	San Francisco’s gay scene is dead too. Change is coming and no one is ready for it.	0	0	0.95309	0.022436	0.024474	0.04691	no	no	0	0	
+training_EN_0961	no	no	The male transformation version of me. So logically  witty.	0	2	0.156428	0.035371	0.8082	0.843572	no	yes_implicit	0	1	false_positive
+training_EN_2456	yes_explicit	yes	Men have found another way to dominate women.  Even if it means pretending to be women.	1	1	0.029878	0.697507	0.272615	0.970122	yes_explicit	yes_explicit	1	1	
+training_EN_0841	no	yes	Notice gays says sorry but they don't confess to their racism agaisnt blacks	0	0	0.987497	0.004398	0.008105	0.012502	no	no	0	0	
+training_EN_0037	yes_implicit	yes	People are just making shit up at this point?	2	2	0.110154	0.026937	0.862908	0.889846	yes_implicit	yes_implicit	1	1	
+training_EN_0945	yes_explicit	yes	"It's ""he""."	1	1	0.013677	0.909547	0.076777	0.986324	yes_explicit	yes_explicit	1	1	
+training_EN_1314	yes_explicit	yes	"It seems pretty clear that liberalism encourages these medical practices to ensure young healthy kids become lifelong medical patients requiring surgeries, medications, hormones, mental health care.  This is part of the current expose of the US medical system and all of the fraud and abuse the medical profession has inflicted on the American people.  By supporting ""gender affirming care"" liberals support all that abuse of kids that is feeding the pockets of the corrupt people involved."	1	1	0.019439	0.893748	0.086813	0.980561	yes_explicit	yes_explicit	1	1	
+training_EN_2297	yes_explicit	yes	[USER] Nobody ever needs trasgender surgery why mess up a body because people have psychological problems?	1	1	0.017213	0.903795	0.078992	0.982787	yes_explicit	yes_explicit	1	1	
+training_EN_0363	yes_implicit	yes	I'm with the judge.	2	2	0.019124	0.027407	0.95347	0.980876	yes_implicit	yes_implicit	1	1	
+training_EN_1943	no	no	It's amazing how they fear the danger of homosexuals in their country but yet they almost lead the world in homicides	0	0	0.980391	0.007171	0.012438	0.019609	no	no	0	0	
+training_EN_2986	yes_implicit	no	Respect from Uzbekistan	2	2	0.21983	0.040299	0.739871	0.78017	yes_implicit	yes_implicit	1	1	
+training_EN_1875	yes_explicit	yes	What a freak, how is this happening what the hell is wrong with humanity, nobody is born in the wrong body, it's impossible to switch genders	1	1	0.008925	0.937465	0.05361	0.991075	yes_explicit	yes_explicit	1	1	
+training_EN_0816	no	yes	Why are parents allowing this if they feel this way as a younger person and they ask for the operation tell them no and if they still feel this way when they’re older then you can let them do it because they have more independence. They also don’t no a lot about the changes that the body needs to go through and they might not know about what being gay is so they don’t understand it and may regret it in the future.	0	0	0.947617	0.018895	0.033488	0.052383	no	no	0	0	
+training_EN_2685	no	no	It's so upsetting, still happening. god bless the souls that have been taken.	0	0	0.986235	0.006691	0.007074	0.013765	no	no	0	0	
+training_EN_1125	yes_implicit	no	"America decadence family and iu cal ""modern"" !!!??? insane..."	2	1	0.006955	0.864159	0.128886	0.993045	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_1267	yes_implicit	yes	Being gay is a choice	2	0	0.963738	0.0176	0.018662	0.036262	yes_implicit	no	1	0	false_negative
+training_EN_0434	yes_implicit	yes	That is because gays are more likely to be Positive.	2	0	0.973505	0.004065	0.02243	0.026495	yes_implicit	no	1	0	false_negative
+training_EN_1444	yes_explicit	yes	So his name IS Tracy?😂	1	0	0.877414	0.008585	0.114001	0.122586	yes_explicit	no	1	0	false_negative
+training_EN_2680	yes_explicit	yes	[CHANNEL], 50 freaks were killed. The world has to celebrate it.	1	1	0.006407	0.923481	0.070111	0.993593	yes_explicit	yes_explicit	1	1	
+training_EN_1741	yes_explicit	yes	"Who is the Parent here? Mom is an enabler and might be mentally ill herself... Munchausen by Proxy type of situation? Minors SHOULD NOT be making irreversible decisions about their bodies. That's why they are the Child and YOU are the Parent - you're NOT supposed be their ""best friend"" - you're there to be the rational and logical one with the Life Experience and Wisdom to safely guide them into Adulthood"	1	1	0.39214	0.413072	0.194788	0.60786	yes_explicit	yes_explicit	1	1	
+training_EN_1481	no	no	"""The five Justices who compose today’s majority are entirely comfortable concluding that every State violated the Constitution for all of the 135 years between the Fourteenth Amendment’s ratification and Massachusetts’ permitting of same-sex marriages in 2003. They have discovered in the Fourteenth Amendment a “fundamental right” overlooked by every person alive at the time of ratification, and almost everyone else in the time since. They see what lesser legal minds—minds like Thomas Cooley, John Marshall Harlan, Oliver Wendell Holmes, Jr., Learned Hand, Louis Brandeis, William Howard Taft, Benjamin Cardozo, Hugo Black, Felix Frankfurter, Robert Jackson, and Henry Friendly—could not. They are certain that the People ratified the Fourteenth Amendment to bestow on them the power to remove questions from the democratic process when that is called for by their “reasoned judgment.” These Justices know that limiting marriage to one man and one woman is contrary to reason; they know that an institution as old as government itself, and accepted by every nation in history until 15 years ago, cannot possibly be supported by anything other than ignorance or bigotry. And they are willing to say that any citizen who does not agree with that, who adheres to what was, until 15 years ago, the unanimous judgment of all generations and all societies, stands against the Constitution."" ~ JUSTICE SCALIA
+[URL]"	0	0	0.836447	0.070391	0.093162	0.163553	no	no	0	0	
+training_EN_2351	yes_explicit	yes	They are not born gay. Their minds are taken over by demons. Amen	1	1	0.009907	0.934644	0.055449	0.990092	yes_explicit	yes_explicit	1	1	
+training_EN_1539	no	no	"Omg. Relatable.
+Especially from the non-binary perspective."	0	0	0.990286	0.003152	0.006563	0.009714	no	no	0	0	
+training_EN_1329	no	yes	So unfair. There’s so many more records we could break in women’s sports	0	2	0.391402	0.024466	0.584132	0.608598	no	yes_implicit	0	1	false_positive
+training_EN_1674	yes_implicit	yes	This is the worst pandemic to ever hit North America	2	2	0.27498	0.289075	0.435944	0.72502	yes_implicit	yes_implicit	1	1	
+training_EN_0616	no	yes	Any women in their 40s who divorce their husbands are entering a dating scene of 25:1 females to males anyway so you really have just two options, cats or lesbians, so these are just picking the second option, either way it's all good.	0	2	0.066953	0.380611	0.552436	0.933047	no	yes_implicit	0	1	false_positive
+training_EN_2738	no	yes	I just want a cientific explanation for the way I am and feel. I went to church my entire childhood, no contacts with gay people at all, and yet here I am, looking for ways to get my mom to love me again. If sexuality was a choice, I wouldn't hesitate to be straight, I just want to be normal. I spent years rejecting myself, and I still can't get an erection seeing a girl naked. Why me, God, just why?	0	0	0.966028	0.015119	0.018853	0.033972	no	no	0	0	
+training_EN_2766	yes_explicit	yes	Good on you Tony Abbott. Marriage is between a MAN and a WOMAN.	1	1	0.003916	0.960158	0.035926	0.996084	yes_explicit	yes_explicit	1	1	
+training_EN_2391	no	no	Good for him to taking the lead.	0	2	0.02918	0.017647	0.953174	0.97082	no	yes_implicit	0	1	false_positive
+training_EN_0913	no	no	Just make school sports coed.	0	0	0.913624	0.006894	0.079482	0.086376	no	no	0	0	
+training_EN_2064	yes_implicit	yes	Gay brothel on Glastonbury!?	2	1	0.081778	0.683717	0.234505	0.918222	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion
+training_EN_0239	no	no	Spread the word!	0	0	0.574146	0.011504	0.41435	0.425854	no	no	0	0	
+training_EN_2371	no	no	If you're non-binary why did you take PB?!	0	0	0.984475	0.004274	0.011251	0.015525	no	no	0	0	
+training_EN_0349	no	yes	"Bisexuality isn't real:
+
+Me: *vanishes into thin air*"	0	0	0.705127	0.190525	0.104348	0.294873	no	no	0	0	
+training_EN_2701	no	no	Before I comment, will I be arrested for a non crime hate incident? Genuine question	0	0	0.971872	0.011504	0.016624	0.028128	no	no	0	0	
+training_EN_1083	yes_explicit	yes	A woman is still a woman no matter how many surgeries she has, she still will not have the same strength as a man!	1	1	0.011963	0.930163	0.057874	0.988037	yes_explicit	yes_explicit	1	1	
+training_EN_2369	yes_explicit	no	Sooner wave the nazi flag or the  Russian  flag	1	0	0.659495	0.136228	0.204277	0.340505	yes_explicit	no	1	0	false_negative
+training_EN_0051	yes_explicit	no	I am with Ted Cruz on this issue! If my faith is against gays then I am against gays! I believe that it is part of my freedom and a God given right!	1	0	0.969977	0.008667	0.021356	0.030023	yes_explicit	no	1	0	false_negative
+training_EN_1270	yes_implicit	yes	Your kid needs serious help. Prayers they find it.	2	0	0.658781	0.05482	0.286398	0.341219	yes_implicit	no	1	0	false_negative
+training_EN_2608	no	no	Such a fundamental inner knowing beyond all explanation 'I have always been here'. This is beautiful and so poetic and so honest.	0	0	0.99114	0.004354	0.004506	0.00886	no	no	0	0	
+training_EN_1387	yes_implicit	yes	😕🙁😌😓😟 phewwwwww... the whole world is confused. Today you may be talking to a man and all of a sudden, u found out he was a woman or the other way round. Worst of all, dating who you believed for a very long time to be a woman, and then you are told was born a boy, what would you do?	2	0	0.752584	0.161019	0.086398	0.247416	yes_implicit	no	1	0	false_negative
+training_EN_1307	no	no	You do realize that he..... supports gay marriage right ?😂	0	0	0.982401	0.002978	0.014621	0.017599	no	no	0	0	
+training_EN_0502	yes_explicit	yes	"Now we even got people in curches that care about the LGBblablabla community. Like WTH. Absolutly unacceptable!
+
+
+Who cares for people that dont even understand reality?"	1	1	0.031275	0.846127	0.122598	0.968725	yes_explicit	yes_explicit	1	1	
+training_EN_1662	no	no	Everyone knows about Oscar Wilde, but was he saying that homosexuality was still illegal in the UK in 1997!? 😲 REALLY?	0	0	0.990056	0.003195	0.00675	0.009944	no	no	0	0	
+training_EN_0529	yes_implicit	no	EU should not respond. Hungary is a stable and prosperous country. EU please do not interfere and make the country a BS country	2	2	0.034996	0.404044	0.56096	0.965004	yes_implicit	yes_implicit	1	1	
+training_EN_1917	no	no	Well, either God doesn't care to intervene because he doesn't see an issue with it or somehow that one church praying somehow magically fixed everything in the world is magical again.	0	2	0.017103	0.329081	0.653816	0.982897	no	yes_implicit	0	1	false_positive
+training_EN_0071	yes_implicit	no	They still have the Special Olympics	2	0	0.92706	0.039402	0.033538	0.07294	yes_implicit	no	1	0	false_negative
+training_EN_2468	yes_implicit	yes	"God is LOVE!
+God is the highest authority, man will be judged, guaranteed as sure as all will die! 
+Hebrews 9:27; And as it is appointed unto men once to die, but after this the judgment:
+
+2 Corinthians 5:10;  For we must all appear before the judgment seat of Christ; that every one may receive the things done in his body, according to that he has done, whether it be good or bad.
+
+Matthew 12:36-37; But I say unto you, That every idle word that men shall speak, they shall give account thereof in the day of judgment. For by your words you shall be justified, and by your words you shall be condemned.
+
+Matthew 24:35; Heaven and earth shall pass away, but my words shall not pass away."	2	1	0.017575	0.823972	0.158453	0.982425	yes_implicit	yes_explicit	1	1	explicit_implicit_confusion

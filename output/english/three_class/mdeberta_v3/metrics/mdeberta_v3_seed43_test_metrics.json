@@ -1,0 +1,7 @@
+{
+  "eval_accuracy": 0.6220735785953178,
+  "eval_macro_precision": 0.6204863269877925,
+  "eval_macro_recall": 0.6114056224899599,
+  "eval_macro_f1": 0.6074004683840749,
+  "eval_binary_collapsed_macro_f1": 0.7470669221488894
+}
