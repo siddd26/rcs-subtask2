@@ -1,0 +1,7 @@
+{
+  "best_nll_temp": 3.0,
+  "best_nll": 0.9725,
+  "best_sampled_temp": 0.25,
+  "best_sampled_mean_f1": 0.4449,
+  "argmax_macro_f1": 0.4678
+}
