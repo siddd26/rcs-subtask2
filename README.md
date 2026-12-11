@@ -4,16 +4,16 @@ This project develops and integrates language-specific models for hate-speech de
 
 ## Languages and evaluation
 
-The table reports each team's held-out **test macro-F1**. Add the model name and score after evaluating each language. Do not enter a score until the corresponding trained model has been evaluated.
+The table reports held-out **test macro-F1** except where the evaluation method is noted. Do not enter a score until the corresponding trained model has been evaluated.
 
-| Language | Code | Model name | Test macro-F1 |
+| Language | Code | Model name | Macro-F1 (test unless noted) |
 |---|---|---|---:|
 | English | EN | Logistic Regression (word + character TF-IDF), three labels: `models/english/model_ENG_3class.joblib` | 0.5854 |
 | English (earlier binary model, no longer in the API) | EN | Logistic Regression (word + character TF-IDF), two labels: `models/english/model_ENG.joblib` | 0.7320 (binary) |
 | English (Hugging Face, three-class, not in the API) | EN | Twitter RoBERTa (cardiffnlp/twitter-roberta-base-hate-latest), selected by validation; see [English Hugging Face experiments](#english-hugging-face-experiments) | 0.5979 |
 | Dutch | NL | BERTje (GroNLP/bert-base-dutch-cased) | 0.5331* |
 | Italian | IT | To be added |  |
-| Farsi (Persian) | FA | Cross-lingual multilingual E5-Large embeddings + Logistic Regression (5-fold CV macro-F1: 0.5619) |  |
+| Farsi (Persian) | FA | Cross-lingual multilingual E5-Large embeddings + Logistic Regression | 0.5619 (5-fold CV) |
 
 The English scores are the official three-class macro-F1 on the same 598-comment test split, except the earlier binary model's, which is binary macro-F1 (`no` → **Not Hate Speech**, `yes_implicit` / `yes_explicit` → **Hate Speech**) and is not comparable with the others. For reproducible comparisons, record the test split and evaluation method alongside new scores; do not compare scores calculated with different metrics.
 
