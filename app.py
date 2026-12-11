@@ -43,7 +43,7 @@ class PredictionResponse(BaseModel):
         ...,
         description=(
             "Probability of any hate class: the yes_explicit and yes_implicit "
-            "probabilities added (English and Dutch)."
+            "probabilities added (English, Dutch, and Farsi)."
         ),
     )
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib
+import json
 import logging
 import re
 from pathlib import Path
@@ -39,10 +40,12 @@ MODEL_REGISTRY: dict[str, dict[str, Any]] = {
     },
     "FA": {
         "name": "Farsi Hate Speech Model (E5-Large + LogReg)",
-        "type": "sklearn_pipeline",
-        "path": "models/farsi/farsi_e5_logreg.joblib",
-        "preprocessor": "src.export_persian_model:normalize_persian",
+        "type": "e5_classifier",
+        "path": "models/farsi/persian_subtask_b_e5_logreg.joblib",
+        "model_config_path": "models/farsi/persian_subtask_b_config.json",
+        "preprocessor": "src.persian_text:normalize_persian",
         "labels": {0: "no", 1: "yes_explicit", 2: "yes_implicit"},
+        "hate_class_ids": [1, 2],
     },
 }
 
@@ -270,6 +273,37 @@ class HateSpeechModelManager:
                 loaded["model"] = self._load_joblib(model_path)
                 loaded["vectorizer"] = self._load_joblib(vectorizer_path)
 
+        elif model_type == "e5_classifier":
+            try:
+                import torch
+                from transformers import AutoModel, AutoTokenizer
+            except ImportError as exc:
+                raise ImportError(
+                    "Farsi E5 models require torch and transformers. "
+                    "Install them using the instructions in README.md."
+                ) from exc
+
+            model_path = self._resolve_path(config["path"])
+            model_config_path = self._resolve_path(config["model_config_path"])
+            self._check_path(model_path, f"{language} classifier")
+            self._check_path(model_config_path, f"{language} model config")
+            metadata = json.loads(model_config_path.read_text(encoding="utf-8"))
+            backbone_model = metadata.get("backbone_model")
+            if not isinstance(backbone_model, str) or not backbone_model:
+                raise ValueError(
+                    f"The {language} model config must specify a backbone_model."
+                )
+
+            loaded["metadata"] = metadata
+            loaded["model"] = self._load_joblib(model_path)
+            loaded["tokenizer"] = AutoTokenizer.from_pretrained(backbone_model)
+            loaded["encoder"] = AutoModel.from_pretrained(backbone_model)
+            loaded["device"] = torch.device(
+                "cuda" if torch.cuda.is_available() else "cpu"
+            )
+            loaded["encoder"].to(loaded["device"])
+            loaded["encoder"].eval()
+
         elif model_type == "hf_bert":
             try:
                 import torch
@@ -358,8 +392,8 @@ class HateSpeechModelManager:
         else:
             raise ValueError(
                 f"Unsupported model type {model_type!r} for {language}. "
-                "Expected sklearn_pipeline, sklearn_separate, hf_bert, "
-                "torchscript, or custom_pytorch."
+                "Expected sklearn_pipeline, sklearn_separate, e5_classifier, "
+                "hf_bert, torchscript, or custom_pytorch."
             )
 
         self._loaded_models[language] = loaded
@@ -402,6 +436,14 @@ class HateSpeechModelManager:
             if loaded["type"] == "sklearn_separate"
             else [processed]
         )
+        return self._predict_classifier(
+            model, features, config.get("hate_class_ids")
+        )
+
+    @staticmethod
+    def _predict_classifier(
+        model: Any, features: Any, hate_class_ids: Optional[list[int]]
+    ) -> tuple[Any, Optional[float], Optional[float]]:
         predicted_class = model.predict(features)[0]
         confidence = None
         hate_score = None
@@ -423,7 +465,6 @@ class HateSpeechModelManager:
                 for index, class_id in enumerate(class_ids):
                     if class_id == predicted:
                         confidence = float(probabilities[index])
-                hate_class_ids = config.get("hate_class_ids")
                 if hate_class_ids is not None:
                     hate_score = sum(
                         float(probabilities[index])
@@ -431,6 +472,34 @@ class HateSpeechModelManager:
                         if class_id in hate_class_ids
                     )
         return predicted_class, confidence, hate_score
+
+    def _predict_e5_classifier(
+        self, loaded: Mapping[str, Any], text: str
+    ) -> tuple[Any, Optional[float], Optional[float]]:
+        import torch
+
+        metadata = loaded["metadata"]
+        processed = self._preprocess(text, loaded["config"])
+        encoded = loaded["tokenizer"](
+            [f"{metadata['prefix']}{processed}"],
+            return_tensors="pt",
+            truncation=True,
+            padding=True,
+            max_length=int(metadata["max_length"]),
+        )
+        encoded = {key: value.to(loaded["device"]) for key, value in encoded.items()}
+        with torch.no_grad():
+            token_embeddings = loaded["encoder"](**encoded).last_hidden_state
+        mask = encoded["attention_mask"].unsqueeze(-1).float()
+        pooled = (token_embeddings * mask).sum(dim=1) / mask.sum(dim=1).clamp(
+            min=1e-9
+        )
+        embeddings = torch.nn.functional.normalize(pooled, p=2, dim=1).cpu().numpy()
+        return self._predict_classifier(
+            loaded["model"],
+            embeddings,
+            loaded["config"].get("hate_class_ids"),
+        )
 
     @staticmethod
     def _extract_logits(output: Any) -> Any:
@@ -482,6 +551,10 @@ class HateSpeechModelManager:
         loaded = self._load_model(language_code)
         if loaded["type"] in {"sklearn_pipeline", "sklearn_separate"}:
             class_id, confidence, hate_score = self._predict_sklearn(loaded, text)
+        elif loaded["type"] == "e5_classifier":
+            class_id, confidence, hate_score = self._predict_e5_classifier(
+                loaded, text
+            )
         else:
             class_id, confidence, hate_score = self._predict_torch(loaded, text)
 

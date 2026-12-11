@@ -1,5 +1,6 @@
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import joblib
@@ -105,6 +106,66 @@ class HateSpeechModelManagerTests(unittest.TestCase):
         self.assertEqual(class_id, 2)
         self.assertAlmostEqual(confidence, 0.5)
         self.assertAlmostEqual(hate_score, 0.8)
+
+    def test_farsi_classifier_uses_e5_embeddings_and_returns_hate_score(self):
+        import torch
+
+        class FakeTokenizer:
+            def __call__(self, texts, **kwargs):
+                self.texts = texts
+                self.options = kwargs
+                return {
+                    "input_ids": torch.tensor([[1, 2]], dtype=torch.long),
+                    "attention_mask": torch.tensor([[1, 1]], dtype=torch.long),
+                }
+
+        class FakeEncoder:
+            def __call__(self, **kwargs):
+                input_ids = kwargs["input_ids"]
+                return SimpleNamespace(
+                    last_hidden_state=torch.tensor(
+                        [[[3.0, 4.0], [1.0, 2.0]]], device=input_ids.device
+                    )
+                )
+
+        class FakeClassifier:
+            classes_ = [0, 1, 2]
+
+            def predict(self, features):
+                self.features = features
+                return [2]
+
+            def predict_proba(self, features):
+                self.features = features
+                return [[0.2, 0.3, 0.5]]
+
+        tokenizer = FakeTokenizer()
+        classifier = FakeClassifier()
+        manager = HateSpeechModelManager()
+        manager._loaded_models["FA"] = {
+            "config": {
+                "name": "Farsi E5 Test Model",
+                "labels": {0: "no", 1: "yes_explicit", 2: "yes_implicit"},
+                "hate_class_ids": [1, 2],
+                "preprocessor": "src.persian_text:normalize_persian",
+            },
+            "type": "e5_classifier",
+            "metadata": {"prefix": "passage: ", "max_length": 128},
+            "model": classifier,
+            "tokenizer": tokenizer,
+            "encoder": FakeEncoder(),
+            "device": torch.device("cpu"),
+        }
+
+        result = manager.predict("  سلام ي  ", language="FA")
+
+        self.assertEqual(tokenizer.texts, ["passage: سلام ی"])
+        self.assertEqual(tokenizer.options["max_length"], 128)
+        self.assertAlmostEqual(classifier.features[0][0], 2 / (13**0.5))
+        self.assertAlmostEqual(classifier.features[0][1], 3 / (13**0.5))
+        self.assertEqual(result["prediction"], "yes_implicit")
+        self.assertEqual(result["confidence"], 0.5)
+        self.assertAlmostEqual(result["hate_score"], 0.8)
 
     def test_pkl_pipeline_loads_and_is_cached(self):
         project_root = Path(__file__).resolve().parents[1]

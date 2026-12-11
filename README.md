@@ -1,6 +1,6 @@
 # Multilingual Hate-Speech Detection
 
-This project develops and integrates language-specific models for hate-speech detection on the StereoQueerEval data, as part of SemEval 2027 Task 8, Subtask 2. A FastAPI endpoint routes each comment to its language model. English (three-class TF-IDF Logistic Regression) and Dutch (BERTje) are integrated into the API; both return the official labels `no`, `yes_explicit` and `yes_implicit`. English also has fine-tuned Hugging Face models (results in `output/english/three_class/`). Italian and Farsi models are still pending.
+This project develops and integrates language-specific models for hate-speech detection on the StereoQueerEval data, as part of SemEval 2027 Task 8, Subtask 2. A FastAPI endpoint routes each comment to its language model. English (three-class TF-IDF Logistic Regression), Dutch (BERTje), and Farsi (multilingual E5 embeddings with Logistic Regression) are integrated into the API and return the official labels `no`, `yes_explicit` and `yes_implicit`. English also has fine-tuned Hugging Face models (results in `output/english/three_class/`). Italian is still pending.
 
 ## Languages and evaluation
 
@@ -13,11 +13,13 @@ The table reports each team's held-out **test macro-F1**. Add the model name and
 | English (Hugging Face, three-class, not in the API) | EN | Twitter RoBERTa (cardiffnlp/twitter-roberta-base-hate-latest), selected by validation; see [English Hugging Face experiments](#english-hugging-face-experiments) | 0.5979 |
 | Dutch | NL | BERTje (GroNLP/bert-base-dutch-cased) | 0.5331* |
 | Italian | IT | To be added |  |
-| Farsi (Persian) | FA | To be added |  |
+| Farsi (Persian) | FA | Cross-lingual multilingual E5-Large embeddings + Logistic Regression (5-fold CV macro-F1: 0.5619) |  |
 
 The English scores are the official three-class macro-F1 on the same 598-comment test split, except the earlier binary model's, which is binary macro-F1 (`no` → **Not Hate Speech**, `yes_implicit` / `yes_explicit` → **Hate Speech**) and is not comparable with the others. For reproducible comparisons, record the test split and evaluation method alongside new scores; do not compare scores calculated with different metrics.
 
 The Dutch score is the three-class macro-F1 from `notebooks/Dutch/results/bertje_subtask_B/bertje_test_metrics.json`. The Dutch comparison CSV reports a different value (0.5259); reconcile these results before treating scores across languages as directly comparable. Dutch class labels are `no`, `yes_explicit`, and `yes_implicit`, the same labels as the English model.
+
+The Farsi score shown is five-fold cross-validation on the development set, not a held-out test score. The API uses the saved classifier in `models/farsi/persian_subtask_b_e5_logreg.joblib`, the preprocessing metadata in `models/farsi/persian_subtask_b_config.json`, and the `intfloat/multilingual-e5-large` tokenizer and encoder. They must be available in the Hugging Face cache or downloadable on first use.
 
 ## Quick start
 
@@ -86,9 +88,9 @@ The response includes the predicted-class confidence and a hate score:
 }
 ```
 
-`confidence` is the probability of the predicted class. `hate_score` is the probability of any hate class, the sum of the `yes_explicit` and `yes_implicit` probabilities (English and Dutch). Because there are three labels, `prediction` can be `no` while `hate_score` is above 0.5 (for example `no` 0.47, the two hate labels 0.53 together); use `prediction` for the label.
+`confidence` is the probability of the predicted class. `hate_score` is the probability of any hate class, the sum of the `yes_explicit` and `yes_implicit` probabilities (English, Dutch, and Farsi). Because there are three labels, `prediction` can be `no` while `hate_score` is above 0.5 (for example `no` 0.47, the two hate labels 0.53 together); use `prediction` for the label.
 
-Language codes are `EN`, `NL`, `IT`, and `FA`. Automatic detection may ask for a language code if text is too short, ambiguous, or mixed. A model that is not integrated or whose files are missing returns HTTP `503`; invalid or uncertain input returns HTTP `422`. English and Dutch requests can currently be predicted through the API.
+Language codes are `EN`, `NL`, `IT`, and `FA`. Automatic detection may ask for a language code if text is too short, ambiguous, or mixed. A model that is not integrated or whose files are missing returns HTTP `503`; invalid or uncertain input returns HTTP `422`. English, Dutch, and Farsi requests can currently be predicted through the API.
 
 ## How it works
 
@@ -96,7 +98,7 @@ Language codes are `EN`, `NL`, `IT`, and `FA`. Automatic detection may ask for a
 2. `model_manager.py` detects or accepts the language, loads that language's model on first use, then caches it.
 3. The selected model applies its configured preprocessing and returns a label, model name, language code, predicted-class confidence, and hate score when probabilities are available.
 
-The English pipeline uses the English cleaning rules from the notebook and its fitted word/character TF-IDF features with Logistic Regression. The Dutch BERTje model uses the local `GroNLP/bert-base-dutch-cased` tokenizer, maximum length 128, and the original three labels (`no`, `yes_explicit`, and `yes_implicit`). Dutch preprocessing only normalizes whitespace (collapses consecutive whitespace and trims the ends), matching the existing Dutch preprocessing notebook; it preserves casing and punctuation. Do not apply English cleaning to other languages.
+The English pipeline uses the English cleaning rules from the notebook and its fitted word/character TF-IDF features with Logistic Regression. The Dutch BERTje model uses the local `GroNLP/bert-base-dutch-cased` tokenizer, maximum length 128, and the original three labels (`no`, `yes_explicit`, and `yes_implicit`). Dutch preprocessing only normalizes whitespace (collapses consecutive whitespace and trims the ends), matching the existing Dutch preprocessing notebook; it preserves casing and punctuation. The Farsi model normalizes Persian characters, prefixes input with `passage: `, mean-pools and L2-normalizes the E5 encoder output, then applies the saved Logistic Regression classifier. Do not apply English cleaning to other languages.
 
 ## Add a language model
 
@@ -108,7 +110,7 @@ Before adding a language to `MODEL_REGISTRY` in `model_manager.py`, obtain these
 - The verified class-ID-to-label mapping.
 - The test macro-F1, test split, and model name for the table above.
 
-The manager has handlers for sklearn pipelines, separate sklearn classifiers and vectorizers, Hugging Face sequence classifiers, TorchScript models, and custom PyTorch state dictionaries. The integrated Dutch BERTje checkpoint and tokenizer are stored at `models/dutch/bertje_subtask_B_best/`. Italian and Farsi should only be added after their model artifacts, preprocessing, and label mappings are verified.
+The manager has handlers for sklearn pipelines, separate sklearn classifiers and vectorizers, the Farsi E5 embedding classifier, Hugging Face sequence classifiers, TorchScript models, and custom PyTorch state dictionaries. The integrated Dutch BERTje checkpoint and tokenizer are stored at `models/dutch/bertje_subtask_B_best/`. The Farsi classifier and model config are stored under `models/farsi/`; the pretrained E5 tokenizer and encoder are resolved by Transformers from the local cache or model hub. Italian should only be added after its model artifacts, preprocessing, and label mapping are verified.
 
 Only load `.pkl` and `.joblib` files from trusted sources because deserializing them can execute code.
 

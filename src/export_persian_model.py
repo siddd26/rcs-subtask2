@@ -1,5 +1,4 @@
 import os
-import re
 import warnings
 import joblib
 import numpy as np
@@ -10,6 +9,7 @@ from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
+from src.persian_text import normalize_persian
 
 warnings.filterwarnings("ignore")
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
@@ -19,13 +19,6 @@ FA_FILE = "StereoQueerEval_training/StereoQueerEval_FA_development.tsv"
 OUT_PATH = "models/farsi/farsi_e5_logreg.joblib"
 LABELS = {0: "no", 1: "yes_explicit", 2: "yes_implicit"}
 LABEL2ID = {v: k for k, v in LABELS.items()}
-
-
-def normalize_persian(text: str) -> str:
-    text = str(text)
-    text = text.replace("ي", "ی").replace("ى", "ی").replace("ك", "ک")
-    text = re.sub(r"(?<=[\u0600-\u06FF])\s*\.\s*(?=[\u0600-\u06FF])", "", text)
-    return re.sub(r"\s+", " ", text).strip()
 
 
 class E5EncoderTransformer(BaseEstimator, TransformerMixin):

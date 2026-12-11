@@ -1,4 +1,5 @@
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
@@ -51,6 +52,52 @@ class HateSpeechApiTests(unittest.TestCase):
         result = response.json()
         self.assertEqual(result["language"], "NL")
         self.assertEqual(result["model"], "Dutch BERTje Hate Speech Model")
+        self.assertIn(result["prediction"], {"no", "yes_explicit", "yes_implicit"})
+        self.assertIsInstance(result["confidence"], float)
+        self.assertIsInstance(result["hate_score"], float)
+        self.assertGreaterEqual(result["hate_score"], 0.0)
+        self.assertLessEqual(result["hate_score"], 1.0)
+
+    def test_manual_farsi_prediction_uses_e5_classifier(self):
+        import torch
+
+        class FakeEncoder(torch.nn.Module):
+            def forward(self, input_ids, attention_mask, **kwargs):
+                if kwargs:
+                    raise AssertionError(f"Unexpected model inputs: {kwargs}")
+                hidden = torch.ones((*input_ids.shape, 1024), device=input_ids.device)
+                hidden *= attention_mask.unsqueeze(-1)
+                return SimpleNamespace(last_hidden_state=hidden)
+
+        class FakeTokenizer:
+            def __call__(self, texts, **kwargs):
+                return {
+                    "input_ids": torch.tensor([[1, 2]], dtype=torch.long),
+                    "attention_mask": torch.tensor([[1, 1]], dtype=torch.long),
+                }
+
+        manager = HateSpeechModelManager()
+        with patch("app.model_manager", manager):
+            with patch(
+                "transformers.AutoTokenizer.from_pretrained",
+                return_value=FakeTokenizer(),
+            ):
+                with patch(
+                    "transformers.AutoModel.from_pretrained",
+                    return_value=FakeEncoder(),
+                ):
+                    response = self.client.post(
+                        "/predict",
+                        json={
+                            "text": "این یک نظر فارسی برای آزمایش است",
+                            "language": "FA",
+                        },
+                    )
+
+        self.assertEqual(response.status_code, 200)
+        result = response.json()
+        self.assertEqual(result["language"], "FA")
+        self.assertEqual(result["model"], "Farsi Hate Speech Model (E5-Large + LogReg)")
         self.assertIn(result["prediction"], {"no", "yes_explicit", "yes_implicit"})
         self.assertIsInstance(result["confidence"], float)
         self.assertIsInstance(result["hate_score"], float)

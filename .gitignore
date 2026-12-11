@@ -5,6 +5,7 @@ env/
 !models/english/english_model.joblib
 !models/english/model_ENG.joblib
 !models/english/model_ENG_3class.joblib
+!models/farsi/persian_subtask_b_e5_logreg.joblib
 __pycache__/
 .ipynb_checkpoints/
 *.safetensors
