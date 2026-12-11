@@ -7,3 +7,4 @@ env/
 !models/english/model_ENG_3class.joblib
 __pycache__/
 .ipynb_checkpoints/
+*.safetensors

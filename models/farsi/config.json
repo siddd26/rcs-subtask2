@@ -1,0 +1,25 @@
+{
+  "architectures": [
+    "PersianE5HateSpeechForSequenceClassification"
+  ],
+  "auto_map": {
+    "AutoConfig": "modeling_persian_e5.PersianE5HateSpeechConfig",
+    "AutoModelForSequenceClassification": "modeling_persian_e5.PersianE5HateSpeechForSequenceClassification"
+  },
+  "base_model_name": "intfloat/multilingual-e5-large",
+  "dtype": "float32",
+  "hidden_size": 1024,
+  "id2label": {
+    "0": "no",
+    "1": "yes_explicit",
+    "2": "yes_implicit"
+  },
+  "label2id": {
+    "no": 0,
+    "yes_explicit": 1,
+    "yes_implicit": 2
+  },
+  "model_type": "persian_e5_hate_speech",
+  "transformers_version": "4.57.6",
+  "yes_implicit_prob_multiplier": 0.8
+}
