@@ -1,0 +1,600 @@
+{
+  "status": "completed",
+  "selection_metric": "validation_macro_f1",
+  "test_evaluated": false,
+  "validation_results": [
+    {
+      "model": "Logistic Regression (comment only)",
+      "accuracy": 0.5784883720930233,
+      "validation_macro_f1": 0.5168234148355747,
+      "macro_precision": 0.5311696744421316,
+      "macro_recall": 0.514469224415392,
+      "per_class_f1": {
+        "no": 0.717391304347826,
+        "yes_explicit": 0.46706586826347307,
+        "yes_implicit": 0.3660130718954248
+      },
+      "confusion_matrix": [
+        [
+          132,
+          17,
+          17
+        ],
+        [
+          31,
+          39,
+          24
+        ],
+        [
+          39,
+          17,
+          28
+        ]
+      ],
+      "aggregate_error_counts": {
+        "no->yes_explicit": 17,
+        "no->yes_implicit": 17,
+        "yes_explicit->no": 31,
+        "yes_explicit->yes_implicit": 24,
+        "yes_implicit->no": 39,
+        "yes_implicit->yes_explicit": 17
+      },
+      "configuration": {
+        "input_mode": "comment_only",
+        "tfidf": {
+          "lowercase": true,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "sublinear_tf": true
+        },
+        "best_params": {
+          "classifier__C": "1.0",
+          "classifier__class_weight": "balanced"
+        },
+        "cv": "StratifiedGroupKFold(5, shuffle=True, random_state=42)"
+      },
+      "train_group_cv_macro_f1": 0.48639684020343876
+    },
+    {
+      "model": "Linear SVM (comment only)",
+      "accuracy": 0.563953488372093,
+      "validation_macro_f1": 0.48953922258470334,
+      "macro_precision": 0.515819964349376,
+      "macro_recall": 0.4891694437323763,
+      "per_class_f1": {
+        "no": 0.6994818652849741,
+        "yes_explicit": 0.4691358024691358,
+        "yes_implicit": 0.3
+      },
+      "confusion_matrix": [
+        [
+          135,
+          16,
+          15
+        ],
+        [
+          36,
+          38,
+          20
+        ],
+        [
+          49,
+          14,
+          21
+        ]
+      ],
+      "aggregate_error_counts": {
+        "no->yes_explicit": 16,
+        "no->yes_implicit": 15,
+        "yes_explicit->no": 36,
+        "yes_explicit->yes_implicit": 20,
+        "yes_implicit->no": 49,
+        "yes_implicit->yes_explicit": 14
+      },
+      "configuration": {
+        "input_mode": "comment_only",
+        "tfidf": {
+          "lowercase": true,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "sublinear_tf": true
+        },
+        "best_params": {
+          "classifier__C": "0.5",
+          "classifier__class_weight": "balanced"
+        },
+        "cv": "StratifiedGroupKFold(5, shuffle=True, random_state=42)"
+      },
+      "train_group_cv_macro_f1": 0.47534947013092904
+    },
+    {
+      "model": "Multinomial Naive Bayes (comment only)",
+      "accuracy": 0.5813953488372093,
+      "validation_macro_f1": 0.46839818146319695,
+      "macro_precision": 0.5506688954964817,
+      "macro_recall": 0.48049950562126925,
+      "per_class_f1": {
+        "no": 0.7152941176470589,
+        "yes_explicit": 0.47368421052631576,
+        "yes_implicit": 0.21621621621621623
+      },
+      "confusion_matrix": [
+        [
+          152,
+          10,
+          4
+        ],
+        [
+          47,
+          36,
+          11
+        ],
+        [
+          60,
+          12,
+          12
+        ]
+      ],
+      "aggregate_error_counts": {
+        "no->yes_explicit": 10,
+        "no->yes_implicit": 4,
+        "yes_explicit->no": 47,
+        "yes_explicit->yes_implicit": 11,
+        "yes_implicit->no": 60,
+        "yes_implicit->yes_explicit": 12
+      },
+      "configuration": {
+        "input_mode": "comment_only",
+        "tfidf": {
+          "lowercase": true,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "sublinear_tf": true
+        },
+        "best_params": {
+          "classifier__alpha": "0.1"
+        },
+        "cv": "StratifiedGroupKFold(5, shuffle=True, random_state=42)"
+      },
+      "train_group_cv_macro_f1": 0.4671413773571462
+    },
+    {
+      "model": "SGDClassifier (comment only)",
+      "accuracy": 0.5755813953488372,
+      "validation_macro_f1": 0.5010180252499453,
+      "macro_precision": 0.5288401253918495,
+      "macro_recall": 0.5000061034411201,
+      "per_class_f1": {
+        "no": 0.7150259067357513,
+        "yes_explicit": 0.45,
+        "yes_implicit": 0.3380281690140845
+      },
+      "confusion_matrix": [
+        [
+          138,
+          15,
+          13
+        ],
+        [
+          37,
+          36,
+          21
+        ],
+        [
+          45,
+          15,
+          24
+        ]
+      ],
+      "aggregate_error_counts": {
+        "no->yes_explicit": 15,
+        "no->yes_implicit": 13,
+        "yes_explicit->no": 37,
+        "yes_explicit->yes_implicit": 21,
+        "yes_implicit->no": 45,
+        "yes_implicit->yes_explicit": 15
+      },
+      "configuration": {
+        "input_mode": "comment_only",
+        "tfidf": {
+          "lowercase": true,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "sublinear_tf": true
+        },
+        "best_params": {
+          "classifier__alpha": "0.001",
+          "classifier__class_weight": "balanced",
+          "classifier__loss": "hinge"
+        },
+        "cv": "StratifiedGroupKFold(5, shuffle=True, random_state=42)"
+      },
+      "train_group_cv_macro_f1": 0.474318569065888
+    },
+    {
+      "model": "Complement Naive Bayes (comment only)",
+      "accuracy": 0.5901162790697675,
+      "validation_macro_f1": 0.5240393249213503,
+      "macro_precision": 0.5441366336171974,
+      "macro_recall": 0.5234667138666113,
+      "per_class_f1": {
+        "no": 0.7165775401069518,
+        "yes_explicit": 0.519774011299435,
+        "yes_implicit": 0.3357664233576642
+      },
+      "confusion_matrix": [
+        [
+          134,
+          19,
+          13
+        ],
+        [
+          31,
+          46,
+          17
+        ],
+        [
+          43,
+          18,
+          23
+        ]
+      ],
+      "aggregate_error_counts": {
+        "no->yes_explicit": 19,
+        "no->yes_implicit": 13,
+        "yes_explicit->no": 31,
+        "yes_explicit->yes_implicit": 17,
+        "yes_implicit->no": 43,
+        "yes_implicit->yes_explicit": 18
+      },
+      "configuration": {
+        "input_mode": "comment_only",
+        "tfidf": {
+          "lowercase": true,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "sublinear_tf": true
+        },
+        "best_params": {
+          "classifier__alpha": "0.1"
+        },
+        "cv": "StratifiedGroupKFold(5, shuffle=True, random_state=42)"
+      },
+      "train_group_cv_macro_f1": 0.4988012232627074
+    },
+    {
+      "model": "Logistic Regression (comment first)",
+      "accuracy": 0.5726744186046512,
+      "validation_macro_f1": 0.46003497706284086,
+      "macro_precision": 0.5219405516015686,
+      "macro_recall": 0.4722435842661426,
+      "per_class_f1": {
+        "no": 0.722488038277512,
+        "yes_explicit": 0.41830065359477125,
+        "yes_implicit": 0.23931623931623933
+      },
+      "confusion_matrix": [
+        [
+          151,
+          11,
+          4
+        ],
+        [
+          47,
+          32,
+          15
+        ],
+        [
+          54,
+          16,
+          14
+        ]
+      ],
+      "aggregate_error_counts": {
+        "no->yes_explicit": 11,
+        "no->yes_implicit": 4,
+        "yes_explicit->no": 47,
+        "yes_explicit->yes_implicit": 15,
+        "yes_implicit->no": 54,
+        "yes_implicit->yes_explicit": 16
+      },
+      "configuration": {
+        "input_mode": "comment_first",
+        "tfidf": {
+          "lowercase": true,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "sublinear_tf": true
+        },
+        "best_params": {
+          "classifier__C": "3.0",
+          "classifier__class_weight": "balanced"
+        },
+        "cv": "StratifiedGroupKFold(5, shuffle=True, random_state=42)"
+      },
+      "train_group_cv_macro_f1": 0.46557098519233725
+    },
+    {
+      "model": "Linear SVM (comment first)",
+      "accuracy": 0.5319767441860465,
+      "validation_macro_f1": 0.3825061426398945,
+      "macro_precision": 0.43243790640656643,
+      "macro_recall": 0.4176828896131639,
+      "per_class_f1": {
+        "no": 0.7053364269141531,
+        "yes_explicit": 0.32679738562091504,
+        "yes_implicit": 0.11538461538461539
+      },
+      "confusion_matrix": [
+        [
+          152,
+          13,
+          1
+        ],
+        [
+          56,
+          25,
+          13
+        ],
+        [
+          57,
+          21,
+          6
+        ]
+      ],
+      "aggregate_error_counts": {
+        "no->yes_explicit": 13,
+        "no->yes_implicit": 1,
+        "yes_explicit->no": 56,
+        "yes_explicit->yes_implicit": 13,
+        "yes_implicit->no": 57,
+        "yes_implicit->yes_explicit": 21
+      },
+      "configuration": {
+        "input_mode": "comment_first",
+        "tfidf": {
+          "lowercase": true,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "sublinear_tf": true
+        },
+        "best_params": {
+          "classifier__C": "3.0",
+          "classifier__class_weight": "balanced"
+        },
+        "cv": "StratifiedGroupKFold(5, shuffle=True, random_state=42)"
+      },
+      "train_group_cv_macro_f1": 0.4583521191557575
+    },
+    {
+      "model": "Multinomial Naive Bayes (comment first)",
+      "accuracy": 0.5726744186046512,
+      "validation_macro_f1": 0.41339919290847676,
+      "macro_precision": 0.49395154553049286,
+      "macro_recall": 0.4636794391344507,
+      "per_class_f1": {
+        "no": 0.7083333333333334,
+        "yes_explicit": 0.5088757396449705,
+        "yes_implicit": 0.022988505747126436
+      },
+      "confusion_matrix": [
+        [
+          153,
+          13,
+          0
+        ],
+        [
+          49,
+          43,
+          2
+        ],
+        [
+          64,
+          19,
+          1
+        ]
+      ],
+      "aggregate_error_counts": {
+        "no->yes_explicit": 13,
+        "yes_explicit->no": 49,
+        "yes_explicit->yes_implicit": 2,
+        "yes_implicit->no": 64,
+        "yes_implicit->yes_explicit": 19
+      },
+      "configuration": {
+        "input_mode": "comment_first",
+        "tfidf": {
+          "lowercase": true,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "sublinear_tf": true
+        },
+        "best_params": {
+          "classifier__alpha": "0.1"
+        },
+        "cv": "StratifiedGroupKFold(5, shuffle=True, random_state=42)"
+      },
+      "train_group_cv_macro_f1": 0.4438632507670338
+    },
+    {
+      "model": "SGDClassifier (comment first)",
+      "accuracy": 0.5174418604651163,
+      "validation_macro_f1": 0.3404514061582691,
+      "macro_precision": 0.36169324722112384,
+      "macro_recall": 0.3947654854473619,
+      "per_class_f1": {
+        "no": 0.6890380313199105,
+        "yes_explicit": 0.3108108108108108,
+        "yes_implicit": 0.021505376344086023
+      },
+      "confusion_matrix": [
+        [
+          154,
+          11,
+          1
+        ],
+        [
+          64,
+          23,
+          7
+        ],
+        [
+          63,
+          20,
+          1
+        ]
+      ],
+      "aggregate_error_counts": {
+        "no->yes_explicit": 11,
+        "no->yes_implicit": 1,
+        "yes_explicit->no": 64,
+        "yes_explicit->yes_implicit": 7,
+        "yes_implicit->no": 63,
+        "yes_implicit->yes_explicit": 20
+      },
+      "configuration": {
+        "input_mode": "comment_first",
+        "tfidf": {
+          "lowercase": true,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "sublinear_tf": true
+        },
+        "best_params": {
+          "classifier__alpha": "0.0001",
+          "classifier__class_weight": "None",
+          "classifier__loss": "hinge"
+        },
+        "cv": "StratifiedGroupKFold(5, shuffle=True, random_state=42)"
+      },
+      "train_group_cv_macro_f1": 0.44781261682407586
+    },
+    {
+      "model": "Complement Naive Bayes (comment first)",
+      "accuracy": 0.5697674418604651,
+      "validation_macro_f1": 0.40473856209150333,
+      "macro_precision": 0.38032581453634084,
+      "macro_recall": 0.45971118516619675,
+      "per_class_f1": {
+        "no": 0.7083333333333334,
+        "yes_explicit": 0.5058823529411764,
+        "yes_implicit": 0.0
+      },
+      "confusion_matrix": [
+        [
+          153,
+          13,
+          0
+        ],
+        [
+          49,
+          43,
+          2
+        ],
+        [
+          64,
+          20,
+          0
+        ]
+      ],
+      "aggregate_error_counts": {
+        "no->yes_explicit": 13,
+        "yes_explicit->no": 49,
+        "yes_explicit->yes_implicit": 2,
+        "yes_implicit->no": 64,
+        "yes_implicit->yes_explicit": 20
+      },
+      "configuration": {
+        "input_mode": "comment_first",
+        "tfidf": {
+          "lowercase": true,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2,
+          "sublinear_tf": true
+        },
+        "best_params": {
+          "classifier__alpha": "0.1"
+        },
+        "cv": "StratifiedGroupKFold(5, shuffle=True, random_state=42)"
+      },
+      "train_group_cv_macro_f1": 0.44375493399743415
+    },
+    {
+      "model": "Improved TF-IDF (comment + title block)",
+      "accuracy": 0.627906976744186,
+      "validation_macro_f1": 0.565306077153252,
+      "macro_precision": 0.5765040927396458,
+      "macro_recall": 0.5628705297379996,
+      "per_class_f1": {
+        "no": 0.7734806629834254,
+        "yes_explicit": 0.5433526011560693,
+        "yes_implicit": 0.3790849673202614
+      },
+      "confusion_matrix": [
+        [
+          140,
+          9,
+          17
+        ],
+        [
+          24,
+          47,
+          23
+        ],
+        [
+          32,
+          23,
+          29
+        ]
+      ],
+      "aggregate_error_counts": {
+        "no->yes_explicit": 9,
+        "no->yes_implicit": 17,
+        "yes_explicit->no": 24,
+        "yes_explicit->yes_implicit": 23,
+        "yes_implicit->no": 32,
+        "yes_implicit->yes_explicit": 23
+      },
+      "configuration": {
+        "comment_features": "lowercased word 1-2grams + char_wb 2-5grams",
+        "title_features": "separate lowercased word 1-2grams + char_wb 2-5grams",
+        "min_df": 2,
+        "sublinear_tf": true,
+        "title_block_weight": 0.3,
+        "classifier": "LogisticRegression(class_weight='balanced', C=3, max_iter=3000)",
+        "cv": "StratifiedGroupKFold(5, shuffle=True, random_state=42)"
+      },
+      "train_group_cv_macro_f1": 0.5324589914077489
+    }
+  ]
+}

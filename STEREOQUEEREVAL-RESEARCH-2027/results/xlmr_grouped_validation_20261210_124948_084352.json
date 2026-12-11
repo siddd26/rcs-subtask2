@@ -1,0 +1,277 @@
+{
+  "status": "completed",
+  "selection_metric": "validation_macro_f1",
+  "test_evaluated": false,
+  "completed_validation_results": [
+    {
+      "model": "XLM-R comment_only_unweighted",
+      "accuracy": 0.48255813953488375,
+      "validation_macro_f1": 0.2169934640522876,
+      "macro_precision": 0.16085271317829458,
+      "macro_recall": 0.3333333333333333,
+      "per_class_f1": {
+        "no": 0.6509803921568628,
+        "yes_explicit": 0.0,
+        "yes_implicit": 0.0
+      },
+      "confusion_matrix": [
+        [
+          166,
+          0,
+          0
+        ],
+        [
+          94,
+          0,
+          0
+        ],
+        [
+          84,
+          0,
+          0
+        ]
+      ],
+      "aggregate_error_counts": {
+        "yes_explicit->no": 94,
+        "yes_implicit->no": 84
+      },
+      "configuration": {
+        "base_model": "FacebookAI/xlm-roberta-base",
+        "input_mode": "comment_only",
+        "comment_before_context": false,
+        "class_weighting": false,
+        "class_weights_from_train_only": false,
+        "max_length": 128,
+        "max_epochs": 3,
+        "early_stopping_patience": 1,
+        "learning_rate": 2e-05,
+        "batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "fp16": true,
+        "gradient_checkpointing": true,
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "lora_target_modules": [
+          "query",
+          "value"
+        ]
+      }
+    },
+    {
+      "model": "XLM-R comment_first_unweighted",
+      "accuracy": 0.48255813953488375,
+      "validation_macro_f1": 0.2169934640522876,
+      "macro_precision": 0.16085271317829458,
+      "macro_recall": 0.3333333333333333,
+      "per_class_f1": {
+        "no": 0.6509803921568628,
+        "yes_explicit": 0.0,
+        "yes_implicit": 0.0
+      },
+      "confusion_matrix": [
+        [
+          166,
+          0,
+          0
+        ],
+        [
+          94,
+          0,
+          0
+        ],
+        [
+          84,
+          0,
+          0
+        ]
+      ],
+      "aggregate_error_counts": {
+        "yes_explicit->no": 94,
+        "yes_implicit->no": 84
+      },
+      "configuration": {
+        "base_model": "FacebookAI/xlm-roberta-base",
+        "input_mode": "comment_first",
+        "comment_before_context": true,
+        "class_weighting": false,
+        "class_weights_from_train_only": false,
+        "max_length": 128,
+        "max_epochs": 3,
+        "early_stopping_patience": 1,
+        "learning_rate": 2e-05,
+        "batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "fp16": true,
+        "gradient_checkpointing": true,
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "lora_target_modules": [
+          "query",
+          "value"
+        ]
+      }
+    },
+    {
+      "model": "XLM-R comment_first_weighted",
+      "accuracy": 0.48255813953488375,
+      "validation_macro_f1": 0.2169934640522876,
+      "macro_precision": 0.16085271317829458,
+      "macro_recall": 0.3333333333333333,
+      "per_class_f1": {
+        "no": 0.6509803921568628,
+        "yes_explicit": 0.0,
+        "yes_implicit": 0.0
+      },
+      "confusion_matrix": [
+        [
+          166,
+          0,
+          0
+        ],
+        [
+          94,
+          0,
+          0
+        ],
+        [
+          84,
+          0,
+          0
+        ]
+      ],
+      "aggregate_error_counts": {
+        "yes_explicit->no": 94,
+        "yes_implicit->no": 84
+      },
+      "configuration": {
+        "base_model": "FacebookAI/xlm-roberta-base",
+        "input_mode": "comment_first",
+        "comment_before_context": true,
+        "class_weighting": true,
+        "class_weights_from_train_only": true,
+        "max_length": 128,
+        "max_epochs": 3,
+        "early_stopping_patience": 1,
+        "learning_rate": 2e-05,
+        "batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "fp16": true,
+        "gradient_checkpointing": true,
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "lora_target_modules": [
+          "query",
+          "value"
+        ]
+      }
+    },
+    {
+      "model": "XLM-R comment_first_lr_1e5",
+      "accuracy": 0.48255813953488375,
+      "validation_macro_f1": 0.2169934640522876,
+      "macro_precision": 0.16085271317829458,
+      "macro_recall": 0.3333333333333333,
+      "per_class_f1": {
+        "no": 0.6509803921568628,
+        "yes_explicit": 0.0,
+        "yes_implicit": 0.0
+      },
+      "confusion_matrix": [
+        [
+          166,
+          0,
+          0
+        ],
+        [
+          94,
+          0,
+          0
+        ],
+        [
+          84,
+          0,
+          0
+        ]
+      ],
+      "aggregate_error_counts": {
+        "yes_explicit->no": 94,
+        "yes_implicit->no": 84
+      },
+      "configuration": {
+        "base_model": "FacebookAI/xlm-roberta-base",
+        "input_mode": "comment_first",
+        "comment_before_context": true,
+        "class_weighting": false,
+        "class_weights_from_train_only": false,
+        "max_length": 128,
+        "max_epochs": 3,
+        "early_stopping_patience": 1,
+        "learning_rate": 1e-05,
+        "batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "fp16": true,
+        "gradient_checkpointing": true,
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "lora_target_modules": [
+          "query",
+          "value"
+        ]
+      }
+    },
+    {
+      "model": "XLM-R comment_first_max_192",
+      "accuracy": 0.48255813953488375,
+      "validation_macro_f1": 0.2169934640522876,
+      "macro_precision": 0.16085271317829458,
+      "macro_recall": 0.3333333333333333,
+      "per_class_f1": {
+        "no": 0.6509803921568628,
+        "yes_explicit": 0.0,
+        "yes_implicit": 0.0
+      },
+      "confusion_matrix": [
+        [
+          166,
+          0,
+          0
+        ],
+        [
+          94,
+          0,
+          0
+        ],
+        [
+          84,
+          0,
+          0
+        ]
+      ],
+      "aggregate_error_counts": {
+        "yes_explicit->no": 94,
+        "yes_implicit->no": 84
+      },
+      "configuration": {
+        "base_model": "FacebookAI/xlm-roberta-base",
+        "input_mode": "comment_first",
+        "comment_before_context": true,
+        "class_weighting": false,
+        "class_weights_from_train_only": false,
+        "max_length": 192,
+        "max_epochs": 3,
+        "early_stopping_patience": 1,
+        "learning_rate": 2e-05,
+        "batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "fp16": true,
+        "gradient_checkpointing": true,
+        "lora_rank": 8,
+        "lora_alpha": 16,
+        "lora_target_modules": [
+          "query",
+          "value"
+        ]
+      }
+    }
+  ]
+}

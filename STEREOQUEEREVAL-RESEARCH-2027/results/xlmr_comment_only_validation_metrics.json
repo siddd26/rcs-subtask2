@@ -1,0 +1,39 @@
+{
+  "model": "FacebookAI/xlm-roberta-base",
+  "experiment": "comment_only",
+  "input": "yt_comment_only",
+  "validation_method": "StratifiedGroupKFold single held-out fold",
+  "group": "yt_title",
+  "seed": 42,
+  "learning_rate": 1e-05,
+  "epochs": 5,
+  "max_length": 256,
+  "class_weighting": "balanced",
+  "classes": [
+    "no",
+    "yes_implicit",
+    "yes_explicit"
+  ],
+  "best_validation_macro_f1": 0.5590404676532628,
+  "validation_accuracy": 0.6518105849582173,
+  "validation_macro_precision": 0.5637735656710988,
+  "validation_macro_recall": 0.5644193750559584,
+  "confusion_matrix": [
+    [
+      169,
+      18,
+      32
+    ],
+    [
+      28,
+      23,
+      17
+    ],
+    [
+      20,
+      10,
+      42
+    ]
+  ],
+  "test_evaluated": false
+}
